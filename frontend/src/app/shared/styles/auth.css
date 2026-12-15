@@ -1,0 +1,963 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html, body{
+  width:100%; min-height:100%;
+  overflow-x:hidden; overflow-y:auto;
+  font-family:'Inter',sans-serif;
+}
+
+/*=========== PAGE + BACKGROUND ===========*/
+.login-page,
+.forgot-page {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3,20,12,.08),
+            rgba(3,20,12,.12),
+            rgba(3,20,12,.16)
+        ),
+        url("/images/onam-login-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    animation: pageFade 1.2s ease;
+}
+
+.register-page {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px 0;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3,20,12,.08),
+            rgba(3,20,12,.12),
+            rgba(3,20,12,.16)
+        ),
+        url("/images/onam-login-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.overlay {
+  position:absolute;
+  inset:0;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(212,175,55,.08),
+      rgba(3,20,12,.03) 35%,
+      transparent 68%
+    );
+
+  pointer-events:none;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(
+      rgba(212,175,55,.10) 1px,
+      transparent 1px
+    );
+
+  background-size: 42px 42px;
+
+  opacity: .07;
+
+  pointer-events: none;
+}
+
+/*=========== PARTICLES ===========*/
+.particles{ position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+
+.particles span{
+  position:absolute;
+  width:5px; height:5px; border-radius:50%;
+  background:#D4AF37;
+  box-shadow:0 0 15px rgba(212,175,55,.8);
+  opacity:.4;
+  animation:particleFloat linear infinite, particleGlow 3s ease-in-out infinite;
+}
+
+.particles span:nth-child(1){ left:8%;  animation-duration:16s,3s; }
+.particles span:nth-child(2){ left:18%; animation-duration:20s,4s; }
+.particles span:nth-child(3){ left:35%; animation-duration:14s,3.5s; }
+.particles span:nth-child(4){ left:55%; animation-duration:22s,4.5s; }
+.particles span:nth-child(5){ left:72%; animation-duration:18s,3s; }
+.particles span:nth-child(6){ left:82%; animation-duration:24s,5s; }
+.particles span:nth-child(7){ left:92%; animation-duration:15s,3.2s; }
+.particles span:nth-child(8){ left:60%; animation-duration:19s,4s; }
+
+@keyframes particleFloat{ from{ transform:translateY(105vh); } to{ transform:translateY(-15vh); } }
+@keyframes particleGlow{
+  0%,100%{ opacity:.15; }
+  50%{ opacity:.8; }
+}
+
+/*=========== LOGIN CARD — FULLY INTEGRATED ===========*/
+
+.login-card {
+    position: relative;
+    z-index: 20;
+
+    /* KEEP ORIGINAL SIZE */
+    width: 430px;
+    max-width: 92%;
+
+    padding: 45px 42px;
+
+    border-radius: 28px;
+
+    /*
+     * NO CARD BACKGROUND
+     */
+    background: transparent;
+
+    /*
+     * IMPORTANT:
+     * Remove backdrop-filter completely.
+     * This was creating the visible rectangular box.
+     */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    /*
+     * NO OUTER BORDER
+     */
+    border: none;
+
+    /*
+     * NO CARD SHADOW
+     */
+    box-shadow: none;
+
+    animation: fadeCard .9s ease both;
+
+    transition: transform .4s ease;
+}
+
+
+/*=========== HOVER ===========*/
+
+.login-card:hover {
+    transform: translateY(-3px);
+
+    /*
+     * Stay completely transparent.
+     */
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+}
+
+.login-card h1{
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;
+  font-weight:700;
+  margin-bottom:10px;
+  background:linear-gradient(180deg,#FFF8D6,#F5D97A,#D4AF37);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 2px 18px rgba(0,0,0,.35);
+}
+
+.subtitle{
+  text-align:center;
+  color:#e4dcc2;
+  font-size:13px;
+  margin-bottom:24px;
+  line-height:1.7;
+}
+
+/*=========== FIELDS ===========*/
+.input-group{ margin-bottom:16px; }
+
+.input-group label{
+  display:block;
+  color:#EADCA9;
+  font-size:14px;
+  margin-bottom:10px;
+  font-weight:500;
+}
+
+.input-box {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  /*
+   * Slightly visible glass field.
+   */
+  background: rgba(255, 255, 255, .075);
+
+  /*
+   * Very subtle gold outline.
+   */
+  border: 1px solid rgba(212, 175, 55, .18);
+
+  border-radius: 16px;
+
+  padding: 14px 18px;
+
+  transition: .35s;
+}
+
+.input-box:hover{ border-color:#D4AF37; }
+
+.input-box:focus-within{
+  border-color:#F7D86C;
+  background:rgba(255,255,255,.09);
+  box-shadow:0 0 20px rgba(212,175,55,.18);
+}
+
+.input-box::after{
+  content:"";
+  position:absolute; left:0; bottom:0;
+  width:0; height:2px;
+  background:#D4AF37;
+  transition:.35s;
+}
+.input-box:focus-within::after{ width:100%; }
+
+.input-box i{ color:#D4AF37; font-size:18px; width:20px; }
+.input-box .eye{ cursor:pointer; opacity:.8; }
+.input-box .eye:hover{ opacity:1; }
+
+.input-box input{
+  flex:1;
+  border:none; background:none; outline:none;
+  color:#fff; font-size:15px;
+}
+.input-box input::placeholder{ color:#a9bdb1; }
+
+.hint{
+  display:block;
+  margin-top:6px;
+  font-size:12.5px;
+  color:#FFB4B4;
+}
+
+/*=========== ACTIONS ===========*/
+.forgot{ display:flex; justify-content:flex-end; margin:6px 0 26px; }
+.forgot a{ color:#E8C96C; text-decoration:none; font-size:14px; transition:.3s; }
+.forgot a:hover{ color:#FFF2AF; }
+
+.login-btn,
+.register-btn{
+  position:relative;
+  overflow:hidden;
+  width:100%;
+  border:none;
+  border-radius:16px;
+  padding:16px;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:2px;
+  color:#032013;
+  background:linear-gradient(180deg,#FFECA7,#D4AF37);
+  transition:.35s;
+  box-shadow:0 8px 25px rgba(212,175,55,.25);
+}
+
+.register-card .register-btn {
+    width: 100%;
+
+    padding: 12px;
+
+    min-height: 45px;
+
+    border-radius: 13px;
+
+    font-size: 15px;
+
+    letter-spacing: 1.8px;
+}
+
+.login-btn:hover:not(:disabled),
+.register-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 15px 35px rgba(212,175,55,.45);
+}
+
+.login-btn:disabled{ opacity:.7; cursor:not-allowed; }
+
+.login-btn::before{
+  content:"";
+  position:absolute; top:0; left:-120%;
+  width:60%; height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-25deg);
+  transition:.8s;
+}
+.login-btn:hover::before{ left:160%; }
+
+/*=========== DIVIDER + FOOTER ===========*/
+.divider{ display:flex; align-items:center; gap:15px; margin:22px 0; }
+.divider span{ flex:1; height:1px; background:rgba(212,175,55,.22); }
+.divider p{ color:#D4AF37; font-size:13px; letter-spacing:3px; }
+
+.register{ font-size:14px; text-align:center; color:#e2e2e2; }
+.register a{ color:#F5D97A; text-decoration:none; font-weight:600; }
+.register a:hover{ color:#fff; }
+
+/*=========== MESSAGES ===========*/
+.error{
+  font-size:14px; margin-top:14px; padding:10px 14px;
+  border-radius:12px;
+  background:rgba(220,53,69,.16);
+  color:#FFB4B4; text-align:center;
+}
+.success{
+  font-size:14px; margin-top:14px; padding:10px 14px;
+  border-radius:12px;
+  background:rgba(25,135,84,.18);
+  color:#8EF5B3; text-align:center;
+}
+
+/* =====================================================
+   FORGOT PASSWORD CARD
+===================================================== */
+
+/*=========== FORGOT CARD — FULLY INTEGRATED ===========*/
+
+.forgot-card {
+    position: relative;
+    z-index: 20;
+
+    /* KEEP YOUR ORIGINAL SIZE */
+    width: 460px;
+    max-width: 92%;
+
+    padding: 42px 38px;
+
+    border-radius: 28px;
+
+    /*
+     * NO OUTER CARD BACKGROUND
+     */
+    background: transparent;
+
+    /*
+     * IMPORTANT:
+     * No backdrop blur, otherwise a rectangular
+     * blurred box will appear around the form.
+     */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    /*
+     * NO OUTER BORDER
+     */
+    border: none;
+
+    /*
+     * NO OUTER SHADOW
+     */
+    box-shadow: none;
+
+    animation: fadeCard .8s ease both;
+
+    transition: transform .4s ease;
+}
+
+
+/*=========== HOVER ===========*/
+
+.forgot-card:hover {
+    transform: translateY(-3px);
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+}
+
+
+/* =====================================================
+   FORGOT PASSWORD HEADING
+===================================================== */
+
+.forgot-card h1 {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    text-align: center;
+
+    font-size: 48px;
+
+    font-weight: 700;
+
+    line-height: 1.05;
+
+    margin: 0 0 10px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #FFF8D6 0%,
+            #F5D97A 50%,
+            #D4AF37 100%
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    text-shadow:
+        0 2px 18px rgba(0, 0, 0, .35);
+}
+
+
+/* =====================================================
+   FORGOT PASSWORD SUBTITLE
+===================================================== */
+
+.forgot-card .subtitle {
+
+    text-align: center;
+
+    color: #E4DCC2;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    margin: 8px 0 26px;
+}
+
+
+/* =====================================================
+   FORGOT PASSWORD INPUT
+===================================================== */
+
+.forgot-card .input-group {
+    margin-bottom: 20px;
+}
+
+.forgot-card .input-group label {
+
+    display: block;
+
+    color: #EADCA9;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-bottom: 9px;
+}
+
+.forgot-card .input-box {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 52px;
+
+    padding: 13px 17px;
+
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, .06);
+
+    border: 1px solid rgba(212, 175, 55, .20);
+
+    transition: .35s ease;
+
+    overflow: hidden;
+}
+
+.forgot-card .input-box:hover {
+
+    border-color: rgba(212, 175, 55, .55);
+}
+
+.forgot-card .input-box:focus-within {
+
+    border-color: #F7D86C;
+
+    background: rgba(255, 255, 255, .09);
+
+    box-shadow:
+        0 0 20px rgba(212, 175, 55, .18);
+}
+
+.forgot-card .input-box::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: #D4AF37;
+
+    transition: .35s ease;
+}
+
+.forgot-card .input-box:focus-within::after {
+
+    width: 100%;
+}
+
+.forgot-card .input-box i {
+
+    color: #D4AF37;
+
+    font-size: 19px;
+
+    width: 20px;
+
+    flex-shrink: 0;
+}
+
+.forgot-card .input-box input {
+
+    flex: 1;
+
+    width: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #fff;
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 15px;
+}
+
+.forgot-card .input-box input::placeholder {
+
+    color: #A9BDB1;
+}
+
+
+/* =====================================================
+   SEND OTP BUTTON
+===================================================== */
+
+.forgot-card .login-btn,
+.forgot-card .register-btn,
+.forgot-card .forgot-btn {
+
+    position: relative;
+
+    overflow: hidden;
+
+    width: 100%;
+
+    min-height: 52px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    padding: 14px 18px;
+
+    cursor: pointer;
+
+    font-family: 'Inter', sans-serif;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.8px;
+
+    color: #032013;
+
+    background:
+        linear-gradient(
+            180deg,
+            #FFECA7,
+            #D4AF37
+        );
+
+    box-shadow:
+        0 8px 25px rgba(212, 175, 55, .25);
+
+    transition: .35s ease;
+}
+
+.forgot-card .login-btn:hover,
+.forgot-card .register-btn:hover,
+.forgot-card .forgot-btn:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 35px rgba(212, 175, 55, .40);
+}
+
+.forgot-card button:disabled {
+
+    opacity: .65;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* =====================================================
+   REGISTER CARD
+===================================================== */
+
+.register-card {
+    width: 560px;
+
+    /* Important: compact enough for viewport */
+    padding: 18px 30px;
+
+    max-height: calc(100vh - 20px);
+}
+
+
+/* =====================================================
+   FORGOT CARD
+===================================================== */
+
+.forgot-card {
+    width: 460px;
+    padding: 38px 35px;
+}
+
+/* =====================================================
+   REGISTER HEADING
+===================================================== */
+
+.register-card h1 {
+    font-family: 'Cormorant Garamond', serif;
+
+    text-align: center;
+
+    margin: 0 0 3px;
+
+    font-size: 38px;
+
+    line-height: 1.05;
+
+    background:
+        linear-gradient(
+            180deg,
+            #FFF6CC,
+            #F5D97A,
+            #D4AF37
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* Register subtitle */
+
+.register-card .subtitle {
+    text-align: center;
+
+    color: #e4dcc2;
+
+    font-size: 12px;
+
+    margin: 3px 0 12px;
+
+    line-height: 1.35;
+}
+
+
+/* Keep forgot page unchanged */
+
+.forgot-card h1 {
+    font-size: 48px;
+}
+
+.forgot-card .subtitle {
+    margin: 8px 0 25px;
+}
+
+/* =====================================================
+   REGISTER FORM — COMPACT SPACING
+===================================================== */
+
+.register-card .input-group {
+    margin-bottom: 8px;
+}
+
+
+.register-card .input-group label {
+    display: block;
+
+    color: #EADCA9;
+
+    font-size: 13px;
+
+    margin-bottom: 5px;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   REGISTER INPUT BOX
+===================================================== */
+
+.register-card .input-box {
+    min-height: 43px;
+
+    padding: 9px 15px;
+
+    gap: 10px;
+
+    border-radius: 13px;
+}
+
+
+.register-card .input-box i {
+    font-size: 17px;
+
+    width: 19px;
+}
+
+
+.register-card .input-box input {
+    font-size: 14px;
+}
+
+.register-card .row {
+    display: flex;
+
+    gap: 12px;
+
+    margin: 0;
+}
+
+
+.register-card .row .input-group {
+    flex: 1;
+}
+
+.register-card .upload-box {
+    padding: 8px 12px;
+
+    min-height: 42px;
+
+    border: 1px dashed rgba(212, 175, 55, .35);
+
+    border-radius: 13px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, .04);
+}
+
+
+.register-card .upload-box input {
+    width: 100%;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    color: #D4AF37;
+}
+
+
+.row{ display:flex; gap:15px; }
+.row .input-group{ flex:1; }
+
+.upload-box{
+  padding:15px;
+  border:2px dashed rgba(212,175,55,.35);
+  border-radius:16px;
+  text-align:center;
+  background:rgba(255,255,255,.04);
+}
+.upload-box:hover{ border-color:#D4AF37; background:rgba(212,175,55,.06); }
+.upload-box input{ width:100%; cursor:pointer; color:#D4AF37; }
+
+.preview{ display:flex; justify-content:center; margin:12px 0; }
+.preview img{
+  width:120px; height:120px; border-radius:50%; object-fit:cover;
+  border:4px solid rgba(212,175,55,.45);
+  box-shadow:0 0 30px rgba(212,175,55,.25);
+}
+
+/*=========== ANIMATIONS ===========*/
+@keyframes pageFade{ from{ opacity:0; transform:scale(1.02); } to{ opacity:1; transform:scale(1); } }
+@keyframes fadeCard{ from{ opacity:0; transform:translateY(30px) scale(.96); } to{ opacity:1; transform:none; } }
+
+/*=========== RESPONSIVE ===========*/
+@media(max-width:900px){
+  .register-card{ width:95%; padding:28px; }
+  .row{ flex-direction:column; gap:0; }
+  .preview img{ width:90px; height:90px; }
+}
+
+@media(max-width:768px){
+  .login-card{ width:92%; padding:35px 26px; }
+  .login-card h1{ font-size:38px; }
+  .subtitle{ font-size:14px; margin-bottom:22px; }
+  .input-box{ padding:12px 15px; }
+  .login-btn{ padding:14px; }
+  .login-page{ background-attachment:scroll; }
+}
+
+@media(max-width:480px){
+  .login-card{ padding:30px 20px; border-radius:22px; }
+  .login-card h1{ font-size:32px; }
+  .subtitle{ font-size:13px; }
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .register-page {
+        height: auto;
+        min-height: 100vh;
+
+        padding: 20px 0;
+
+        overflow-y: auto;
+
+        background-attachment: scroll;
+    }
+
+    .register-card {
+        width: 95%;
+
+        max-height: none;
+
+        padding: 24px;
+    }
+
+    .register-card h1 {
+        font-size: 38px;
+    }
+
+    .register-card .row {
+        flex-direction: column;
+
+        gap: 0;
+    }
+
+    .register-card .preview img {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .register-page {
+        padding: 18px 0;
+    }
+
+    .register-card {
+        width: 92%;
+
+        padding: 22px 20px;
+
+        border-radius: 22px;
+    }
+
+    .register-card h1 {
+        font-size: 34px;
+    }
+
+    .register-card .subtitle {
+        font-size: 12px;
+    }
+
+    .register-card .input-box {
+        min-height: 44px;
+
+        padding: 10px 14px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .register-card {
+        width: 94%;
+
+        padding: 20px 16px;
+
+        border-radius: 20px;
+    }
+
+    .register-card h1 {
+        font-size: 31px;
+    }
+
+    .register-card .input-group {
+        margin-bottom: 9px;
+    }
+
+    .register-card .register-btn {
+        padding: 12px;
+    }
+}

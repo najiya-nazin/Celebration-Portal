@@ -1,0 +1,16 @@
+:host {
+    display: block;
+    min-height: 100vh;
+}
+
+.user-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+}
+
+.user-layout-content {
+    flex: 1;
+    min-width: 0;
+}

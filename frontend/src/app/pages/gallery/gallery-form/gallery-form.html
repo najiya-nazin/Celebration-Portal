@@ -1,0 +1,368 @@
+<div class="gallery-page">
+
+  <!-- =========================================
+       PAGE HEADER
+  ========================================== -->
+
+  <div class="page-header">
+
+    <button
+      type="button"
+      class="back-btn"
+      (click)="cancel()">
+
+      <span class="material-icons">
+        arrow_back
+      </span>
+
+    </button>
+
+    <div class="header-content">
+
+      <h1>
+        {{ isEditMode ? 'Edit Gallery Image' : 'Upload Gallery Image' }}
+      </h1>
+
+      <p>
+        {{ isEditMode
+          ? 'Update the details of this gallery image'
+          : 'Upload a new image to the Onam celebration gallery'
+        }}
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================
+       MAIN FORM CARD
+  ========================================== -->
+
+  <div class="form-card">
+
+    <!-- Form Header -->
+
+    <div class="form-header">
+
+      <div class="form-icon">
+
+        <span class="material-icons">
+          photo_library
+        </span>
+
+      </div>
+
+      <div>
+
+        <h2>
+          Image Details
+        </h2>
+
+        <p>
+          Provide the details to upload a new gallery image
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================
+         FORM
+    ====================================== -->
+
+    <form
+      [formGroup]="galleryForm"
+      (ngSubmit)="submit()">
+
+
+      <!-- =================================
+           TITLE
+      ================================== -->
+
+      <!-- =================================
+     TITLE + CATEGORY
+================================== -->
+
+<div class="form-row">
+
+  <!-- TITLE -->
+
+  <div class="form-group">
+
+    <label>
+      Title <span>*</span>
+    </label>
+
+    <div class="input-wrapper">
+
+      <span class="material-icons">
+        title
+      </span>
+
+      <input
+        type="text"
+        formControlName="title"
+        placeholder="Enter image title">
+
+    </div>
+
+    <small
+      class="error"
+      *ngIf="
+        galleryForm.get('title')?.touched &&
+        galleryForm.get('title')?.invalid
+      ">
+
+      Title is required.
+
+    </small>
+
+  </div>
+
+
+  <!-- CATEGORY -->
+
+  <div class="form-group">
+
+    <label>
+      Category <span>*</span>
+    </label>
+
+    <div class="input-wrapper select-wrapper">
+
+      <select formControlName="category">
+
+        <option value="">
+          Select Category
+        </option>
+
+        <option
+          *ngFor="let category of categories"
+          [value]="category.id">
+
+          {{ category.name }}
+
+        </option>
+
+      </select>
+
+    </div>
+
+    <small
+      class="error"
+      *ngIf="
+        galleryForm.get('category')?.touched &&
+        galleryForm.get('category')?.invalid
+      ">
+
+      Category is required.
+
+    </small>
+
+  </div>
+
+</div>
+
+
+      <!-- =================================
+           DESCRIPTION
+      ================================== -->
+
+      <div class="form-group">
+
+        <label>
+          Description
+        </label>
+
+        <div class="textarea-wrapper">
+
+          <textarea
+            rows="4"
+            maxlength="1000"
+            formControlName="description"
+            placeholder="Enter image description...">
+          </textarea>
+
+          <small class="counter">
+
+            {{ galleryForm.get('description')?.value?.length || 0 }}/1000
+
+          </small>
+
+        </div>
+
+      </div>
+
+
+      <!-- =================================
+           FEATURED
+      ================================== -->
+
+      <div class="featured-card">
+
+        <div class="featured-left">
+
+          <div class="featured-icon">
+
+            <span class="material-icons">
+              star
+            </span>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Mark as Featured
+            </strong>
+
+            <p>
+              Display this image prominently in the gallery
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <label class="switch">
+
+          <input
+            type="checkbox"
+            formControlName="is_featured">
+
+          <span class="slider"></span>
+
+        </label>
+
+      </div>
+
+
+      <!-- =================================
+           IMAGE UPLOAD
+      ================================== -->
+
+      <div class="form-group">
+
+        <label>
+
+          Image
+          <span *ngIf="!isEditMode">*</span>
+
+        </label>
+
+
+        <div
+          class="upload-box"
+          [class.has-preview]="imagePreview">
+
+
+          <!-- Hidden file input -->
+
+          <input
+            type="file"
+            id="galleryImage"
+            accept="image/*"
+            (change)="onFileSelected($event)">
+
+
+          <label
+            for="galleryImage"
+            class="upload-content">
+
+
+            <!-- Preview -->
+
+            <ng-container *ngIf="imagePreview; else uploadPlaceholder">
+
+              <img
+                [src]="imagePreview"
+                alt="Image Preview"
+                class="image-preview">
+
+              <div class="preview-overlay">
+
+                <span class="material-icons">
+                  photo_camera
+                </span>
+
+                <span>
+                  Click to change image
+                </span>
+
+              </div>
+
+            </ng-container>
+
+
+            <!-- Upload Placeholder -->
+
+            <ng-template #uploadPlaceholder>
+
+              <div class="upload-icon">
+
+                <span class="material-icons">
+                  cloud_upload
+                </span>
+
+              </div>
+
+              <strong>
+                Click to upload gallery image
+              </strong>
+
+              <small>
+                PNG, JPG, JPEG or WebP · Maximum 5MB
+              </small>
+
+            </ng-template>
+
+
+          </label>
+
+        </div>
+
+      </div>
+
+
+      <!-- =================================
+           ACTIONS
+      ================================== -->
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="cancel()">
+
+          Cancel
+
+        </button>
+
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="submitting">
+
+          <span class="material-icons">
+
+            {{ isEditMode ? 'save' : 'cloud_upload' }}
+
+          </span>
+
+          {{ isEditMode ? 'Update Image' : 'Upload Image' }}
+
+        </button>
+
+      </div>
+
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,46 @@
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.status {
+    margin-bottom: 20px;
+}
+
+.badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.pending {
+    background: #f59e0b;
+}
+
+.approved {
+    background: #16a34a;
+}
+
+.rejected {
+    background: #dc2626;
+}
+
+.info p {
+    margin: 10px 0;
+}
+
+.loading,
+.empty {
+    text-align: center;
+    margin-top: 50px;
+    color: #666;
+}

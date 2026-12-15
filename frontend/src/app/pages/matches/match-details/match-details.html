@@ -1,0 +1,93 @@
+<div class="page-header">
+
+    <button type="button" class="back-btn" (click)="goBack()">
+        <span class="material-icons">arrow_back</span>
+    </button>
+
+    <div class="page-title-content">
+        <h1>Match Details</h1>
+        <p>View fixture and schedule information</p>
+    </div>
+
+    <!-- <div class="header-actions" *ngIf="match">
+        <button type="button" class="edit-btn" (click)="editMatch()">
+            <span class="material-icons">edit</span>
+            Edit
+        </button>
+        <button type="button" class="delete-btn" (click)="deleteMatch()">
+            <span class="material-icons">delete_outline</span>
+            Delete
+        </button>
+    </div> -->
+
+</div>
+
+
+<div class="loading-state" *ngIf="loading">
+    <span class="material-icons loading-icon">sync</span>
+    <p>Loading match details...</p>
+</div>
+
+
+<div class="details-card" *ngIf="!loading && match">
+
+    <div class="status-row">
+        <span class="game-badge">{{ match.game_title }}</span>
+        <span class="status-badge" [ngClass]="match.status.toLowerCase()">
+            <span class="status-dot"></span>
+            {{ match.status_display || match.status }}
+        </span>
+    </div>
+
+
+    <div class="matchup-block" *ngIf="match.team_a_detail || match.team_b_detail">
+
+        <div class="team-side">
+            <div class="team-circle">{{ (match.team_a_detail?.name || '?').charAt(0) }}</div>
+            <strong>{{ match.team_a_detail?.name || 'TBD' }}</strong>
+        </div>
+
+        <div class="vs-block">VS</div>
+
+        <div class="team-side">
+            <div class="team-circle">{{ (match.team_b_detail?.name || '?').charAt(0) }}</div>
+            <strong>{{ match.team_b_detail?.name || 'TBD' }}</strong>
+        </div>
+
+    </div>
+
+    <div class="individual-block" *ngIf="!match.team_a_detail && !match.team_b_detail">
+        <span class="material-icons">person</span>
+        Individual Event
+    </div>
+
+
+    <div class="meta-grid">
+
+        <div class="meta-item">
+            <span class="material-icons">calendar_today</span>
+            <div>
+                <small>Date</small>
+                <strong>{{ match.scheduled_date | date:'MMM d, yyyy' }}</strong>
+            </div>
+        </div>
+
+        <div class="meta-item">
+            <span class="material-icons">schedule</span>
+            <div>
+                <small>Time</small>
+                <strong>{{ formatTime(match.scheduled_time) }}</strong>
+            </div>
+        </div>
+
+        <div class="meta-item">
+            <span class="material-icons">location_on</span>
+            <div>
+                <small>Venue</small>
+                <strong>{{ match.venue }}</strong>
+            </div>
+        </div>
+
+    </div>
+
+</div>

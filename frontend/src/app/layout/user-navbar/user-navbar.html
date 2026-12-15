@@ -1,0 +1,292 @@
+<header class="user-navbar">
+
+    <!-- =========================
+         BRAND
+    ========================== -->
+
+    <a
+        routerLink="/user/dashboard"
+        class="brand">
+
+        <div class="brand-logo">
+
+            <span class="material-icons">
+                local_florist
+            </span>
+
+        </div>
+
+        <div class="brand-content">
+
+            <span class="brand-title">
+                Onam Celebration
+            </span>
+
+        </div>
+
+    </a>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <nav class="nav-links">
+
+        <a
+            *ngFor="let link of navLinks"
+
+            [routerLink]="link.path"
+
+            routerLinkActive="active"
+
+            [routerLinkActiveOptions]="{
+                exact: link.path === '/user/dashboard'
+            }"
+
+            class="nav-link">
+
+            <span class="material-icons nav-icon">
+                {{ link.icon }}
+            </span>
+
+            <span class="nav-label">
+                {{ link.label }}
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- =========================
+         RIGHT ACTIONS
+    ========================== -->
+
+    <div class="navbar-actions">
+
+
+        <!-- Notification -->
+
+        <div class="notification-menu-wrapper">
+
+            <button
+                type="button"
+                class="notification-btn"
+                [class.active]="notificationsOpen"
+                (click)="toggleNotifications()"
+                aria-label="Notifications">
+
+                <span class="material-icons">
+                    notifications_none
+                </span>
+
+                <span
+                    class="notification-badge"
+                    *ngIf="unreadCount > 0">
+
+                    {{ unreadCount > 99 ? '99+' : unreadCount }}
+
+                </span>
+
+            </button>
+
+            <div
+                class="notification-dropdown"
+                *ngIf="notificationsOpen">
+
+                <div class="notif-dropdown-header">
+                    <div class="notif-title-group">
+                        <strong>Notifications</strong>
+                        <span class="notif-unread-pill" *ngIf="unreadCount > 0">
+                            {{ unreadCount }} new
+                        </span>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="mark-all-link"
+                        *ngIf="unreadCount > 0"
+                        (click)="markAllRead()">
+                        Mark all read
+                    </button>
+                </div>
+
+                <div class="notif-dropdown-loading" *ngIf="loadingNotifications">
+                    <span class="material-icons spin-icon">sync</span>
+                    <span>Loading notifications...</span>
+                </div>
+
+                <div
+                    class="notif-dropdown-empty"
+                    *ngIf="!loadingNotifications && notifications.length === 0">
+                    <span class="material-icons">notifications_off</span>
+                    <p>You're all caught up!</p>
+                </div>
+
+                <div
+                    class="notif-dropdown-list"
+                    *ngIf="!loadingNotifications && notifications.length > 0">
+
+                    <button
+                        type="button"
+                        class="notif-dropdown-item"
+                        [class.unread]="!item.is_read"
+                        *ngFor="let item of notifications"
+                        (click)="openNotification(item)">
+
+                        <div class="notif-item-icon">
+                            <span class="material-icons">
+                                {{ getNotificationIcon(item.title) }}
+                            </span>
+                        </div>
+
+                        <div class="notif-item-content">
+                            <div class="notif-item-top">
+                                <strong>{{ item.title }}</strong>
+                                <span class="unread-dot" *ngIf="!item.is_read"></span>
+                            </div>
+                            <p>{{ item.message }}</p>
+                            <small *ngIf="item.created_at">
+                                {{ item.created_at | date:'MMM d, h:mm a' }}
+                            </small>
+                        </div>
+
+                    </button>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="notif-dropdown-footer"
+                    (click)="goToAllNotifications()">
+                    View All Notifications
+                    <span class="material-icons">arrow_forward</span>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <span class="nav-divider"></span>
+
+
+        <!-- Profile -->
+
+        <div class="profile-menu-wrapper">
+
+
+            <button
+                type="button"
+                class="profile-trigger"
+                (click)="toggleProfileMenu()">
+
+
+                <div class="profile-avatar">
+
+                    <img
+                        *ngIf="profile.profileImage"
+                        [src]="profile.profileImage"
+                        [alt]="profile.name">
+
+                    <span
+                        *ngIf="!profile.profileImage">
+
+                        {{ initials }}
+
+                    </span>
+
+                </div>
+
+
+                <div class="profile-text">
+
+                    <strong>
+                        {{ profile.name || 'Loading...' }}
+                    </strong>
+
+                    <small>
+                        View Profile
+                    </small>
+
+                </div>
+
+
+                <span
+                    class="material-icons profile-chevron"
+                    [class.open]="profileMenuOpen">
+
+                    expand_more
+
+                </span>
+
+            </button>
+
+
+            <!-- =========================
+                 PROFILE DROPDOWN
+            ========================== -->
+
+            <div
+                class="profile-dropdown"
+                *ngIf="profileMenuOpen">
+
+
+                <a
+                    routerLink="/user/profile"
+                    class="dropdown-item"
+                    (click)="closeProfileMenu()">
+
+                    <span class="material-icons">
+                        person_outline
+                    </span>
+
+                    <span>
+                        My Profile
+                    </span>
+
+                </a>
+
+
+                <a
+                    routerLink="/user/certificates"
+                    class="dropdown-item"
+                    (click)="closeProfileMenu()">
+
+                    <span class="material-icons">
+                        workspace_premium
+                    </span>
+
+                    <span>
+                        My Certificates
+                    </span>
+
+                </a>
+
+
+                <div class="dropdown-divider"></div>
+
+
+                <button
+                    type="button"
+                    class="dropdown-item logout-item"
+                    (click)="logout()">
+
+                    <span class="material-icons">
+                        logout
+                    </span>
+
+                    <span>
+                        Logout
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>

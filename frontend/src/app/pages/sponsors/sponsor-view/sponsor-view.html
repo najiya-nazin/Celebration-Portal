@@ -1,0 +1,305 @@
+<div class="sponsors-page">
+
+  <!-- Hero Banner -->
+  <section class="hero-section">
+    <div class="hero-badge">
+      <span class="material-icons">handshake</span>
+      <span>Onam Celebration Partners</span>
+    </div>
+
+    <h1>Our Sponsors &amp; Partners</h1>
+    <p>
+      Celebrating the generous organizations and community partners powering our Onam festivities.
+    </p>
+
+    <div class="hero-stats" *ngIf="!loading && !errorMessage">
+      <div class="hero-stat">
+        <strong>{{ sponsors.length }}</strong>
+        <span>Active Sponsors</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <strong>{{ visibleTiers.length }}</strong>
+        <span>Sponsor Tiers</span>
+      </div>
+      <a routerLink="/user/contact" class="become-sponsor-btn">
+        <span class="material-icons">mail</span>
+        Partner With Us
+      </a>
+    </div>
+  </section>
+
+  <!-- Interactive Search & Tier Filter Bar -->
+  <div class="filter-bar" *ngIf="!loading && !errorMessage && sponsors.length > 0">
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search sponsors by name or description...">
+      <button
+        *ngIf="searchText"
+        type="button"
+        class="clear-search"
+        (click)="searchText = ''"
+        aria-label="Clear search">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <div class="tier-pills">
+      <button
+        type="button"
+        class="pill"
+        [class.active]="selectedTier === 'All'"
+        (click)="selectTier('All')">
+        All ({{ getTierCount('All') }})
+      </button>
+
+      <button
+        type="button"
+        *ngFor="let tier of tiers"
+        class="pill"
+        [hidden]="getTierCount(tier.key) === 0"
+        [class.active]="selectedTier === tier.key"
+        (click)="selectTier(tier.key)">
+        <span class="material-icons pill-icon">{{ tier.icon }}</span>
+        {{ tier.key }} ({{ getTierCount(tier.key) }})
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="state-card" *ngIf="loading">
+    <span class="material-icons loading-icon">sync</span>
+    <p>Loading sponsors...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="state-card" *ngIf="!loading && errorMessage">
+    <span class="material-icons state-icon error">error_outline</span>
+    <h3>Unable to load sponsors</h3>
+    <p>{{ errorMessage }}</p>
+    <button type="button" class="action-btn" (click)="loadSponsors()">Try Again</button>
+  </div>
+
+  <!-- Empty -->
+  <div class="state-card" *ngIf="!loading && !errorMessage && filteredSponsors.length === 0">
+    <span class="material-icons state-icon">handshake</span>
+    <h3>No sponsors found</h3>
+    <p *ngIf="searchText || selectedTier !== 'All'">
+      No sponsors match your current search or tier filter.
+    </p>
+    <p *ngIf="!searchText && selectedTier === 'All'">
+      Sponsor announcements will appear here soon.
+    </p>
+    <button
+      *ngIf="searchText || selectedTier !== 'All'"
+      type="button"
+      class="action-btn"
+      (click)="clearFilters()">
+      Reset Filters
+    </button>
+  </div>
+
+  <!-- Sponsor Tiers -->
+  <div *ngIf="!loading && !errorMessage && filteredSponsors.length > 0">
+
+    <section class="tier-section" *ngFor="let tier of visibleTiers">
+
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="tier-icon-wrap" [ngClass]="tier.badgeClass">
+            <span class="material-icons">{{ tier.icon }}</span>
+          </span>
+          <h2>{{ tier.label }}</h2>
+        </div>
+        <span class="tier-count">{{ getSponsorsByTier(tier.key).length }}</span>
+      </div>
+
+      <!-- Featured Layout for Title Sponsor -->
+      <div class="title-stack" *ngIf="tier.key === 'Title'">
+        <article
+          class="title-card"
+          *ngFor="let sponsor of getSponsorsByTier(tier.key)"
+          (click)="openSponsorModal(sponsor)">
+
+          <div class="title-logo-wrap">
+            <img [src]="getMediaUrl(sponsor.logo)" [alt]="sponsor.name">
+          </div>
+
+          <div class="title-content">
+            <div class="card-badges">
+              <span class="level-badge tier-title">
+                <span class="material-icons">emoji_events</span>
+                Title Sponsor
+              </span>
+              <span class="promo-tag" *ngIf="sponsor.promo_media">
+                <span class="material-icons">{{ isVideo(sponsor.promo_media) ? 'play_circle' : 'image' }}</span>
+                {{ isVideo(sponsor.promo_media) ? 'Promo Video' : 'Promo Showcase' }}
+              </span>
+            </div>
+
+            <h3>{{ sponsor.name }}</h3>
+            <p>{{ sponsor.description || 'Official Title Sponsor of the Onam Celebration.' }}</p>
+
+            <div class="card-actions" (click)="$event.stopPropagation()">
+              <button
+                type="button"
+                class="details-btn"
+                (click)="openSponsorModal(sponsor)">
+                <span class="material-icons">visibility</span>
+                Explore Sponsor
+              </button>
+
+              <a
+                *ngIf="sponsor.website"
+                [href]="sponsor.website"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="website-btn">
+                <span class="material-icons">open_in_new</span>
+                Visit Website
+              </a>
+            </div>
+          </div>
+
+        </article>
+      </div>
+
+      <!-- Grid Layout for Gold / Silver / Bronze / Partner -->
+      <div class="card-grid" *ngIf="tier.key !== 'Title'">
+        <article
+          class="sponsor-card"
+          *ngFor="let sponsor of getSponsorsByTier(tier.key)"
+          (click)="openSponsorModal(sponsor)">
+
+          <div class="card-top-row">
+            <span class="level-badge" [ngClass]="tier.badgeClass">
+              <span class="material-icons">{{ tier.icon }}</span>
+              {{ sponsor.level }}
+            </span>
+
+            <span class="promo-chip" *ngIf="sponsor.promo_media" [title]="isVideo(sponsor.promo_media) ? 'Includes Promo Video' : 'Includes Promo Banner'">
+              <span class="material-icons">{{ isVideo(sponsor.promo_media) ? 'play_circle' : 'collections' }}</span>
+            </span>
+          </div>
+
+          <div class="sponsor-logo-wrap">
+            <img [src]="getMediaUrl(sponsor.logo)" [alt]="sponsor.name">
+          </div>
+
+          <h3>{{ sponsor.name }}</h3>
+          <p>{{ sponsor.description || 'Proudly supporting our Onam Celebration.' }}</p>
+
+          <div class="card-actions" (click)="$event.stopPropagation()">
+            <button
+              type="button"
+              class="details-btn"
+              (click)="openSponsorModal(sponsor)">
+              <span class="material-icons">visibility</span>
+              Details
+            </button>
+
+            <a
+              *ngIf="sponsor.website"
+              [href]="sponsor.website"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="website-btn">
+              <span class="material-icons">open_in_new</span>
+              Website
+            </a>
+          </div>
+
+        </article>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- Interactive Sponsor Detail Modal -->
+  <div class="modal-backdrop" *ngIf="selectedSponsor" (click)="closeModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+
+      <button type="button" class="modal-close" (click)="closeModal()" aria-label="Close">
+        <span class="material-icons">close</span>
+      </button>
+
+      <button
+        type="button"
+        class="modal-nav prev"
+        *ngIf="selectedIndex > 0"
+        (click)="prevSponsor()"
+        aria-label="Previous sponsor">
+        <span class="material-icons">chevron_left</span>
+      </button>
+
+      <button
+        type="button"
+        class="modal-nav next"
+        *ngIf="selectedIndex < filteredSponsors.length - 1"
+        (click)="nextSponsor()"
+        aria-label="Next sponsor">
+        <span class="material-icons">chevron_right</span>
+      </button>
+
+      <div class="modal-header">
+        <div class="modal-logo">
+          <img [src]="getMediaUrl(selectedSponsor.logo)" [alt]="selectedSponsor.name">
+        </div>
+
+        <div class="modal-title-block">
+          <span class="level-badge" [ngClass]="getTierMeta(selectedSponsor.level).badgeClass">
+            <span class="material-icons">{{ getTierMeta(selectedSponsor.level).icon }}</span>
+            {{ getTierMeta(selectedSponsor.level).label }}
+          </span>
+          <h2>{{ selectedSponsor.name }}</h2>
+        </div>
+      </div>
+
+      <!-- Promo Media Showcase (Image or Video) -->
+      <div class="modal-promo" *ngIf="selectedSponsor.promo_media">
+        <video
+          *ngIf="isVideo(selectedSponsor.promo_media)"
+          [src]="getMediaUrl(selectedSponsor.promo_media)"
+          controls
+          playsinline>
+        </video>
+
+        <img
+          *ngIf="!isVideo(selectedSponsor.promo_media)"
+          [src]="getMediaUrl(selectedSponsor.promo_media)"
+          [alt]="selectedSponsor.name + ' showcase'">
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-description">
+          {{ selectedSponsor.description || 'Proud partner supporting our Onam Celebration events and community.' }}
+        </p>
+
+        <div class="modal-actions" *ngIf="selectedSponsor.website">
+          <a
+            [href]="selectedSponsor.website"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="website-btn primary-link">
+            <span class="material-icons">open_in_new</span>
+            Visit Official Website
+          </a>
+
+          <button
+            type="button"
+            class="copy-btn"
+            (click)="copyWebsite(selectedSponsor.website!)">
+            <span class="material-icons">{{ copiedWebsite ? 'check' : 'content_copy' }}</span>
+            {{ copiedWebsite ? 'Link Copied!' : 'Copy Website URL' }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

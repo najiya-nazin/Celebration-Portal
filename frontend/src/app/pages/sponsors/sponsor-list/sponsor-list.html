@@ -1,0 +1,798 @@
+<!-- =====================================================
+     PAGE HEADER
+===================================================== -->
+
+<div class="page-header">
+
+  <div class="page-title-section">
+
+    <div class="page-icon">
+      <span class="material-icons">
+        handshake
+      </span>
+    </div>
+
+    <div class="page-title-content">
+
+      <h1>Sponsors</h1>
+
+      <p>
+        Manage Onam Celebration sponsors.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <a
+    routerLink="/admin/sponsors/add"
+    class="add-btn">
+
+    <span class="material-icons">
+      add
+    </span>
+
+    Add Sponsor
+
+  </a>
+
+</div>
+
+
+
+<!-- =====================================================
+     STATISTICS
+===================================================== -->
+
+<div class="statistics-grid">
+
+  <!-- TOTAL -->
+
+  <div class="stat-card">
+
+    <div class="stat-icon total">
+
+      <span class="material-icons">
+        handshake
+      </span>
+
+    </div>
+
+    <div class="stat-content">
+
+      <span class="stat-label">
+        Total Sponsors
+      </span>
+
+      <strong>
+        {{ totalSponsors }}
+      </strong>
+
+      <small>
+        All sponsors
+      </small>
+
+    </div>
+
+  </div>
+
+
+  <!-- ACTIVE -->
+
+  <div class="stat-card">
+
+    <div class="stat-icon active">
+
+      <span class="material-icons">
+        check_circle
+      </span>
+
+    </div>
+
+    <div class="stat-content">
+
+      <span class="stat-label">
+        Active Sponsors
+      </span>
+
+      <strong>
+        {{ activeSponsors }}
+      </strong>
+
+      <small>
+        Currently active
+      </small>
+
+    </div>
+
+  </div>
+
+
+  <!-- INACTIVE -->
+
+  <div class="stat-card">
+
+    <div class="stat-icon inactive">
+
+      <span class="material-icons">
+        cancel
+      </span>
+
+    </div>
+
+    <div class="stat-content">
+
+      <span class="stat-label">
+        Inactive Sponsors
+      </span>
+
+      <strong>
+        {{ inactiveSponsors }}
+      </strong>
+
+      <small>
+        Currently inactive
+      </small>
+
+    </div>
+
+  </div>
+
+
+  <!-- LEVELS -->
+
+  <div class="stat-card">
+
+    <div class="stat-icon level">
+
+      <span class="material-icons">
+        workspace_premium
+      </span>
+
+    </div>
+
+    <div class="stat-content">
+
+      <span class="stat-label">
+        Sponsor Levels
+      </span>
+
+      <strong>
+        {{ getUniqueLevels() }}
+      </strong>
+
+      <small>
+        Available levels
+      </small>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="filter-card">
+
+    <!-- Level -->
+    <div class="filter-group">
+
+        <select
+            [(ngModel)]="level"
+            (ngModelChange)="onFilterChange()">
+
+            <option value="">All Levels</option>
+            <option value="Platinum">Platinum</option>
+            <option value="Gold">Gold</option>
+            <option value="Silver">Silver</option>
+            <option value="Bronze">Bronze</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- Status -->
+    <div class="filter-group">
+
+        <select
+            [(ngModel)]="status"
+            (ngModelChange)="onFilterChange()">
+
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- Search -->
+    <div class="filter-group search-group">
+
+
+        <div class="search-input-wrapper">
+
+            <span class="material-icons">
+                search
+            </span>
+
+            <input
+                type="text"
+                placeholder="Search sponsor..."
+                [(ngModel)]="search"
+                (ngModelChange)="onSearchChange()">
+
+        </div>
+
+    </div>
+
+
+    <!-- Clear -->
+    <button
+        type="button"
+        class="clear-btn"
+        *ngIf="search"
+        (click)="clearSearch()">
+
+        <span class="material-icons">
+            close
+        </span>
+
+        Clear
+
+    </button>
+
+</div>
+
+
+
+<!-- =====================================================
+     TABLE CARD
+===================================================== -->
+
+<div class="table-card">
+
+  <div class="table-wrapper">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>LOGO</th>
+
+          <th>NAME</th>
+
+          <th>LEVEL</th>
+
+          <th>WEBSITE</th>
+
+          <th>STATUS</th>
+
+          <th>ORDER</th>
+
+          <th>ACTIONS</th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+
+        <!-- LOADING -->
+
+        <tr *ngIf="loading">
+
+          <td
+            colspan="7"
+            class="loading-cell">
+
+            <span class="material-icons loading-icon">
+              sync
+            </span>
+
+            Loading sponsors...
+
+          </td>
+
+        </tr>
+
+
+
+        <!-- SPONSORS -->
+
+        <tr
+          *ngFor="let sponsor of sponsors"
+          [class.hidden-row]="loading">
+
+
+          <!-- LOGO -->
+
+          <td>
+
+            <div class="logo-wrapper">
+
+              <img
+                [src]="mediaUrl + sponsor.logo"
+                [alt]="sponsor.name"
+                class="sponsors-logo">
+
+            </div>
+
+          </td>
+
+
+
+          <!-- NAME -->
+
+          <td>
+
+            <div class="sponsor-name">
+
+              <strong>
+                {{ sponsor.name }}
+              </strong>
+
+            </div>
+
+          </td>
+
+
+
+          <!-- LEVEL -->
+
+          <td>
+
+            <span
+              class="level-badge"
+              [ngClass]="
+                sponsor.level?.toLowerCase()
+              ">
+
+              <span class="material-icons">
+                workspace_premium
+              </span>
+
+              {{ sponsor.level }}
+
+            </span>
+
+          </td>
+
+
+
+          <!-- WEBSITE -->
+
+          <td>
+
+            <a
+              *ngIf="sponsor.website"
+              [href]="sponsor.website"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="website-link">
+
+              Visit
+
+              <span class="material-icons">
+                open_in_new
+              </span>
+
+            </a>
+
+            <span
+              *ngIf="!sponsor.website"
+              class="no-website">
+
+              —
+
+            </span>
+
+          </td>
+
+
+
+          <!-- STATUS -->
+
+          <td>
+
+            <span
+              class="status"
+              [class.active]="sponsor.is_active"
+              [class.inactive]="!sponsor.is_active">
+
+              <span class="status-dot"></span>
+
+              {{ sponsor.is_active
+                ? 'Active'
+                : 'Inactive'
+              }}
+
+            </span>
+
+          </td>
+
+
+
+          <!-- ORDER -->
+
+          <td>
+
+            <span class="order-number">
+              {{ sponsor.display_order }}
+            </span>
+
+          </td>
+
+
+
+          <!-- ACTIONS -->
+
+          <td>
+
+            <div class="action-buttons">
+
+              <button
+                type="button"
+                class="preview-btn"
+                (click)="openPreview(sponsor)">
+
+                <span class="material-icons">
+                  visibility
+                </span>
+
+                Preview
+
+              </button>
+
+
+              <button
+                type="button"
+                class="edit-btn"
+                (click)="editSponsor(sponsor.id!)">
+
+                <span class="material-icons">
+                  edit
+                </span>
+
+                Edit
+
+              </button>
+
+
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="deleteSponsor(sponsor.id!)">
+
+                <span class="material-icons">
+                  delete_outline
+                </span>
+
+                Delete
+
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+
+
+        <!-- EMPTY -->
+
+        <tr
+          *ngIf="
+            !loading &&
+            sponsors.length === 0
+          ">
+
+          <td
+            colspan="7"
+            class="empty-cell">
+
+            <span class="material-icons">
+              business_center
+            </span>
+
+            <strong>
+              No Sponsors Found
+            </strong>
+
+            <span>
+              Try changing your search or filter.
+            </span>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <!-- =====================================================
+     TABLE FOOTER
+===================================================== -->
+
+<div class="table-footer">
+
+    <div class="table-info">
+
+        Showing
+        <strong>{{ sponsors.length }}</strong>
+        of
+        <strong>{{ totalCount }}</strong>
+        sponsors
+
+    </div>
+
+
+    <div
+        class="pagination"
+        *ngIf="totalPages > 1">
+
+        <!-- Previous -->
+
+        <button
+            type="button"
+            class="page-btn previous-btn"
+            [disabled]="currentPage === 1"
+            (click)="previousPage()">
+
+            <span class="material-icons">
+                chevron_left
+            </span>
+
+            Previous
+
+        </button>
+
+
+        <!-- Page Numbers -->
+
+        <div class="page-numbers">
+
+            <button
+                type="button"
+                *ngFor="let page of pageNumbers"
+                class="page-number"
+                [class.active]="currentPage === page"
+                (click)="goToPage(page)">
+
+                {{ page }}
+
+            </button>
+
+        </div>
+
+
+        <!-- Next -->
+
+        <button
+            type="button"
+            class="page-btn next-btn"
+            [disabled]="currentPage === totalPages"
+            (click)="nextPage()">
+
+            Next
+
+            <span class="material-icons">
+                chevron_right
+            </span>
+
+        </button>
+
+    </div>
+
+</div>
+
+  </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     PREVIEW MODAL
+===================================================== -->
+
+<div
+  class="preview-overlay"
+  *ngIf="showPreview"
+  (click)="closePreview()">
+
+
+  <div
+    class="preview-modal"
+    (click)="$event.stopPropagation()">
+
+
+    <button
+      type="button"
+      class="close-btn"
+      (click)="closePreview()">
+
+      <span class="material-icons">
+        close
+      </span>
+
+    </button>
+
+
+    <div class="preview-header">
+
+      <div class="preview-logo">
+
+        <img
+          [src]="
+            mediaUrl +
+            selectedSponsor?.logo
+          "
+          [alt]="selectedSponsor?.name">
+
+      </div>
+
+      <div>
+
+        <h2>
+          {{ selectedSponsor?.name }}
+        </h2>
+
+        <span
+          class="preview-status"
+          [class.active]="
+            selectedSponsor?.is_active
+          "
+          [class.inactive]="
+            !selectedSponsor?.is_active
+          ">
+
+          <span class="status-dot"></span>
+
+          {{
+            selectedSponsor?.is_active
+              ? 'Active'
+              : 'Inactive'
+          }}
+
+        </span>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="preview-section">
+
+      <h3>
+        Level
+      </h3>
+
+      <p>
+        {{ selectedSponsor?.level }}
+      </p>
+
+    </div>
+
+
+
+    <div class="preview-section">
+
+      <h3>
+        Description
+      </h3>
+
+      <p>
+        {{
+          selectedSponsor?.description
+          || 'No description available.'
+        }}
+      </p>
+
+    </div>
+
+
+
+    <div
+      class="preview-section"
+      *ngIf="selectedSponsor?.website">
+
+      <h3>
+        Website
+      </h3>
+
+      <a
+        [href]="selectedSponsor?.website"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        {{ selectedSponsor?.website }}
+
+      </a>
+
+    </div>
+
+
+
+    <div
+      class="preview-section"
+      *ngIf="
+        isImage(
+          selectedSponsor?.promo_media
+        )
+      ">
+
+      <h3>
+        Promotional Image
+      </h3>
+
+      <img
+        class="promo-image"
+        [src]="
+          mediaUrl +
+          selectedSponsor?.promo_media
+        "
+        alt="Promotional image">
+
+    </div>
+
+
+
+    <div
+      class="preview-section"
+      *ngIf="
+        isVideo(
+          selectedSponsor?.promo_media
+        )
+      ">
+
+      <h3>
+        Promotional Video
+      </h3>
+
+      <video
+        class="promo-video"
+        controls>
+
+        <source
+          [src]="
+            mediaUrl +
+            selectedSponsor?.promo_media
+          "
+          type="video/mp4">
+
+      </video>
+
+    </div>
+
+
+
+    <div
+      class="preview-section"
+      *ngIf="
+        !selectedSponsor?.promo_media
+      ">
+
+      <h3>
+        Promo Media
+      </h3>
+
+      <p>
+        No promotional media uploaded.
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

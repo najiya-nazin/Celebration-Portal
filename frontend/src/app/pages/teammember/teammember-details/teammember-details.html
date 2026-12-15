@@ -1,0 +1,63 @@
+<div class="page-header">
+    <div class="page-title-section">
+        <div class="page-icon">
+            <span class="material-icons">badge</span>
+        </div>
+        <div class="page-title-content">
+            <h1>Member Details</h1>
+            <p>View this team member's information.</p>
+        </div>
+    </div>
+
+    <button class="add-btn" type="button" (click)="goBack()">
+        <span class="material-icons">arrow_back</span>
+        Back to List
+    </button>
+</div>
+
+<div class="loading-state" *ngIf="loading">
+    <span class="material-icons loading-icon">sync</span>
+    <p>Loading member...</p>
+</div>
+
+<div class="details-card" *ngIf="!loading && member">
+
+    <div class="profile-block">
+        <div class="profile-avatar">{{ member.user_detail?.name?.charAt(0) }}</div>
+        <div>
+            <h2>{{ member.user_detail?.name }}</h2>
+            <p class="email">{{ member.user_detail?.email }}</p>
+        </div>
+    </div>
+
+    <div class="detail-grid">
+
+        <div class="detail-item">
+            <span class="detail-label">Team</span>
+            <span class="detail-value">{{ member.team_detail?.name }}</span>
+        </div>
+
+        <div class="detail-item">
+            <span class="detail-label">Game</span>
+            <span class="detail-value">{{ member.team_detail?.game_title }}</span>
+        </div>
+
+        <div class="detail-item">
+            <span class="detail-label">Joined On</span>
+            <span class="detail-value">{{ member.joined_at | date:'mediumDate' }}</span>
+        </div>
+
+    </div>
+
+    <div class="details-actions">
+        <button type="button" class="edit-btn" (click)="editMember()">
+            <span class="material-icons">edit</span>
+            Edit
+        </button>
+        <button type="button" class="delete-btn" (click)="deleteMember()">
+            <span class="material-icons">delete_outline</span>
+            Remove Member
+        </button>
+    </div>
+
+</div>

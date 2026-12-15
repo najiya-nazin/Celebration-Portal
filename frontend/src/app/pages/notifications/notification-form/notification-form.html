@@ -1,0 +1,235 @@
+<!-- =====================================================
+     PAGE HEADER
+====================================================== -->
+
+<div class="page-header">
+
+    <div class="page-title-section">
+
+        <button
+            type="button"
+            class="back-btn"
+            routerLink="/admin/notifications">
+
+            <span class="material-icons">arrow_back</span>
+
+        </button>
+
+        <div class="page-title-content">
+
+            <h1>Create Notification</h1>
+
+            <p>
+                Send notifications to users of the Onam Celebration Portal.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FORM CARD
+====================================================== -->
+
+<div class="notification-card">
+
+    <div class="section-header">
+
+        <div class="section-icon">
+
+            <span class="material-icons">
+                notifications
+            </span>
+
+        </div>
+
+        <div>
+
+            <h2>Notification Details</h2>
+
+            <p>
+                Create and send a notification to portal users
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="section-divider"></div>
+
+
+    <form
+        [formGroup]="notificationForm"
+        (ngSubmit)="submit()">
+
+
+        <!-- =================================================
+             TITLE
+        ================================================== -->
+
+        <div class="form-group">
+
+            <label>
+                Notification Title <span>*</span>
+            </label>
+
+            <div class="input-wrapper">
+
+                <span class="material-icons">
+                    title
+                </span>
+
+                <input
+                    type="text"
+                    formControlName="title"
+                    placeholder="Enter notification title">
+
+            </div>
+
+            <small
+                class="error"
+                *ngIf="
+                    f['title'].touched &&
+                    f['title'].errors?.['required']
+                ">
+
+                Title is required.
+
+            </small>
+
+            <small
+                class="error"
+                *ngIf="f['title'].errors?.['minlength']">
+
+                Minimum 5 characters required.
+
+            </small>
+
+            <small
+                class="error"
+                *ngIf="f['title'].errors?.['maxlength']">
+
+                Maximum 150 characters allowed.
+
+            </small>
+
+        </div>
+
+
+        <!-- =================================================
+             MESSAGE
+        ================================================== -->
+
+        <div class="form-group">
+
+            <label>
+                Message <span>*</span>
+            </label>
+
+            <div class="textarea-wrapper">
+
+                <textarea
+                    rows="6"
+                    formControlName="message"
+                    placeholder="Write your notification message...">
+                </textarea>
+
+            </div>
+
+            <small
+                class="error"
+                *ngIf="
+                    f['message'].touched &&
+                    f['message'].errors?.['required']
+                ">
+
+                Message is required.
+
+            </small>
+
+            <small
+                class="error"
+                *ngIf="f['message'].errors?.['minlength']">
+
+                Minimum 10 characters required.
+
+            </small>
+
+        </div>
+
+
+        <!-- =================================================
+             RECIPIENT
+        ================================================== -->
+
+        <div class="form-group">
+
+            <label>
+                Send To <span>*</span>
+            </label>
+
+            <div class="select-wrapper">
+
+                <span class="material-icons">
+                    groups
+                </span>
+
+                <select formControlName="recipient">
+
+                    <option
+                        *ngFor="let recipient of recipients"
+                        [value]="recipient.value">
+
+                        {{ recipient.label }}
+
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ACTIONS
+        ================================================== -->
+
+        <div class="button-group">
+
+            <button
+                type="submit"
+                class="submit-btn"
+                [disabled]="loading">
+
+                <span class="material-icons">
+                    send
+                </span>
+
+                {{ loading ? 'Sending...' : 'Send Notification' }}
+
+            </button>
+
+
+            <button
+                type="button"
+                class="reset-btn"
+                (click)="resetForm()">
+
+                <span class="material-icons">
+                    restart_alt
+                </span>
+
+                Reset
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>

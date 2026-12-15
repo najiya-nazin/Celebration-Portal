@@ -1,0 +1,648 @@
+.page-header {
+
+    margin-bottom: 20px;
+
+}
+
+
+.page-title-section {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+}
+
+
+.page-title-content h1 {
+
+    margin: 0;
+
+    color: #064e3b;
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+
+}
+
+
+.page-title-content p {
+
+    margin: 4px 0 0;
+
+    color: #64748b;
+
+    font-size: 15px;
+
+}
+
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+
+.back-btn {
+
+    width: 50px;
+
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid #dce7e1;
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    color: #087f5b;
+
+    cursor: pointer;
+
+    transition: all .2s ease;
+
+}
+
+
+.back-btn:hover {
+
+    background: #ecfdf5;
+
+    border-color: #b7dcca;
+
+    transform: translateX(-2px);
+
+}
+
+
+.back-btn .material-icons {
+
+    font-size: 28px;
+
+}
+
+
+/* =====================================================
+   MAIN FORM CARD
+===================================================== */
+
+.notification-card {
+
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin-left: 0;
+    margin-right: auto;
+
+    background: #ffffff;
+
+    border: 1px solid #e5ebe7;
+
+    border-radius: 20px;
+
+    padding: 32px 36px;
+
+    box-shadow:
+        0 10px 35px rgba(15, 23, 42, .06);
+
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   SECTION HEADER
+===================================================== */
+
+.section-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 22px;
+
+}
+
+
+.section-icon {
+
+    width: 54px;
+
+    height: 54px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #e8f7ef;
+
+    color: #087f5b;
+
+}
+
+
+.section-icon .material-icons {
+
+    font-size: 28px;
+
+}
+
+
+.section-header h2 {
+
+    margin: 0;
+
+    color: #092f25;
+
+    font-size: 23px;
+
+    font-weight: 700;
+
+}
+
+
+.section-header p {
+
+    margin: 5px 0 0;
+
+    color: #718096;
+
+    font-size: 14px;
+
+}
+
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+.section-divider {
+
+    height: 1px;
+
+    background: #e7ece9;
+
+    margin-bottom: 28px;
+
+}
+
+
+/* =====================================================
+   FORM GROUP
+===================================================== */
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    margin-bottom: 24px;
+
+}
+
+
+.form-group label {
+
+    margin-bottom: 9px;
+
+    color: #173b31;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+
+.form-group label span {
+
+    color: #dc2626;
+
+}
+
+
+/* =====================================================
+   INPUT WRAPPER
+===================================================== */
+
+.input-wrapper {
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 0 15px;
+
+    border: 1px solid #d5dfda;
+
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    transition: all .2s ease;
+
+    box-sizing: border-box;
+
+}
+
+
+.input-wrapper .material-icons {
+
+    color: #91a29b;
+
+    font-size: 20px;
+
+}
+
+
+.input-wrapper input {
+
+    width: 100%;
+
+    height: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #17251f;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+}
+
+
+.input-wrapper input::placeholder {
+
+    color: #9aa8b5;
+
+}
+
+
+.input-wrapper:focus-within {
+
+    border-color: #087f5b;
+
+    box-shadow:
+        0 0 0 3px rgba(8, 127, 91, .08);
+
+}
+
+
+/* =====================================================
+   TEXTAREA
+===================================================== */
+
+.textarea-wrapper {
+
+    border: 1px solid #d5dfda;
+
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    transition: all .2s ease;
+
+}
+
+
+.textarea-wrapper textarea {
+
+    width: 100%;
+
+    min-height: 80px;
+
+    padding: 15px;
+
+    border: none;
+
+    outline: none;
+
+    resize: vertical;
+
+    box-sizing: border-box;
+
+    background: transparent;
+
+    color: #17251f;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+}
+
+
+.textarea-wrapper textarea::placeholder {
+
+    color: #9aa8b5;
+
+}
+
+
+.textarea-wrapper:focus-within {
+
+    border-color: #087f5b;
+
+    box-shadow:
+        0 0 0 3px rgba(8, 127, 91, .08);
+
+}
+
+
+/* =====================================================
+   SELECT
+===================================================== */
+
+.select-wrapper {
+
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 0 15px;
+
+    border: 1px solid #d5dfda;
+
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    transition: all .2s ease;
+
+}
+
+
+.select-wrapper .material-icons {
+
+    color: #087f5b;
+
+    font-size: 21px;
+
+}
+
+
+.select-wrapper select {
+
+    width: 100%;
+
+    height: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #17251f;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+}
+
+
+.select-wrapper:focus-within {
+
+    border-color: #087f5b;
+
+    box-shadow:
+        0 0 0 3px rgba(8, 127, 91, .08);
+
+}
+
+
+/* =====================================================
+   VALIDATION
+===================================================== */
+
+.error {
+
+    margin-top: 7px;
+
+    color: #dc2626;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.button-group {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-top: 30px;
+
+}
+
+
+.submit-btn,
+.reset-btn {
+
+    height: 48px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 0 22px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all .2s ease;
+
+}
+
+
+.submit-btn {
+
+    background: #087f4f;
+
+    color: #ffffff;
+
+}
+
+
+.submit-btn:hover:not(:disabled) {
+
+    background: #066b42;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 14px rgba(8, 127, 79, .18);
+
+}
+
+
+.submit-btn:disabled {
+
+    opacity: .65;
+
+    cursor: not-allowed;
+
+}
+
+
+.submit-btn .material-icons {
+
+    font-size: 19px;
+
+}
+
+
+/* =====================================================
+   RESET BUTTON
+===================================================== */
+
+.reset-btn {
+
+    background: #6b7280;
+
+    color: #ffffff;
+
+}
+
+
+.reset-btn:hover {
+
+    background: #4b5563;
+
+    transform: translateY(-1px);
+
+}
+
+
+.reset-btn .material-icons {
+
+    font-size: 19px;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .notification-card {
+
+        max-width: 100%;
+
+        padding: 28px;
+
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .page-title-section {
+
+        align-items: flex-start;
+
+    }
+
+
+    .back-btn {
+
+        width: 48px;
+
+        height: 48px;
+
+    }
+
+
+    .page-title-content h1 {
+
+        font-size: 27px;
+
+    }
+
+
+    .notification-card {
+
+        padding: 22px;
+
+        border-radius: 16px;
+
+    }
+
+
+    .button-group {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    .submit-btn,
+    .reset-btn {
+
+        width: 100%;
+
+    }
+
+}

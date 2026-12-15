@@ -1,0 +1,624 @@
+<div class="page-header">
+
+    <div class="page-title-section">
+
+        <button
+            type="button"
+            class="back-btn"
+            (click)="cancel()">
+
+            <span class="material-icons">
+                arrow_back
+            </span>
+
+        </button>
+
+        <div class="page-title-content">
+
+            <h1>
+                {{ isEditMode ? 'Edit Game' : 'Add Game' }}
+            </h1>
+
+            <p>
+                {{
+                    isEditMode
+                        ? 'Update game details for the Onam Celebration Portal'
+                        : 'Create a new Onam celebration game'
+                }}
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     LOADING
+===================================================== -->
+
+<div
+    class="loading-state"
+    *ngIf="loading">
+
+    <span class="material-icons loading-icon">
+        sync
+    </span>
+
+    <p>
+        Loading game details...
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     FORM CARD
+===================================================== -->
+
+<form
+    class="form-card"
+    [formGroup]="gameForm"
+    (ngSubmit)="submit()"
+    *ngIf="!loading">
+
+
+    <!-- =================================================
+         CARD HEADER
+    ================================================== -->
+
+    <div class="form-card-header">
+
+        <div class="form-card-icon">
+
+            <span class="material-icons">
+                sports
+            </span>
+
+        </div>
+
+        <div>
+
+            <h2>
+                Game Details
+            </h2>
+
+            <p>
+                Provide accurate information about your game
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="form-divider"></div>
+
+
+    <!-- =================================================
+         GAME IMAGE
+    ================================================== -->
+
+    <div class="form-group full-width">
+
+        <label>
+            Game Image
+        </label>
+
+        <div class="image-upload-box">
+
+            <!-- Existing / New Image -->
+
+            <div
+                class="image-preview"
+                *ngIf="imagePreview || existingImage">
+
+                <img
+                    [src]="imagePreview || existingImage"
+                    alt="Game preview">
+
+                <button
+                    type="button"
+                    class="remove-image-btn"
+                    (click)="removeImage()">
+
+                    <span class="material-icons">
+                        close
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <!-- Upload -->
+
+            <label
+                class="upload-placeholder"
+                *ngIf="!imagePreview && !existingImage">
+
+                <span class="material-icons upload-icon">
+                    add_photo_alternate
+                </span>
+
+                <span class="upload-title">
+                    Click to upload game image
+                </span>
+
+                <small>
+                    JPG, JPEG, PNG or WEBP — max 5MB
+                </small>
+
+                <input
+                    type="file"
+                    accept="image/*"
+                    (change)="onFileSelected($event)"
+                    hidden>
+
+            </label>
+
+
+            <!-- Change Image -->
+
+            <label
+                class="change-image-btn"
+                *ngIf="imagePreview || existingImage">
+
+                Change Image
+
+                <input
+                    type="file"
+                    accept="image/*"
+                    (change)="onFileSelected($event)"
+                    hidden>
+
+            </label>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         TITLE + PARTICIPATION TYPE
+    ================================================== -->
+
+    <div class="form-row">
+
+        <!-- Game Title -->
+
+        <div class="form-group">
+
+            <label>
+                Game Title <span>*</span>
+            </label>
+
+            <input
+                type="text"
+                formControlName="title"
+                placeholder="e.g. Tug of War">
+
+            <small
+                class="error"
+                *ngIf="
+                    f['title'].touched &&
+                    f['title'].errors?.['required']
+                ">
+
+                Title is required.
+
+            </small>
+
+            <small
+                class="error"
+                *ngIf="
+                    f['title'].errors?.['minlength']
+                ">
+
+                Minimum 3 characters required.
+
+            </small>
+
+        </div>
+
+
+        <!-- Participation Type -->
+
+        <div class="form-group">
+
+            <label>
+                Participation Type
+            </label>
+
+            <select
+                formControlName="participation_type">
+
+                <option value="Individual">
+                    Individual
+                </option>
+
+                <option value="Team">
+                    Team
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         DESCRIPTION
+    ================================================== -->
+
+    <div class="form-group full-width">
+
+        <label>
+            Description <span>*</span>
+        </label>
+
+        <textarea
+            rows="5"
+            formControlName="description"
+            placeholder="Describe the game...">
+        </textarea>
+
+        <small
+            class="error"
+            *ngIf="
+                f['description'].touched &&
+                f['description'].errors?.['required']
+            ">
+
+            Description is required.
+
+        </small>
+
+    </div>
+
+
+    <!-- =================================================
+         TEAM SIZE + MAX PARTICIPANTS
+    ================================================== -->
+
+    <div class="form-row">
+
+        <!-- Team Size -->
+
+        <div
+            class="form-group"
+            *ngIf="isTeamGame">
+
+            <label>
+                Team Size
+            </label>
+
+            <input
+                type="number"
+                min="1"
+                formControlName="team_size"
+                placeholder="Members per team">
+
+            <small
+                class="error"
+                *ngIf="
+                    f['team_size'].touched &&
+                    f['team_size'].errors?.['required']
+                ">
+
+                Team size is required for team games.
+
+            </small>
+
+        </div>
+
+
+        <!-- Max Participants -->
+
+        <div class="form-group">
+
+            <label>
+                Max {{ isTeamGame ? 'Teams' : 'Participants' }}
+            </label>
+
+            <input
+                type="number"
+                min="1"
+                formControlName="max_participants"
+                placeholder="Enter maximum number">
+
+            <small
+                class="error"
+                *ngIf="
+                    f['max_participants'].touched &&
+                    f['max_participants'].errors?.['required']
+                ">
+
+                This field is required.
+
+            </small>
+
+        </div>
+
+
+        <!-- Venue -->
+
+        <div class="form-group">
+
+            <label>
+                Venue <span>*</span>
+            </label>
+
+            <input
+                type="text"
+                formControlName="venue"
+                placeholder="e.g. College Ground">
+
+            <small
+                class="error"
+                *ngIf="
+                    f['venue'].touched &&
+                    f['venue'].errors?.['required']
+                ">
+
+                Venue is required.
+
+            </small>
+
+        </div>
+
+
+        <!-- Status -->
+
+        <div class="form-group">
+
+            <label>
+                Status <span>*</span>
+            </label>
+
+            <select formControlName="status">
+
+                <option value="Upcoming">
+                    Upcoming
+                </option>
+
+                <option value="Ongoing">
+                    Ongoing
+                </option>
+
+                <option value="Completed">
+                    Completed
+                </option>
+
+                <option value="Cancelled">
+                    Cancelled
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         DATES
+    ================================================== -->
+
+    <div class="form-row">
+
+        <!-- Game Date -->
+
+        <div class="form-group">
+
+            <label>
+                Game Date <span>*</span>
+            </label>
+
+            <input
+                type="date"
+                formControlName="game_date">
+
+            <small
+                class="error"
+                *ngIf="
+                    f['game_date'].touched &&
+                    f['game_date'].errors?.['required']
+                ">
+
+                Game date is required.
+
+            </small>
+
+        </div>
+
+
+        <!-- Registration Deadline -->
+
+        <div class="form-group">
+
+            <label>
+                Registration Deadline <span>*</span>
+            </label>
+
+            <input
+                type="date"
+                formControlName="registration_deadline">
+
+            <small
+                class="error"
+                *ngIf="
+                    f['registration_deadline'].touched &&
+                    f['registration_deadline'].errors?.['required']
+                ">
+
+                Registration deadline is required.
+
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         TIME
+    ================================================== -->
+
+    <div class="form-row">
+
+        <!-- Start Time -->
+
+        <div class="form-group">
+
+            <label>
+                Start Time <span>*</span>
+            </label>
+
+            <input
+                type="time"
+                formControlName="start_time">
+
+            <small
+                class="error"
+                *ngIf="
+                    f['start_time'].touched &&
+                    f['start_time'].errors?.['required']
+                ">
+
+                Start time is required.
+
+            </small>
+
+        </div>
+
+
+        <!-- End Time -->
+
+        <div class="form-group">
+
+            <label>
+                End Time <span>*</span>
+            </label>
+
+            <input
+                type="time"
+                formControlName="end_time">
+
+            <small
+                class="error"
+                *ngIf="
+                    f['end_time'].touched &&
+                    f['end_time'].errors?.['required']
+                ">
+
+                End time is required.
+
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         RULES
+    ================================================== -->
+
+    <div class="form-group full-width">
+
+        <label>
+            Rules
+            <span class="optional">(optional)</span>
+        </label>
+
+        <textarea
+            rows="4"
+            formControlName="rules"
+            placeholder="Game rules...">
+        </textarea>
+
+    </div>
+
+
+    <!-- =================================================
+         ELIGIBILITY
+    ================================================== -->
+
+    <div class="form-group full-width">
+
+        <label>
+            Eligibility
+            <span class="optional">(optional)</span>
+        </label>
+
+        <textarea
+            rows="4"
+            formControlName="eligibility"
+            placeholder="Who can participate...">
+        </textarea>
+
+    </div>
+
+
+    <!-- =================================================
+         PRIZE DETAILS
+    ================================================== -->
+
+    <div class="form-group full-width">
+
+        <label>
+            Prize Details
+            <span class="optional">(optional)</span>
+        </label>
+
+        <textarea
+            rows="4"
+            formControlName="prize_details"
+            placeholder="Prizes for winners...">
+        </textarea>
+
+    </div>
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================== -->
+
+    <div class="form-footer">
+
+        <button
+            type="button"
+            class="cancel-btn"
+            (click)="cancel()">
+
+            Cancel
+
+        </button>
+
+
+        <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="submitting">
+
+            <span
+                class="material-icons"
+                *ngIf="!submitting">
+
+                add
+
+            </span>
+
+            {{ submitting
+                ? 'Saving...'
+                : (isEditMode ? 'Update Game' : 'Create Game')
+            }}
+
+        </button>
+
+    </div>
+
+</form>

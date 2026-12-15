@@ -1,0 +1,95 @@
+<div class="volunteer-container">
+
+    <div class="card">
+
+        <h2>Volunteer Application</h2>
+
+        <p>Become part of our Onam Celebration Team.</p>
+
+        <form
+            [formGroup]="volunteerForm"
+            (ngSubmit)="submitApplication()">
+
+            <div class="form-group">
+
+                <label>Volunteer Role</label>
+
+                <select formControlName="role">
+
+                    <option value="">Select Role</option>
+
+                    <option
+                        *ngFor="let role of roles"
+                        [value]="role">
+
+                        {{ role }}
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Phone Number</label>
+
+                <input
+                    type="text"
+                    formControlName="phone">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Availability</label>
+
+                <select formControlName="availability">
+
+                    <option value="">Select Availability</option>
+
+                    <option
+                        *ngFor="let item of availabilityOptions"
+                        [value]="item">
+
+                        {{ item }}
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Reason</label>
+
+                <textarea
+                    rows="4"
+                    formControlName="reason"></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Previous Experience</label>
+
+                <textarea
+                    rows="3"
+                    formControlName="previous_experience"></textarea>
+
+            </div>
+
+            <button
+                type="submit"
+                [disabled]="isSubmitting">
+
+                {{ isSubmitting ? 'Submitting...' : 'Submit Application' }}
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

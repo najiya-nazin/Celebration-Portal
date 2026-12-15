@@ -1,0 +1,195 @@
+<div class="contact-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1>Contact &amp; Support</h1>
+    <p>Questions about events, team registrations, or schedules? Reach out to our Onam organizing team.</p>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="contact-grid">
+
+    <!-- Left Column: Info + Recent Inquiries -->
+    <div class="info-column">
+
+      <div class="info-cards-grid">
+        <div class="info-card" *ngFor="let item of supportChannels">
+          <div class="info-icon">
+            <span class="material-icons">{{ item.icon }}</span>
+          </div>
+          <div class="info-body">
+            <small>{{ item.title }}</small>
+            <strong>{{ item.value }}</strong>
+            <span>{{ item.hint }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Inquiries -->
+      <div class="history-card">
+        <div class="history-header">
+          <div>
+            <h2>My Recent Inquiries</h2>
+            <p>Track responses from the organizing committee</p>
+          </div>
+          <span class="count-pill" *ngIf="myMessages.length > 0">
+            {{ myMessages.length }}
+          </span>
+        </div>
+
+        <div class="history-loading" *ngIf="loadingMessages">
+          <span class="material-icons loading-icon">sync</span>
+          <span>Loading your messages...</span>
+        </div>
+
+        <div class="history-empty" *ngIf="!loadingMessages && myMessages.length === 0">
+          <span class="material-icons">mark_email_read</span>
+          <p>You haven't sent any inquiries yet.</p>
+        </div>
+
+        <div class="history-list" *ngIf="!loadingMessages && myMessages.length > 0">
+          <div class="inquiry-item" *ngFor="let msg of myMessages">
+            <div class="inquiry-top">
+              <span class="category-tag">{{ msg.category }}</span>
+              <span class="status-badge" [ngClass]="getStatusClass(msg.status)">
+                {{ msg.status || 'Pending' }}
+              </span>
+            </div>
+
+            <h4>{{ msg.subject }}</h4>
+            <p class="inquiry-message">{{ msg.message }}</p>
+
+            <div class="admin-reply" *ngIf="msg.admin_reply">
+              <div class="reply-label">
+                <span class="material-icons">support_agent</span>
+                <strong>Organizer Reply</strong>
+              </div>
+              <p>{{ msg.admin_reply }}</p>
+            </div>
+
+            <div class="inquiry-date" *ngIf="msg.created_at">
+              <span class="material-icons">schedule</span>
+              Sent on {{ msg.created_at | date:'MMM d, y, h:mm a' }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Contact Form -->
+    <div class="form-card">
+      <div class="form-header">
+        <div class="form-badge">
+          <span class="material-icons">headset_mic</span>
+        </div>
+        <div>
+          <h2>Send Us a Message</h2>
+          <p>Fill out the form below and we will respond promptly.</p>
+        </div>
+      </div>
+
+      <form [formGroup]="contactForm" (ngSubmit)="submit()">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contact-name">Full Name *</label>
+            <input
+              id="contact-name"
+              type="text"
+              formControlName="name"
+              placeholder="Your full name">
+            <small class="error" *ngIf="f['name'].touched && f['name'].errors?.['required']">
+              Name is required.
+            </small>
+            <small class="error" *ngIf="f['name'].touched && f['name'].errors?.['minlength']">
+              Name must contain at least 2 characters.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Email Address *</label>
+            <input
+              id="contact-email"
+              type="email"
+              formControlName="email"
+              placeholder="you@example.com">
+            <small class="error" *ngIf="f['email'].touched && f['email'].errors?.['required']">
+              Email is required.
+            </small>
+            <small class="error" *ngIf="f['email'].touched && f['email'].errors?.['email']">
+              Please enter a valid email address.
+            </small>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contact-phone">Phone Number (Optional)</label>
+            <input
+              id="contact-phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="+91 98765 43210">
+            <small class="error" *ngIf="f['phone'].touched && f['phone'].errors?.['minlength']">
+              Please enter a valid phone number.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-category">Topic / Category *</label>
+            <select id="contact-category" formControlName="category">
+              <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-subject">Subject *</label>
+          <input
+            id="contact-subject"
+            type="text"
+            formControlName="subject"
+            placeholder="Brief summary of your question or issue">
+          <small class="error" *ngIf="f['subject'].touched && f['subject'].errors?.['required']">
+            Subject is required.
+          </small>
+          <small class="error" *ngIf="f['subject'].touched && f['subject'].errors?.['minlength']">
+            Subject must contain at least 3 characters.
+          </small>
+          <small class="error" *ngIf="f['subject'].touched && f['subject'].errors?.['maxlength']">
+            Subject cannot exceed 200 characters.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-message">Message *</label>
+          <textarea
+            id="contact-message"
+            rows="6"
+            formControlName="message"
+            placeholder="Describe how our team can help you..."></textarea>
+          <small class="error" *ngIf="f['message'].touched && f['message'].errors?.['required']">
+            Message is required.
+          </small>
+          <small class="error" *ngIf="f['message'].touched && f['message'].errors?.['minlength']">
+            Message must contain at least 10 characters.
+          </small>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="reset-btn" (click)="resetForm()" [disabled]="submitting">
+            Reset
+          </button>
+          <button type="submit" class="submit-btn" [disabled]="submitting">
+            <span class="material-icons">{{ submitting ? 'sync' : 'send' }}</span>
+            {{ submitting ? 'Sending...' : 'Send Message' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+</div>

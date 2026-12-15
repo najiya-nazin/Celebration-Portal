@@ -1,0 +1,298 @@
+<!-- =====================================================
+     PAGE HEADER
+====================================================== -->
+
+<div class="page-header">
+
+    <div class="page-title-section">
+        <div class="page-icon">
+            <span class="material-icons">sports_esports</span>
+        </div>
+        <div class="page-title-content">
+            <h1>Games</h1>
+            <p>Manage all games for the Onam celebration.</p>
+        </div>
+    </div>
+
+    <button class="add-btn" type="button" (click)="addGame()">
+        <span class="material-icons">add</span>
+        Add Game
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     STATISTICS
+====================================================== -->
+
+<div class="statistics-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon total">
+            <span class="material-icons">sports_esports</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Total Games</span>
+            <strong>{{ totalGames }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon individual">
+            <span class="material-icons">person</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Individual Games</span>
+            <strong>{{ individualCount }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon team">
+            <span class="material-icons">groups</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Team Games</span>
+            <strong>{{ teamCount }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon upcoming">
+            <span class="material-icons">event_available</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Upcoming</span>
+            <strong>{{ upcomingCount }}</strong>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     GAMES CARD
+====================================================== -->
+
+<div class="games-card">
+
+    <div class="filter-bar">
+
+        <select
+            class="filter-select"
+            [(ngModel)]="statusFilter"
+            (change)="onFilterChange()">
+
+            <option value="all">All Status</option>
+            <option value="Upcoming">Upcoming</option>
+            <option value="Ongoing">Ongoing</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+
+        </select>
+
+        <select
+            class="filter-select"
+            [(ngModel)]="participationFilter"
+            (change)="onFilterChange()">
+
+            <option value="all">All Types</option>
+            <option value="Individual">Individual</option>
+            <option value="Team">Team</option>
+
+        </select>
+
+        <div class="search-box">
+            <span class="material-icons">search</span>
+            <input
+                type="text"
+                [(ngModel)]="searchText"
+                (input)="onSearchInput()"
+                placeholder="Search games...">
+        </div>
+
+        <button
+            type="button"
+            class="clear-btn"
+            *ngIf="searchText || statusFilter !== 'all' || participationFilter !== 'all'"
+            (click)="clearFilters()">
+            <span class="material-icons">close</span>
+            Clear
+        </button>
+
+    </div>
+
+
+    <!-- Loading -->
+
+    <div class="loading-state" *ngIf="loading">
+        <span class="material-icons loading-icon">sync</span>
+        <p>Loading games...</p>
+    </div>
+
+
+    <!-- Empty -->
+
+    <div class="empty-state" *ngIf="!loading && games.length === 0">
+        <div class="empty-icon">
+            <span class="material-icons">sports_esports</span>
+        </div>
+        <h3>No games found</h3>
+        <p>Try changing your search or filters.</p>
+
+        <button
+            type="button"
+            class="empty-clear-btn"
+            *ngIf="searchText || statusFilter !== 'all' || participationFilter !== 'all'"
+            (click)="clearFilters()">
+            Clear Filters
+        </button>
+
+        <button
+            type="button"
+            class="empty-add-btn"
+            *ngIf="!searchText && statusFilter === 'all' && participationFilter === 'all'"
+            (click)="addGame()">
+            <span class="material-icons">add</span>
+            Add Game
+        </button>
+    </div>
+
+
+    <!-- Table -->
+
+    <div class="table-wrapper" *ngIf="!loading && games.length > 0">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Game</th>
+                    <th>Type</th>
+                    <th>Venue</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let game of games">
+
+                    <td>
+                        <div class="game-info">
+
+                            <div class="game-image">
+                                <img
+                                    *ngIf="game.image"
+                                    [src]="getImageUrl(game.image)"
+                                    [alt]="game.title" />
+
+                                <div class="image-placeholder" *ngIf="!game.image">
+                                    <span class="material-icons">sports_esports</span>
+                                </div>
+                            </div>
+
+                            <div class="game-text">
+                                <h3>{{ game.title }}</h3>
+                                <p>Max {{ game.max_participants }} {{ game.participation_type === 'Team' ? 'teams' : 'participants' }}</p>
+                            </div>
+
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="type-badge" [ngClass]="game.participation_type.toLowerCase()">
+                            <span class="material-icons">
+                                {{ game.participation_type === 'Team' ? 'groups' : 'person' }}
+                            </span>
+                            {{ game.participation_type }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="venue-info">
+                            <span class="material-icons">location_on</span>
+                            {{ game.venue }}
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="date-info">
+                            <span class="material-icons">calendar_today</span>
+                            {{ game.game_date | date:'MMM d, yyyy' }}
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="status-badge" [ngClass]="game.status.toLowerCase()">
+                            <span class="status-dot"></span>
+                            {{ game.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="actions">
+
+                            <button type="button" class="view-btn" (click)="viewGame(game.id)">
+                                <span class="material-icons">visibility</span>
+                                View
+                            </button>
+
+                            <button type="button" class="edit-btn" (click)="editGame(game.id)">
+                                <span class="material-icons">edit</span>
+                                Edit
+                            </button>
+
+                            <button type="button" class="delete-btn" (click)="deleteGame(game.id)">
+                                <span class="material-icons">delete_outline</span>
+                                Delete
+                            </button>
+
+                        </div>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+
+
+        <!-- Footer -->
+
+        <div class="table-footer">
+
+            <div class="table-info">
+                Showing <strong>{{ games.length }}</strong> of
+                <strong>{{ totalCount }}</strong> games
+            </div>
+
+            <div class="pagination" *ngIf="totalPages > 1">
+
+                <button type="button" class="page-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+                    <span class="material-icons">chevron_left</span>
+                    Previous
+                </button>
+
+                <div class="page-numbers">
+                    <button
+                        type="button"
+                        *ngFor="let page of pageNumbers"
+                        class="page-number"
+                        [class.active]="currentPage === page"
+                        (click)="goToPage(page)">
+                        {{ page }}
+                    </button>
+                </div>
+
+                <button type="button" class="page-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+                    Next
+                    <span class="material-icons">chevron_right</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

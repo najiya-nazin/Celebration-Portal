@@ -1,0 +1,403 @@
+<div class="event-page">
+
+  <!-- ================= PAGE HEADER ================= -->
+  <div class="page-header">
+
+    <button
+      class="back-btn"
+      type="button"
+      (click)="goBack()"
+    >
+      <span class="material-icons">arrow_back</span>
+    </button>
+
+    <div class="page-heading">
+
+      <h1>
+        {{ isEdit ? 'Edit Event' : 'Add Event' }}
+      </h1>
+
+      <p>
+        {{ isEdit
+          ? 'Update the details of your Onam celebration event'
+          : 'Create a new Onam celebration event'
+        }}
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= FORM CARD ================= -->
+  <main class="form-card">
+
+    <!-- FORM HEADER -->
+    <div class="form-header">
+
+      <div class="form-header-icon">
+        <span class="material-icons">event</span>
+      </div>
+
+      <div>
+        <h2>
+          {{ isEdit ? 'Edit Event' : 'Event Details' }}
+        </h2>
+
+        <p>
+          {{ isEdit
+            ? 'Update the details of this event'
+            : 'Provide accurate information about your event'
+          }}
+        </p>
+      </div>
+
+    </div>
+
+
+    <form
+      [formGroup]="eventForm"
+      (ngSubmit)="submit()"
+    >
+
+      <!-- ================= TITLE + CATEGORY ================= -->
+
+      <div class="form-grid">
+
+        <!-- TITLE -->
+        <div class="form-group">
+
+          <label>
+            Title <span>*</span>
+          </label>
+
+          <div class="input-wrapper">
+
+            <span class="material-icons">
+              title
+            </span>
+
+            <input
+              type="text"
+              formControlName="title"
+              placeholder="Enter event title"
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- CATEGORY -->
+        <div class="form-group">
+
+          <label>
+            Category <span>*</span>
+          </label>
+
+          <div class="input-wrapper select-wrapper">
+
+            <select formControlName="category">
+
+              <option value="">
+                Select category
+              </option>
+
+              <option
+                *ngFor="let c of categories"
+                [value]="c"
+              >
+                {{ c }}
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================= DESCRIPTION ================= -->
+
+      <!-- Description + Venue + Date -->
+<div class="details-grid">
+
+  <!-- LEFT: DESCRIPTION -->
+  <div class="form-group description-group">
+
+    <label>
+      Description <span>*</span>
+    </label>
+
+    <div class="textarea-wrapper">
+
+      <textarea
+        formControlName="description"
+        rows="5"
+        maxlength="1000"
+        placeholder="Write event description..."
+      ></textarea>
+
+      <small>
+        {{ eventForm.get('description')?.value?.length || 0 }}/1000
+      </small>
+
+    </div>
+
+  </div>
+
+
+  <!-- RIGHT: VENUE + DATE -->
+  <div class="side-fields">
+
+    <div class="form-group">
+
+      <label>
+        Venue <span>*</span>
+      </label>
+
+      <div class="input-wrapper">
+
+        <span class="material-icons">
+          location_on
+        </span>
+
+        <input
+          type="text"
+          formControlName="venue"
+          placeholder="Enter venue"
+        >
+
+      </div>
+
+    </div>
+
+
+    <div class="form-group">
+
+      <label>
+        Date <span>*</span>
+      </label>
+
+      <div class="input-wrapper">
+
+        <input
+          type="date"
+          formControlName="event_date"
+        >
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+      <!-- ================= TIME ================= -->
+
+      <div class="form-grid">
+
+        <!-- START -->
+        <div class="form-group">
+
+          <label>
+            Start Time <span>*</span>
+          </label>
+
+          <div class="input-wrapper">
+
+            <input
+              type="time"
+              formControlName="start_time"
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- END -->
+        <div class="form-group">
+
+          <label>
+            End Time <span>*</span>
+          </label>
+
+          <div class="input-wrapper">
+
+            <input
+              type="time"
+              formControlName="end_time"
+            >
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================= PARTICIPANTS + DEADLINE ================= -->
+
+      <div class="form-grid">
+
+        <!-- PARTICIPANTS -->
+        <div class="form-group">
+
+          <label>
+            Maximum Participants
+          </label>
+
+          <div class="input-wrapper">
+
+            <span class="material-icons">
+              groups
+            </span>
+
+            <input
+              type="number"
+              formControlName="max_participants"
+              placeholder="Enter maximum number"
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- DEADLINE -->
+        <div class="form-group">
+
+          <label>
+            Registration Deadline
+          </label>
+
+          <div class="input-wrapper">
+
+            <input
+              type="date"
+              formControlName="registration_deadline"
+            >
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================= STATUS ================= -->
+
+      <div class="form-group">
+
+        <label>
+          Status <span>*</span>
+        </label>
+
+        <div class="input-wrapper select-wrapper">
+
+          <select formControlName="status">
+
+            <option
+              *ngFor="let s of statusList"
+              [value]="s"
+            >
+              {{ s }}
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <div class="form-group">
+
+  <label>Event Image</label>
+
+  <div class="upload-box">
+
+    <!-- File Input -->
+    <input
+      type="file"
+      id="eventImage"
+      accept="image/*"
+      (change)="onFileSelected($event)"
+    >
+
+    <label
+      for="eventImage"
+      class="upload-content"
+    >
+
+      <!-- Existing / New Image -->
+      <img
+        *ngIf="preview"
+        [src]="preview"
+        class="image-preview"
+        alt="Event preview"
+      >
+
+      <!-- No Image -->
+      <ng-container *ngIf="!preview">
+
+        <span class="material-icons upload-icon">
+          cloud_upload
+        </span>
+
+        <strong>
+          Click to upload event image
+        </strong>
+
+        <small>
+          PNG, JPG up to 5MB
+        </small>
+
+      </ng-container>
+
+    </label>
+
+  </div>
+
+</div>
+
+
+      <!-- ================= ACTIONS ================= -->
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="goBack()"
+        >
+          Cancel
+        </button>
+
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="eventForm.invalid"
+        >
+
+          <span class="material-icons">
+            {{ isEdit ? 'save' : 'add' }}
+          </span>
+
+          {{ isEdit ? 'Update Event' : 'Create Event' }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </main>
+
+</div>

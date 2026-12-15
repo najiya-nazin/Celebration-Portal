@@ -1,0 +1,304 @@
+<div class="announcement-page">
+
+  <!-- =========================
+       PAGE HEADER
+  ========================== -->
+
+  <div class="page-header">
+
+    <button
+      type="button"
+      class="back-btn"
+      (click)="cancel()"
+    >
+      <span class="material-icons">arrow_back</span>
+    </button>
+
+    <div class="header-content">
+
+      <h1>
+        {{ isEditMode ? 'Edit Announcement' : 'Add Announcement' }}
+      </h1>
+
+      <p>
+        {{ isEditMode
+          ? 'Update the details of your announcement'
+          : 'Create a new announcement for the Onam celebration'
+        }}
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       MAIN FORM CARD
+  ========================== -->
+
+  <div class="form-card">
+
+    <!-- FORM HEADER -->
+
+    <div class="form-header">
+
+      <div class="form-icon">
+        <span class="material-icons">
+          campaign
+        </span>
+      </div>
+
+      <div>
+
+        <h2>
+          {{ isEditMode ? 'Edit Announcement' : 'Announcement Details' }}
+        </h2>
+
+        <p>
+          {{ isEditMode
+            ? 'Update the information for this announcement'
+            : 'Provide the details to create a new announcement'
+          }}
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         FORM
+    ========================== -->
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+    >
+
+
+      <!-- TITLE -->
+
+      <div class="form-group">
+
+        <label for="title">
+          Title <span>*</span>
+        </label>
+
+        <div class="input-wrapper">
+
+          <span class="material-icons">
+            title
+          </span>
+
+          <input
+            id="title"
+            type="text"
+            formControlName="title"
+            placeholder="Enter announcement title"
+          >
+
+        </div>
+
+        <small
+          class="error"
+          *ngIf="
+            form.get('title')?.invalid &&
+            form.get('title')?.touched
+          "
+        >
+          Title is required.
+        </small>
+
+      </div>
+
+
+
+      <!-- =========================
+           DESCRIPTION
+      ========================== -->
+
+      <div class="form-group">
+
+        <label for="description">
+          Description <span>*</span>
+        </label>
+
+        <div class="textarea-wrapper">
+
+          <textarea
+            id="description"
+            formControlName="description"
+            rows="5"
+            maxlength="1000"
+            placeholder="Write announcement details..."
+          ></textarea>
+
+          <small class="counter">
+            {{ form.get('description')?.value?.length || 0 }}/1000
+          </small>
+
+        </div>
+
+        <small
+          class="error"
+          *ngIf="
+            form.get('description')?.invalid &&
+            form.get('description')?.touched
+          "
+        >
+          Description is required.
+        </small>
+
+      </div>
+
+
+
+      <!-- =========================
+           IMAGE
+      ========================== -->
+
+      <!-- IMAGE + STATUS -->
+
+<div class="bottom-grid">
+
+  <!-- IMAGE -->
+
+  <div class="form-group image-group">
+
+    <label>
+      Announcement Image
+    </label>
+
+    <div class="upload-box">
+
+      <input
+        id="announcementImage"
+        type="file"
+        accept="image/png,image/jpeg,image/jpg"
+        (change)="onImageChange($event)"
+      >
+
+      <label
+        for="announcementImage"
+        class="upload-content"
+      >
+
+        <span class="material-icons upload-icon">
+          cloud_upload
+        </span>
+
+        <strong>
+          Click to upload announcement image
+        </strong>
+
+        <small>
+          PNG or JPG · Maximum 5MB
+        </small>
+
+      </label>
+
+    </div>
+
+    <div
+      class="selected-file"
+      *ngIf="selectedImage"
+    >
+
+      <span class="material-icons">
+        image
+      </span>
+
+      <span>
+        {{ selectedImage.name }}
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <!-- STATUS -->
+
+  <div class="status-card">
+
+    <div class="status-left">
+
+      <div class="status-icon">
+
+        <span class="material-icons">
+          visibility
+        </span>
+
+      </div>
+
+      <div>
+
+        <strong>
+          Announcement Status
+        </strong>
+
+        <p>
+          Visible to users
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <label class="switch">
+
+      <input
+        type="checkbox"
+        formControlName="is_active"
+      >
+
+      <span class="slider"></span>
+
+    </label>
+
+  </div>
+
+</div>
+
+
+
+      <!-- =========================
+           ACTIONS
+      ========================== -->
+
+      <div class="form-actions">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="cancel()"
+        >
+          Cancel
+        </button>
+
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="form.invalid"
+        >
+
+          <span class="material-icons">
+            {{ isEditMode ? 'save' : 'add' }}
+          </span>
+
+          {{ isEditMode
+            ? 'Update Announcement'
+            : 'Create Announcement'
+          }}
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

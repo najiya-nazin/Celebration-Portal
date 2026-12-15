@@ -1,0 +1,287 @@
+<div class="contact-admin-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <button type="button" class="back-btn" (click)="goBack()">
+      <span class="material-icons">arrow_back</span>
+    </button>
+
+    <div class="page-title-content">
+      <h1>Contact Inquiries</h1>
+      <p>Review support requests and reply to portal participants</p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <span class="material-icons">mail</span>
+      </div>
+      <div>
+        <span>Total Inquiries</span>
+        <strong>{{ statTotal }}</strong>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">
+        <span class="material-icons">pending_actions</span>
+      </div>
+      <div>
+        <span>Pending</span>
+        <strong>{{ statPending }}</strong>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon blue">
+        <span class="material-icons">sync</span>
+      </div>
+      <div>
+        <span>In Progress</span>
+        <strong>{{ statInProgress }}</strong>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">
+        <span class="material-icons">task_alt</span>
+      </div>
+      <div>
+        <span>Resolved</span>
+        <strong>{{ statResolved }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <div class="search-row">
+      <div class="search-box">
+        <span class="material-icons">search</span>
+        <input
+          type="text"
+          [(ngModel)]="searchText"
+          (input)="onSearchInput()"
+          placeholder="Search by sender, email, subject, or message...">
+        <button
+          *ngIf="searchText"
+          type="button"
+          class="clear-btn"
+          (click)="searchText = ''; currentPage = 1; loadMessages()">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+
+      <select [(ngModel)]="categoryFilter" (change)="onCategoryChange()" class="category-select">
+        <option value="all">All Categories</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+
+    <div class="status-pills">
+      <button
+        type="button"
+        class="pill"
+        [class.active]="statusFilter === 'all'"
+        (click)="onStatusChange('all')">
+        All
+      </button>
+      <button
+        type="button"
+        *ngFor="let st of statuses"
+        class="pill"
+        [class.active]="statusFilter === st"
+        (click)="onStatusChange(st)">
+        {{ st }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+  <div class="table-card">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Sender</th>
+            <th>Category</th>
+            <th>Subject &amp; Message</th>
+            <th>Status</th>
+            <th>Received</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="loading">
+            <td colspan="6" class="state-cell">
+              <span class="material-icons loading-icon">sync</span>
+              Loading inquiries...
+            </td>
+          </tr>
+
+          <tr *ngIf="!loading && errorMessage">
+            <td colspan="6" class="state-cell">
+              {{ errorMessage }}
+            </td>
+          </tr>
+
+          <tr *ngFor="let msg of messages">
+            <td>
+              <div class="sender-cell">
+                <div class="avatar">{{ getInitials(msg.name) }}</div>
+                <div class="sender-meta">
+                  <strong>{{ msg.name }}</strong>
+                  <small>{{ msg.email }}</small>
+                  <small *ngIf="msg.phone">{{ msg.phone }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <span class="category-badge">{{ msg.category }}</span>
+            </td>
+
+            <td class="subject-col">
+              <strong>{{ msg.subject }}</strong>
+              <p>{{ msg.message }}</p>
+              <span class="reply-indicator" *ngIf="msg.admin_reply">
+                <span class="material-icons">reply</span>
+                Replied
+              </span>
+            </td>
+
+            <td>
+              <span class="status-badge" [ngClass]="getStatusClass(msg.status)">
+                {{ msg.status || 'Pending' }}
+              </span>
+            </td>
+
+            <td>
+              <div class="date-cell" *ngIf="msg.created_at">
+                <strong>{{ msg.created_at | date:'dd MMM yyyy' }}</strong>
+                <small>{{ msg.created_at | date:'hh:mm a' }}</small>
+              </div>
+            </td>
+
+            <td>
+              <div class="action-group">
+                <button type="button" class="reply-btn" (click)="openModal(msg)">
+                  <span class="material-icons">reply</span>
+                  Manage
+                </button>
+                <button type="button" class="delete-btn" (click)="deleteMessage(msg)">
+                  <span class="material-icons">delete_outline</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="!loading && !errorMessage && messages.length === 0">
+            <td colspan="6" class="state-cell">
+              No contact inquiries found.
+              <button
+                *ngIf="searchText || statusFilter !== 'all' || categoryFilter !== 'all'"
+                type="button"
+                class="reset-link"
+                (click)="clearFilters()">
+                Reset filters
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer" *ngIf="!loading && messages.length > 0">
+      <div class="table-info">
+        Showing <strong>{{ messages.length }}</strong> of <strong>{{ totalCount }}</strong> inquiries
+      </div>
+
+      <div class="pagination" *ngIf="totalPages > 1">
+        <button type="button" class="page-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+          <span class="material-icons">chevron_left</span>
+          Previous
+        </button>
+
+        <div class="page-numbers">
+          <button
+            type="button"
+            *ngFor="let page of pageNumbers"
+            class="page-number"
+            [class.active]="currentPage === page"
+            (click)="goToPage(page)">
+            {{ page }}
+          </button>
+        </div>
+
+        <button type="button" class="page-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+          Next
+          <span class="material-icons">chevron_right</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reply & Status Modal -->
+  <div class="modal-backdrop" *ngIf="selectedMessage as msg" (click)="closeModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <span class="category-badge">{{ msg.category }}</span>
+          <h2>{{ msg.subject }}</h2>
+        </div>
+        <button type="button" class="modal-close" (click)="closeModal()" aria-label="Close">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+
+      <div class="modal-sender">
+        <div class="avatar">{{ getInitials(msg.name) }}</div>
+        <div>
+          <strong>{{ msg.name }}</strong>
+          <small>{{ msg.email }} <ng-container *ngIf="msg.phone">· {{ msg.phone }}</ng-container></small>
+        </div>
+        <span class="modal-date" *ngIf="msg.created_at">{{ msg.created_at | date:'MMM d, y · h:mm a' }}</span>
+      </div>
+
+      <div class="modal-message-box">
+        <label>Participant Message</label>
+        <p>{{ msg.message }}</p>
+      </div>
+
+      <div class="modal-form">
+        <div class="form-group">
+          <label for="inquiry-status">Status</label>
+          <select id="inquiry-status" [(ngModel)]="editStatus">
+            <option *ngFor="let st of statuses" [value]="st">{{ st }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inquiry-reply">Admin Reply</label>
+          <textarea
+            id="inquiry-reply"
+            rows="4"
+            [(ngModel)]="editReply"
+            placeholder="Write a helpful response visible to the participant..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="cancel-modal-btn" (click)="closeModal()" [disabled]="saving">
+            Cancel
+          </button>
+          <button type="button" class="save-modal-btn" (click)="saveResponse()" [disabled]="saving">
+            <span class="material-icons">{{ saving ? 'sync' : 'send' }}</span>
+            {{ saving ? 'Saving...' : 'Save Response' }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

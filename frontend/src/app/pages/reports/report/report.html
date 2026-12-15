@@ -1,0 +1,1181 @@
+<div class="reports-page">
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="reports-header">
+
+        <div class="header-left">
+
+            <div class="page-icon">
+                <span class="material-icons">
+                    bar_chart
+                </span>
+            </div>
+
+            <div>
+                <h1>Reports</h1>
+
+                <p>
+                    Monitor and analyze the performance and activities
+                    of the Onam Celebration Portal.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <button
+                type="button"
+                class="export-btn pdf-btn"
+                (click)="exportPDF()">
+
+                <span class="material-icons">
+                    picture_as_pdf
+                </span>
+
+                Export PDF
+
+            </button>
+
+
+            <button
+                type="button"
+                class="export-btn excel-btn"
+                (click)="exportExcel()">
+
+                <span class="material-icons">
+                    description
+                </span>
+
+                Export Excel
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         ERROR
+    ====================================================== -->
+
+    <div
+        class="error-message"
+        *ngIf="errorMessage">
+
+        {{ errorMessage }}
+
+    </div>
+
+
+
+    <!-- =====================================================
+         LOADING
+    ====================================================== -->
+
+    <div
+        class="loading-container"
+        *ngIf="loading">
+
+        <span class="material-icons loading-icon">
+            sync
+        </span>
+
+        <p>Loading reports...</p>
+
+    </div>
+
+
+
+    <ng-container *ngIf="!loading && reports">
+
+
+        <!-- =================================================
+             KPI CARDS
+        ================================================== -->
+
+        <div class="kpi-grid">
+
+
+            <!-- USERS -->
+
+            <div class="kpi-card">
+
+                <div class="kpi-icon users-icon">
+                    <span class="material-icons">
+                        groups
+                    </span>
+                </div>
+
+                <div class="kpi-content">
+
+                    <span class="kpi-label">
+                        Total Users
+                    </span>
+
+                    <strong>
+                        {{ reports.summary.total_users }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EVENTS -->
+
+            <div class="kpi-card">
+
+                <div class="kpi-icon events-icon">
+                    <span class="material-icons">
+                        event
+                    </span>
+                </div>
+
+                <div class="kpi-content">
+
+                    <span class="kpi-label">
+                        Total Events
+                    </span>
+
+                    <strong>
+                        {{ reports.summary.total_events }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- VOLUNTEERS -->
+
+            <div class="kpi-card">
+
+                <div class="kpi-icon volunteers-icon">
+                    <span class="material-icons">
+                        volunteer_activism
+                    </span>
+                </div>
+
+                <div class="kpi-content">
+
+                    <span class="kpi-label">
+                        Volunteers
+                    </span>
+
+                    <strong>
+                        {{ reports.summary.total_volunteers }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SPONSORS -->
+
+            <div class="kpi-card">
+
+                <div class="kpi-icon sponsors-icon">
+                    <span class="material-icons">
+                        handshake
+                    </span>
+                </div>
+
+                <div class="kpi-content">
+
+                    <span class="kpi-label">
+                        Sponsors
+                    </span>
+
+                    <strong>
+                        {{ reports.summary.total_sponsors }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FEEDBACK -->
+
+            <div class="kpi-card">
+
+                <div class="kpi-icon feedback-icon">
+                    <span class="material-icons">
+                        star
+                    </span>
+                </div>
+
+                <div class="kpi-content">
+
+                    <span class="kpi-label">
+                        Feedback Score
+                    </span>
+
+                    <strong>
+                        {{ reports.summary.average_rating }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             MAIN REPORT GRID
+        ================================================== -->
+
+        <div class="report-grid">
+
+
+            <!-- =================================================
+                 EVENT STATUS
+            ================================================== -->
+
+            <section class="report-card">
+
+                <div class="card-header">
+
+                    <div class="card-title">
+
+                        <div class="section-icon green">
+                            <span class="material-icons">
+                                event
+                            </span>
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Event Status Overview
+                            </h2>
+
+                            <p>
+                                Event status distribution
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-count">
+                        {{ reports.events.total }}
+                    </div>
+
+                </div>
+
+
+
+                <div class="event-chart-area">
+
+                    <div class="donut-wrapper">
+
+                        <div
+                            class="donut-chart"
+                            [style.background]="getEventDonutBackground()">
+
+                            <div class="donut-center">
+
+                                <strong>
+                                    {{ reports.events.total }}
+                                </strong>
+
+                                <span>
+                                    Total Events
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="event-legend">
+
+                        <!-- Upcoming -->
+
+                        <div class="legend-item">
+
+                            <span class="legend-dot upcoming"></span>
+
+                            <span class="legend-name">
+                                Upcoming
+                            </span>
+
+                            <strong>
+                                {{ reports.events.upcoming }}
+                            </strong>
+
+                            <small>
+                                ({{ getEventPercentage(reports.events.upcoming) }}%)
+                            </small>
+
+                        </div>
+
+
+
+                        <!-- Ongoing -->
+
+                        <div class="legend-item">
+
+                            <span class="legend-dot ongoing"></span>
+
+                            <span class="legend-name">
+                                Ongoing
+                            </span>
+
+                            <strong>
+                                {{ reports.events.ongoing }}
+                            </strong>
+
+                            <small>
+                                ({{ getEventPercentage(reports.events.ongoing) }}%)
+                            </small>
+
+                        </div>
+
+
+
+                        <!-- Completed -->
+
+                        <div class="legend-item">
+
+                            <span class="legend-dot completed"></span>
+
+                            <span class="legend-name">
+                                Completed
+                            </span>
+
+                            <strong>
+                                {{ reports.events.completed }}
+                            </strong>
+
+                            <small>
+                                ({{ getEventPercentage(reports.events.completed) }}%)
+                            </small>
+
+                        </div>
+
+
+
+                        <!-- Cancelled -->
+
+                        <div class="legend-item">
+
+                            <span class="legend-dot cancelled"></span>
+
+                            <span class="legend-name">
+                                Cancelled
+                            </span>
+
+                            <strong>
+                                {{ reports.events.cancelled }}
+                            </strong>
+
+                            <small>
+                                ({{ getEventPercentage(reports.events.cancelled) }}%)
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <button
+                    type="button"
+                    class="view-btn"
+                    (click)="viewEvents()">
+
+                    View All Events
+
+                    <span class="material-icons">
+                        arrow_forward
+                    </span>
+
+                </button>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 REGISTRATION OVERVIEW
+            ================================================== -->
+
+            <section class="report-card">
+
+                <div class="card-header">
+
+                    <div class="card-title">
+
+                        <div class="section-icon blue">
+                            <span class="material-icons">
+                                how_to_reg
+                            </span>
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Registration Overview
+                            </h2>
+
+                            <p>
+                                Participation and attendance
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-count">
+                        {{ reports.registrations.total }}
+                    </div>
+
+                </div>
+
+
+
+                <div class="registration-content">
+
+                    <div class="attendance-donut">
+
+                        <div class="attendance-ring">
+
+                            <div class="attendance-center">
+
+                                <strong>
+                                    {{ getAttendancePercentage(reports.registrations.attended) }}%
+                                </strong>
+
+                                <span>
+                                    Attendance Rate
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="registration-stats">
+
+                        <div class="registration-stat">
+
+                            <span>
+                                Total Registrations
+                            </span>
+
+                            <strong>
+                                {{ reports.registrations.total }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="registration-stat">
+
+                            <span class="green-text">
+                                Attended
+                            </span>
+
+                            <strong class="green-text">
+                                {{ reports.registrations.attended }}
+
+                                <small>
+                                    ({{ getAttendancePercentage(reports.registrations.attended) }}%)
+                                </small>
+                            </strong>
+
+                        </div>
+
+
+                        <div class="registration-stat">
+
+                            <span class="red-text">
+                                Not Attended
+                            </span>
+
+                            <strong class="red-text">
+                                {{ reports.registrations.not_attended }}
+
+                                <small>
+                                    ({{ getAttendancePercentage(reports.registrations.not_attended) }}%)
+                                </small>
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <button
+                    type="button"
+                    class="view-btn"
+                    (click)="viewRegistrations()">
+
+                    View Registrations
+
+                    <span class="material-icons">
+                        arrow_forward
+                    </span>
+
+                </button>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 FEEDBACK SUMMARY
+            ================================================== -->
+
+            <section class="report-card feedback-card">
+
+                <div class="card-header">
+
+                    <div class="card-title">
+
+                        <div class="section-icon purple">
+                            <span class="material-icons">
+                                star
+                            </span>
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Feedback Summary
+                            </h2>
+
+                            <p>
+                                User satisfaction
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="rating-top">
+                        {{ reports.feedback.average_rating }}/5
+                    </div>
+
+                </div>
+
+
+
+                <div class="feedback-main">
+
+                    <!-- Rating -->
+
+                    <div class="rating-box">
+
+                        <span class="big-star material-icons">
+                            star
+                        </span>
+
+                        <strong>
+                            {{ reports.feedback.average_rating }}
+                            <small>/ 5</small>
+                        </strong>
+
+                        <span class="rating-label">
+                            Average Rating
+                        </span>
+
+
+                        <div class="stars">
+
+                            <span
+                                *ngFor="let star of feedbackStars"
+                                class="material-icons"
+                                [class.filled]="getFeedbackStarClass(star) === 'filled'"
+                                [class.empty]="getFeedbackStarClass(star) === 'empty'">
+
+                                star
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Feedback Stats -->
+
+                    <div class="feedback-stats">
+
+                        <div class="feedback-stat">
+
+                            <div class="small-stat-icon green-icon">
+                                <span class="material-icons">
+                                    thumb_up
+                                </span>
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Total Feedback
+                                </span>
+
+                                <strong>
+                                    {{ reports.feedback.total }}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="feedback-stat">
+
+                            <div class="small-stat-icon green-icon">
+                                <span class="material-icons">
+                                    favorite
+                                </span>
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Positive Feedback
+                                </span>
+
+                                <strong class="green-text">
+
+                                    {{ reports.feedback.positive }}
+
+                                    <small>
+                                        ({{ getFeedbackPercentage(reports.feedback.positive) }}%)
+                                    </small>
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="feedback-stat">
+
+                            <div class="small-stat-icon red-icon">
+                                <span class="material-icons">
+                                    thumb_down
+                                </span>
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Needs Improvement
+                                </span>
+
+                                <strong class="red-text">
+
+                                    {{ reports.feedback.needs_improvement }}
+
+                                    <small>
+                                        ({{ getFeedbackPercentage(reports.feedback.needs_improvement) }}%)
+                                    </small>
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Rating Distribution -->
+
+                <!-- <div class="rating-distribution">
+
+                    <h3>
+                        Rating Distribution
+                    </h3>
+
+
+                    <div
+                        class="rating-row"
+                        *ngFor="let item of getFeedbackRatings()">
+
+                        <span>
+                            {{ item.rating }} Star
+                        </span>
+
+                        <div class="rating-progress">
+
+                            <div
+                                class="rating-progress-fill"
+                                [style.width.%]="getFeedbackPercentage(item.count)">
+                            </div>
+
+                        </div>
+
+                        <strong>
+                            {{ item.count }}
+                        </strong>
+
+                    </div> -->
+
+                <!-- </div> -->
+
+
+
+                <button
+                    type="button"
+                    class="view-btn"
+                    (click)="viewFeedback()">
+
+                    View Feedback
+
+                    <span class="material-icons">
+                        arrow_forward
+                    </span>
+
+                </button>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 VOLUNTEERS
+            ================================================== -->
+
+            <section class="report-card">
+
+                <div class="card-header">
+
+                    <div class="card-title">
+
+                        <div class="section-icon orange">
+                            <span class="material-icons">
+                                volunteer_activism
+                            </span>
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Volunteer Overview
+                            </h2>
+
+                            <p>
+                                Application status
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-count">
+                        {{ reports.volunteers.total }}
+                    </div>
+
+                </div>
+
+
+
+                <div class="mini-stat-grid">
+
+                    <div class="mini-stat total-stat">
+
+                        <strong>
+                            {{ reports.volunteers.total }}
+                        </strong>
+
+                        <span>Total</span>
+
+                    </div>
+
+
+                    <div class="mini-stat pending-stat">
+
+                        <strong>
+                            {{ reports.volunteers.pending }}
+                        </strong>
+
+                        <span>Pending</span>
+
+                    </div>
+
+
+                    <div class="mini-stat approved-stat">
+
+                        <strong>
+                            {{ reports.volunteers.approved }}
+                        </strong>
+
+                        <span>Approved</span>
+
+                    </div>
+
+
+                    <div class="mini-stat rejected-stat">
+
+                        <strong>
+                            {{ reports.volunteers.rejected }}
+                        </strong>
+
+                        <span>Rejected</span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="data-table">
+
+                    <h3>
+                        Volunteer Roles
+                    </h3>
+
+                    <div class="table-header">
+
+                        <span>Role</span>
+
+                        <span>Volunteers</span>
+
+                    </div>
+
+
+                    <div
+                        class="table-row"
+                        *ngFor="let role of getVolunteerRoles()">
+
+                        <span>
+                            {{ role.name }}
+                        </span>
+
+                        <strong>
+                            {{ role.count }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <button
+                    type="button"
+                    class="view-btn"
+                    (click)="viewVolunteers()">
+
+                    View Volunteers
+
+                    <span class="material-icons">
+                        arrow_forward
+                    </span>
+
+                </button>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 SPONSORS
+            ================================================== -->
+
+            <section class="report-card">
+
+                <div class="card-header">
+
+                    <div class="card-title">
+
+                        <div class="section-icon gold">
+                            <span class="material-icons">
+                                handshake
+                            </span>
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Sponsor Overview
+                            </h2>
+
+                            <p>
+                                Sponsor participation
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-count">
+                        {{ reports.sponsors.total }}
+                    </div>
+
+                </div>
+
+
+
+                <div class="mini-stat-grid sponsor-stats">
+
+                    <div class="mini-stat active-stat">
+
+                        <strong>
+                            {{ reports.sponsors.active }}
+                        </strong>
+
+                        <span>Active</span>
+
+                    </div>
+
+
+                    <div class="mini-stat inactive-stat">
+
+                        <strong>
+                            {{ reports.sponsors.inactive }}
+                        </strong>
+
+                        <span>Inactive</span>
+
+                    </div>
+
+
+                    <div class="mini-stat total-sponsor-stat">
+
+                        <strong>
+                            {{ reports.sponsors.total }}
+                        </strong>
+
+                        <span>Total</span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="data-table">
+
+                    <h3>
+                        Sponsorship Levels
+                    </h3>
+
+                    <div class="table-header">
+
+                        <span>Level</span>
+
+                        <span>Sponsors</span>
+
+                    </div>
+
+
+                    <div
+                        class="table-row"
+                        *ngFor="let level of getSponsorLevels()">
+
+                        <span>
+                            {{ level.name }}
+                        </span>
+
+                        <strong>
+                            {{ level.count }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <button
+                    type="button"
+                    class="view-btn"
+                    (click)="viewSponsors()">
+
+                    View Sponsors
+
+                    <span class="material-icons">
+                        arrow_forward
+                    </span>
+
+                </button>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 EVENT CATEGORIES
+            ================================================== -->
+
+            <section class="report-card">
+
+                <div class="card-header">
+
+                    <div class="card-title">
+
+                        <div class="section-icon green">
+                            <span class="material-icons">
+                                category
+                            </span>
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Event Categories
+                            </h2>
+
+                            <p>
+                                Distribution of events by category
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-count">
+                        {{ reports.events.total }}
+                    </div>
+
+                </div>
+
+
+
+                <div class="category-list">
+
+                    <div
+                        class="category-row"
+                        *ngFor="let category of getEventCategories()">
+
+                        <div class="category-top">
+
+                            <span>
+                                {{ category.name }}
+                            </span>
+
+                            <strong>
+                                {{ category.count }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="category-progress">
+
+                            <div
+                                class="category-fill"
+                                [style.width.%]="getCategoryPercentage(category.count)">
+                            </div>
+
+                        </div>
+
+
+                        <small>
+                            {{ getCategoryPercentage(category.count) }}%
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <button
+                    type="button"
+                    class="view-btn"
+                    (click)="viewCategories()">
+
+                    View Categories
+
+                    <span class="material-icons">
+                        arrow_forward
+                    </span>
+
+                </button>
+
+            </section>
+
+        </div>
+
+
+        <section class="report-insight">
+
+    <div class="report-insight-content">
+
+        <div class="report-insight-icon">
+            <span class="material-icons">lightbulb</span>
+        </div>
+
+        <div class="report-insight-text">
+
+            <h3>Report Insight</h3>
+
+            <p>{{ getInsightText() }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Optional Onam illustration -->
+    <div class="report-insight-decoration">
+        <img
+            src="/images/onam-insight.png"
+            alt="">
+    </div>
+
+</section>
+
+
+
+        <!-- =====================================================
+             FOOTER
+        ====================================================== -->
+
+        <div class="report-footer">
+
+            All reports are generated dynamically from the current database.
+
+        </div>
+
+
+    </ng-container>
+
+</div>

@@ -1,0 +1,17 @@
+<div class="admin-layout">
+
+    <app-sidebar (collapsedChange)="isCollapsed = $event"></app-sidebar>
+
+    <div class="main-content" [class.collapsed]="isCollapsed">
+
+        <app-navbar></app-navbar>
+
+        <div class="page-content">
+
+            <router-outlet></router-outlet>
+
+        </div>
+
+    </div>
+
+</div>

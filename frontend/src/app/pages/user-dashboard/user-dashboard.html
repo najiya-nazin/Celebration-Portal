@@ -1,0 +1,366 @@
+<div class="user-dashboard" *ngIf="!loading && dashboard">
+
+  <!-- Hero -->
+  <!-- HERO BANNER -->
+<section class="hero-banner">
+
+  <div class="hero-art"></div>
+
+  <div class="hero-content">
+
+    <div class="hero-text">
+      <h1>
+        Welcome back, {{ firstName }}! 👋
+      </h1>
+
+      <p>
+        Let's celebrate the spirit of Onam together
+      </p>
+    </div>
+
+    <div class="hero-stats">
+
+      <!-- Games -->
+      <div class="hero-stat">
+
+        <div class="hero-stat-icon">
+          <span class="material-icons">
+            sports_esports
+          </span>
+        </div>
+
+        <div class="hero-stat-content">
+          <span>Games Registered</span>
+          <strong>{{ gamesRegistered }}</strong>
+        </div>
+
+      </div>
+
+
+      <!-- Matches -->
+      <div class="hero-stat">
+
+        <div class="hero-stat-icon">
+          <span class="material-icons">
+            event_note
+          </span>
+        </div>
+
+        <div class="hero-stat-content">
+          <span>Upcoming Matches</span>
+          <strong>{{ upcomingMatchesCount }}</strong>
+        </div>
+
+      </div>
+
+
+      <!-- Certificates -->
+      <div class="hero-stat">
+
+        <div class="hero-stat-icon">
+          <span class="material-icons">
+            workspace_premium
+          </span>
+        </div>
+
+        <div class="hero-stat-content">
+          <span>Certificates Earned</span>
+          <strong>{{ certificatesEarned }}</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+  <!-- Quick Actions + Countdown -->
+  <div class="top-grid">
+
+    <div class="quick-actions-card">
+
+      <h2>Quick Actions</h2>
+
+      <div class="quick-actions-grid">
+
+        <a routerLink="/user/games" class="quick-action">
+          <span class="material-icons">sports_esports</span>
+          <div>
+            <strong>Browse Games</strong>
+            <small>Explore all events</small>
+          </div>
+        </a>
+
+        <a routerLink="/user/games" class="quick-action">
+          <span class="material-icons">post_add</span>
+          <div>
+            <strong>Register Now</strong>
+            <small>Join new games</small>
+          </div>
+        </a>
+
+        <a routerLink="/user/team" class="quick-action">
+          <span class="material-icons">groups</span>
+          <div>
+            <strong>My Team</strong>
+            <small>View team members</small>
+          </div>
+        </a>
+
+        <a routerLink="/user/matches" class="quick-action">
+          <span class="material-icons">event</span>
+          <div>
+            <strong>View Schedule</strong>
+            <small>Check fixtures</small>
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- No longer gated behind dashboard.onam_countdown — the backend
+         now always resolves a target date, so this card is always
+         shown (matches the reference design). -->
+    <div class="countdown-card">
+
+      <div class="countdown-main">
+
+        <h2>Countdown to Onam</h2>
+
+        <div class="countdown-grid">
+
+          <div class="countdown-unit">
+            <strong>{{ countdownDays }}</strong>
+            <span>Days</span>
+          </div>
+          <span class="countdown-colon">:</span>
+          <div class="countdown-unit">
+            <strong>{{ countdownHours }}</strong>
+            <span>Hours</span>
+          </div>
+          <span class="countdown-colon">:</span>
+          <div class="countdown-unit">
+            <strong>{{ countdownMinutes }}</strong>
+            <span>Mins</span>
+          </div>
+          <span class="countdown-colon">:</span>
+          <div class="countdown-unit">
+            <strong>{{ countdownSeconds }}</strong>
+            <span>Secs</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <img
+        class="countdown-illustration"
+        src="/images/countdown.png"
+        alt=""
+        (error)="$event.target.style.display = 'none'">
+
+    </div>
+
+  </div>
+
+
+  <!-- My Registrations + Upcoming Matches -->
+  <div class="content-grid">
+
+    <div class="left-column">
+
+      <div class="section-card">
+
+        <div class="section-header">
+          <h2>My Registrations</h2>
+          <a routerLink="/user/registrations" class="view-all-btn">View All</a>
+        </div>
+
+        <div class="reg-row" *ngFor="let reg of registrations">
+
+          <img class="reg-thumb" [src]="reg.image_url || 'assets/images/game-placeholder.jpg'" [alt]="reg.game_title">
+
+          <div class="reg-info">
+            <h4>{{ reg.game_title }}</h4>
+            <p>{{ reg.participation_type }} Event</p>
+          </div>
+
+          <div class="reg-date">
+            <span class="material-icons">calendar_today</span>
+            <div>
+              <strong>{{ reg.game_date | date:'MMM d, y' }}</strong>
+              <small>{{ reg.start_time | slice:0:5 }}</small>
+            </div>
+          </div>
+
+          <span class="status-badge" [ngClass]="getStatusClass(reg.status)">{{ reg.status }}</span>
+
+        </div>
+
+        <div class="empty-row" *ngIf="registrations.length === 0">
+          <span class="material-icons">event_busy</span>
+          <p>No registrations yet</p>
+        </div>
+
+        <div class="support-bar">
+          <span class="material-icons">headset_mic</span>
+          Facing an issue with registration?
+          <a routerLink="/user/contact">Contact Support</a>
+        </div>
+
+      </div>
+
+
+      <div class="section-card" *ngIf="dashboard.my_team">
+
+        <div class="section-header">
+          <h2>My Team</h2>
+          <a [routerLink]="['/user/team', dashboard.my_team.id]" class="view-all-btn">View All</a>
+        </div>
+
+        <div class="team-block">
+
+          <div class="team-summary">
+
+            <div class="team-icon">
+              <span class="material-icons">local_florist</span>
+            </div>
+
+            <div class="team-name-block">
+              <div class="team-name-row">
+                <strong>{{ dashboard.my_team.name }}</strong>
+                <span class="captain-tag" *ngIf="dashboard.my_team.is_captain">Captain</span>
+              </div>
+              <small>{{ dashboard.my_team.game_title }} · {{ dashboard.my_team.member_count }} Members</small>
+            </div>
+
+          </div>
+
+          <div class="team-next-match" *ngIf="dashboard.my_team.next_match as nm">
+            <span class="next-match-label">Next Match</span>
+            <strong>{{ nm.opponent_label }}</strong>
+            <div class="match-meta">
+              <span class="material-icons">calendar_today</span>
+              {{ nm.scheduled_date | date:'MMM d, y' }} · {{ nm.scheduled_time | slice:0:5 }}
+            </div>
+            <div class="match-meta">
+              <span class="material-icons">location_on</span>
+              {{ nm.venue }}
+            </div>
+          </div>
+
+          <div class="team-avatars">
+            <div
+              class="team-avatar"
+              *ngFor="let m of dashboard.my_team.members.slice(0, 5)">
+              <img *ngIf="m.profile_image" [src]="m.profile_image" [alt]="m.name">
+              <span *ngIf="!m.profile_image">{{ getInitials(m.name) }}</span>
+            </div>
+            <div class="team-avatar more" *ngIf="dashboard.my_team.member_count > 5">
+              +{{ dashboard.my_team.member_count - 5 }}
+            </div>
+          </div>
+
+          <a [routerLink]="['/user/team', dashboard.my_team.id]" class="manage-team-btn">
+            <span class="material-icons">groups</span>
+            View Team
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- Shown when the user isn't on a team yet, so the left column
+           never just ends abruptly under My Registrations. -->
+      <div class="section-card no-team-card" *ngIf="!dashboard.my_team">
+        <div class="empty-row">
+          <span class="material-icons">groups</span>
+          <p>You're not part of a team yet</p>
+          <a routerLink="/user/games" class="view-all-btn">Browse team games</a>
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="right-column">
+
+      <div class="section-card">
+
+        <div class="section-header">
+          <h2>Upcoming Matches</h2>
+          <a routerLink="/user/matches" class="view-all-btn">View All</a>
+        </div>
+
+        <div class="match-row" *ngFor="let match of upcomingMatches">
+
+          <img class="match-thumb" [src]="match.image_url || 'assets/images/game-placeholder.jpg'" [alt]="match.game_title">
+
+          <div class="match-info">
+            <h4>{{ match.team_a && match.team_b ? (match.team_a + ' vs ' + match.team_b) : match.game_title }}</h4>
+            <p *ngIf="match.team_a && match.team_b">{{ match.game_title }}</p>
+          </div>
+
+          <div class="match-date">
+            <span class="material-icons">calendar_today</span>
+            <div>
+              <strong>{{ match.scheduled_date | date:'MMM d, y' }}</strong>
+              <small>{{ match.scheduled_time | slice:0:5 }}</small>
+            </div>
+          </div>
+
+          <span class="status-badge pending">{{ match.status }}</span>
+
+        </div>
+
+        <div class="empty-row" *ngIf="upcomingMatches.length === 0">
+          <span class="material-icons">event_available</span>
+          <p>No upcoming matches</p>
+        </div>
+
+      </div>
+
+
+      <div class="section-card">
+
+        <div class="section-header">
+          <h2>Latest Announcements</h2>
+          <a routerLink="/user/announcements" class="view-all-btn">View All</a>
+        </div>
+
+        <div class="announcement-row" *ngFor="let a of announcements">
+
+          <img class="announcement-thumb" [src]="a.image_url || 'assets/images/announcement-placeholder.jpg'" [alt]="a.title">
+
+          <div class="announcement-info">
+            <h4>{{ a.title }}</h4>
+            <div class="announcement-date">
+              <span class="material-icons">calendar_today</span>
+              {{ a.created_at | date:'MMM d, y' }}
+            </div>
+          </div>
+
+        </div>
+
+        <div class="empty-row" *ngIf="announcements.length === 0">
+          <span class="material-icons">campaign</span>
+          <p>No announcements yet</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="loading-state" *ngIf="loading">
+  <span class="material-icons loading-icon">sync</span>
+  <p>Loading your dashboard...</p>
+</div>

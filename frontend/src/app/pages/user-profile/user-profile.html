@@ -1,0 +1,405 @@
+<div class="profile-page">
+
+  <!-- =====================================================
+       LOADING
+  ====================================================== -->
+
+  <div class="loading-state" *ngIf="loading">
+    <span class="material-icons loading-icon">sync</span>
+    <p>Loading your profile...</p>
+  </div>
+
+
+  <!-- =====================================================
+       ERROR
+  ====================================================== -->
+
+  <div class="error-state" *ngIf="!loading && errorMessage">
+    <span class="material-icons">error_outline</span>
+    <p>{{ errorMessage }}</p>
+    <button type="button" (click)="loadProfile()">Try Again</button>
+  </div>
+
+
+  <!-- =====================================================
+       PROFILE CONTENT
+  ====================================================== -->
+
+  <ng-container *ngIf="!loading && profile">
+
+
+    <!-- ===================================================
+         HERO + STATS (single continuous card)
+    ==================================================== -->
+
+    <section class="hero-card">
+
+      <div class="hero-banner">
+
+        <div class="hero-left">
+
+          <div class="profile-photo-wrapper">
+
+            <div class="profile-photo">
+              <img *ngIf="imagePreview" [src]="imagePreview" [alt]="getFullName()">
+              <span *ngIf="!imagePreview" class="profile-initials">{{ getInitials() }}</span>
+            </div>
+
+            <label *ngIf="editMode" class="camera-btn">
+              <span class="material-icons">photo_camera</span>
+              <input type="file" accept="image/*" hidden (change)="onImageSelected($event)">
+            </label>
+
+          </div>
+
+          <div class="hero-text">
+
+            <div class="name-row">
+              <h2>{{ getFullName() }}</h2>
+              <span class="status-badge">
+                <span class="status-dot"></span>
+                Active Participant
+              </span>
+            </div>
+
+            <p class="welcome-text">Thank you for being part of our Onam celebration!</p>
+
+          </div>
+
+        </div>
+
+        <div class="hero-actions">
+
+          <button *ngIf="!editMode" type="button" class="btn btn-primary" (click)="startEdit()">
+            <span class="material-icons">edit</span>
+            Edit Profile
+          </button>
+
+          <button type="button" class="btn btn-secondary" (click)="changePassword()">
+            <span class="material-icons">lock</span>
+            Change Password
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="stats-strip">
+
+        <div class="stat-item">
+          <div class="stat-icon green">
+            <span class="material-icons">sports_esports</span>
+          </div>
+          <div>
+            <strong>{{ gamesRegistered }}</strong>
+            <span>Games Registered</span>
+          </div>
+        </div>
+
+        <div class="stat-divider"></div>
+
+        <div class="stat-item">
+          <div class="stat-icon gold">
+            <span class="material-icons">workspace_premium</span>
+          </div>
+          <div>
+            <strong>{{ certificatesEarned }}</strong>
+            <span>Certificates Earned</span>
+          </div>
+        </div>
+
+        <div class="stat-divider"></div>
+
+        <div class="stat-item">
+          <div class="stat-icon orange">
+            <span class="material-icons">stars</span>
+          </div>
+          <div>
+            <strong>{{ points }}</strong>
+            <span>Points Earned</span>
+          </div>
+        </div>
+
+        <div class="stat-divider"></div>
+
+        <div class="stat-item">
+          <div class="stat-icon neutral">
+            <span class="material-icons">event</span>
+          </div>
+          <div>
+            <strong>Joined</strong>
+            <span>{{ getJoinedDate() }}</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         2x2 GRID
+    ==================================================== -->
+
+    <div class="grid-2x2">
+
+
+      <!-- USER DETAILS -->
+
+      <section class="profile-card">
+
+        <div class="card-header">
+          <div class="card-heading">
+            <div class="heading-icon green-bg">
+              <span class="material-icons">person</span>
+            </div>
+            <div>
+              <h3>User Details</h3>
+              <p>Your personal account information</p>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- VIEW MODE -->
+
+        <div class="details-grid" *ngIf="!editMode">
+
+          <div class="detail-item">
+            <div class="detail-icon"><span class="material-icons">person</span></div>
+            <div>
+              <label>First Name</label>
+              <strong>{{ profile.first_name || '—' }}</strong>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon"><span class="material-icons">person</span></div>
+            <div>
+              <label>Last Name</label>
+              <strong>{{ profile.last_name || '—' }}</strong>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon"><span class="material-icons">mail</span></div>
+            <div>
+              <label>Email Address</label>
+              <strong>{{ profile.email }}</strong>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon"><span class="material-icons">call</span></div>
+            <div>
+              <label>Phone Number</label>
+              <strong>{{ profile.phone_number || 'Not provided' }}</strong>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon"><span class="material-icons">calendar_today</span></div>
+            <div>
+              <label>Date Joined</label>
+              <strong>{{ getJoinedDate() }}</strong>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon"><span class="material-icons">schedule</span></div>
+            <div>
+              <label>Email Verification</label>
+              <span class="verify-badge" [class.verified]="profile.is_verified" [class.not-verified]="!profile.is_verified">
+                <span class="material-icons">{{ profile.is_verified ? 'check_circle' : 'error' }}</span>
+                {{ getVerificationText() }}
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- EDIT MODE -->
+
+        <form *ngIf="editMode" [formGroup]="profileForm" class="edit-form" (ngSubmit)="saveProfile()">
+
+          <div class="form-grid">
+
+            <div class="form-field">
+              <label>First Name</label>
+              <input type="text" formControlName="first_name" placeholder="Enter first name" [class.invalid]="hasError('first_name')">
+              <small *ngIf="hasError('first_name')">First name is required.</small>
+            </div>
+
+            <div class="form-field">
+              <label>Last Name</label>
+              <input type="text" formControlName="last_name" placeholder="Enter last name" [class.invalid]="hasError('last_name')">
+              <small *ngIf="hasError('last_name')">Last name is required.</small>
+            </div>
+
+            <div class="form-field">
+              <label>Email Address</label>
+              <input type="email" formControlName="email">
+              <small class="helper">Email address cannot be changed here.</small>
+            </div>
+
+            <div class="form-field">
+              <label>Phone Number</label>
+              <input type="tel" formControlName="phone_number" placeholder="Enter phone number">
+            </div>
+
+          </div>
+
+          <div class="edit-actions">
+            <button type="button" class="cancel-btn" (click)="cancelEdit()">Cancel</button>
+            <button type="submit" class="save-btn" [disabled]="saving">
+              <span *ngIf="saving" class="material-icons spin">sync</span>
+              <span *ngIf="!saving" class="material-icons">save</span>
+              {{ saving ? 'Saving...' : 'Save Changes' }}
+            </button>
+          </div>
+
+        </form>
+
+      </section>
+
+
+      <!-- REGISTERED GAMES -->
+
+      <section class="profile-card">
+
+        <div class="card-header">
+          <div class="card-heading">
+            <div class="heading-icon green-bg">
+              <span class="material-icons">sports_esports</span>
+            </div>
+            <div>
+              <h3>Registered Games</h3>
+              <p>Games you have registered for</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-state" *ngIf="registeredGames.length === 0">
+          <span class="material-icons">sports_esports</span>
+          <p>No games registered yet.</p>
+          <button type="button" class="browse-btn" (click)="viewAllGames()">
+            <span class="material-icons">sports_esports</span>
+            Browse Games
+          </button>
+        </div>
+
+        <div class="game-list" *ngIf="registeredGames.length > 0">
+
+          <div class="game-item" *ngFor="let game of registeredGames">
+
+            <div class="game-icon">
+              <img *ngIf="game.image" [src]="getMediaUrl(game.image)" [alt]="game.title">
+              <span *ngIf="!game.image" class="material-icons">sports_esports</span>
+            </div>
+
+            <div class="game-info">
+              <strong>{{ game.title }}</strong>
+              <span>Registered on {{ formatDate(game.registered_at) }}</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <button type="button" class="view-all-btn" (click)="viewAllGames()">
+          View All Registered Games
+          <span class="material-icons">arrow_forward</span>
+        </button>
+
+      </section>
+
+
+      <!-- CERTIFICATES -->
+
+      <section class="profile-card">
+
+        <div class="card-header">
+          <div class="card-heading">
+            <div class="heading-icon certificate-bg">
+              <span class="material-icons">workspace_premium</span>
+            </div>
+            <div>
+              <h3>Certificates</h3>
+              <p>Certificates earned in Onam events</p>
+            </div>
+          </div>
+
+          <a class="view-all-link" (click)="viewAllCertificates()">
+            View All Certificates
+            <span class="material-icons">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="empty-state" *ngIf="certificates.length === 0">
+          <span class="material-icons">workspace_premium</span>
+          <p>No certificates earned yet.</p>
+        </div>
+
+        <div class="certificate-list" *ngIf="certificates.length > 0">
+
+          <div class="certificate-item" *ngFor="let certificate of certificates" (click)="viewCertificate(certificate)">
+
+            <div class="certificate-preview">
+              <img [src]="getCertificatePreview(certificate)" [alt]="certificate.game_title">
+            </div>
+
+            <div class="certificate-info">
+              <strong>{{ certificate.game_title }}</strong>
+              <span>{{ certificate.certificate_type }} · {{ formatDate(certificate.issued_at) }}</span>
+            </div>
+
+            <span class="material-icons item-arrow">arrow_forward</span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ACCOUNT SECURITY -->
+
+      <section class="profile-card">
+
+        <div class="card-header">
+          <div class="card-heading">
+            <div class="heading-icon green-bg">
+              <span class="material-icons">shield</span>
+            </div>
+            <div>
+              <h3>Account Security</h3>
+              <p>Keep your account secure by managing your password</p>
+            </div>
+          </div>
+
+          <button type="button" class="security-header-btn" (click)="changePassword()">
+            <span class="material-icons">lock</span>
+            Change Password
+          </button>
+        </div>
+
+        <div class="security-box">
+          <div class="security-box-icon">
+            <span class="material-icons">verified_user</span>
+          </div>
+          <div>
+            <strong>Your account is secure</strong>
+            <span>Last password change: Not changed yet</span>
+          </div>
+        </div>
+
+      </section>
+
+
+    </div>
+
+
+  </ng-container>
+
+</div>

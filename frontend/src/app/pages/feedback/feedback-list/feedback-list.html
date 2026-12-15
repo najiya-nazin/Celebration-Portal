@@ -1,0 +1,491 @@
+<!-- =====================================================
+     PAGE HEADER
+====================================================== -->
+
+<div class="page-header">
+
+    <div class="page-title-section">
+
+        <div class="page-icon">
+            <span class="material-icons">chat_bubble</span>
+        </div>
+
+        <div class="page-title-content">
+            <h1>Feedback</h1>
+            <p>View feedback submitted by registered users.</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     STATISTICS
+====================================================== -->
+
+<div class="statistics-grid">
+
+    <!-- Total Feedback -->
+    <div class="stat-card">
+
+        <div class="stat-icon total">
+            <span class="material-icons">chat_bubble</span>
+        </div>
+
+        <div class="stat-content">
+
+            <span class="stat-label">
+                Total Feedback
+            </span>
+
+            <strong>
+                {{ totalFeedback }}
+            </strong>
+
+            <span class="stat-sub">
+                All submitted feedback
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Average Rating -->
+    <div class="stat-card">
+
+        <div class="stat-icon rating">
+            <span class="material-icons">star</span>
+        </div>
+
+        <div class="stat-content">
+
+            <span class="stat-label">
+                Average Rating
+            </span>
+
+            <strong>
+                {{ averageRating }}
+            </strong>
+
+            <span class="stat-sub">
+                Out of 5
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Positive Feedback -->
+    <div class="stat-card">
+
+        <div class="stat-icon positive">
+            <span class="material-icons">
+                thumb_up
+            </span>
+        </div>
+
+        <div class="stat-content">
+
+            <span class="stat-label">
+                Positive Feedback
+            </span>
+
+            <strong>
+                {{ positiveCount }}
+            </strong>
+
+            <span class="stat-sub">
+                5 star ratings
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Needs Improvement -->
+    <div class="stat-card">
+
+        <div class="stat-icon negative">
+            <span class="material-icons">
+                thumb_down
+            </span>
+        </div>
+
+        <div class="stat-content">
+
+            <span class="stat-label">
+                Needs Improvement
+            </span>
+
+            <strong>
+                {{ needsImprovementCount }}
+            </strong>
+
+            <span class="stat-sub">
+                3 star or below
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FEEDBACK CARD
+====================================================== -->
+
+<div class="feedback-card">
+
+
+    <!-- ================= FILTER BAR ================= -->
+
+    <div class="filter-bar">
+
+        <select
+            [(ngModel)]="rating"
+            (change)="onRatingChange()"
+            class="rating-select"
+        >
+
+            <option value="">
+                All Ratings
+            </option>
+
+            <option value="5">
+                ⭐⭐⭐⭐⭐ (5)
+            </option>
+
+            <option value="4">
+                ⭐⭐⭐⭐ (4)
+            </option>
+
+            <option value="3">
+                ⭐⭐⭐ (3)
+            </option>
+
+            <option value="2">
+                ⭐⭐ (2)
+            </option>
+
+            <option value="1">
+                ⭐ (1)
+            </option>
+
+        </select>
+
+        <!-- Search -->
+        <div class="search-group">
+
+            <div class="feedback-search-box">
+
+                <span class="material-icons">
+                    search
+                </span>
+
+                <input
+                    type="text"
+                    [(ngModel)]="search"
+                    (input)="onSearchInput()"
+                    placeholder="Search by user or subject..."
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Clear -->
+        <button
+            type="button"
+            class="clear-btn"
+            *ngIf="search || rating"
+            (click)="clearFilters()"
+        >
+
+            <span class="material-icons">
+                close
+            </span>
+
+            Clear
+
+        </button>
+
+    </div>
+
+
+    <!-- ================= LOADING ================= -->
+
+    <div
+        class="loading-state"
+        *ngIf="loading"
+    >
+
+        <span class="material-icons loading-icon">
+            sync
+        </span>
+
+        <p>
+            Loading feedback...
+        </p>
+
+    </div>
+
+
+    <!-- ================= EMPTY ================= -->
+
+    <div
+        class="empty-state"
+        *ngIf="!loading && feedbacks.length === 0"
+    >
+
+        <div class="empty-icon">
+
+            <span class="material-icons">
+                forum
+            </span>
+
+        </div>
+
+        <h3>
+            No feedback found
+        </h3>
+
+        <p>
+            Try changing your search or rating filter.
+        </p>
+
+    </div>
+
+
+    <!-- ================= TABLE ================= -->
+
+    <div
+        class="table-wrapper"
+        *ngIf="!loading && feedbacks.length > 0"
+    >
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        User
+                    </th>
+
+                    <th>
+                        Subject
+                    </th>
+
+                    <th>
+                        Message
+                    </th>
+
+                    <th>
+                        Rating
+                    </th>
+
+                    <th>
+                        Date
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr
+                    *ngFor="let feedback of pagedFeedbacks"
+                >
+
+                    <!-- USER -->
+
+                    <td>
+
+                        <div class="user-info">
+
+                            <div
+                                class="user-avatar"
+                                [style.background]="
+                                    getAvatarColor(feedback.user_name)
+                                "
+                            >
+                                {{ getInitials(feedback.user_name) }}
+                            </div>
+
+                            <span class="user-name">
+                                {{ feedback.user_name }}
+                            </span>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- SUBJECT -->
+
+                    <td>
+
+                        <span class="subject-text">
+                            {{ feedback.subject }}
+                        </span>
+
+                    </td>
+
+
+                    <!-- MESSAGE -->
+
+                    <td class="message">
+
+                        {{ feedback.message }}
+
+                    </td>
+
+
+                    <!-- RATING -->
+
+                    <td>
+
+                        <span
+                            class="rating-badge"
+                            [ngClass]="
+                                getRatingClass(feedback.rating)
+                            "
+                        >
+
+                            <span class="material-icons">
+                                star
+                            </span>
+
+                            {{ feedback.rating }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- DATE -->
+
+                    <td>
+
+                        <div class="date-info">
+
+                            <span>
+                                {{
+                                    feedback.created_at
+                                    | date:'dd MMM yyyy'
+                                }}
+                            </span>
+
+                            <small>
+                                {{
+                                    feedback.created_at
+                                    | date:'hh:mm a'
+                                }}
+                            </small>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <div class="table-footer">
+
+            <!-- Result Count -->
+
+            <div class="result-count">
+
+        Showing
+        <strong>{{ feedbacks.length }}</strong>
+        of
+        <strong>{{ totalCount }}</strong>
+        feedbacks
+
+    </div>
+
+            <!-- PAGINATION -->
+
+            <div
+                class="pagination"
+                *ngIf="totalPages > 1"
+            >
+
+                <!-- Previous -->
+
+                <button
+                    type="button"
+                    class="page-btn"
+                    [disabled]="currentPage === 1"
+                    (click)="previousPage()"
+                >
+
+                    <span class="material-icons">
+                        chevron_left
+                    </span>
+
+                </button>
+
+
+                <!-- Page Numbers -->
+
+                <div class="page-numbers">
+
+                    <button
+                        type="button"
+                        *ngFor="let page of pageNumbers"
+                        class="page-number"
+                        [class.active]="
+                            currentPage === page
+                        "
+                        (click)="goToPage(page)"
+                    >
+
+                        {{ page }}
+
+                    </button>
+
+                </div>
+
+
+                <!-- Next -->
+
+                <button
+                    type="button"
+                    class="page-btn"
+                    [disabled]="
+                        currentPage === totalPages
+                    "
+                    (click)="nextPage()"
+                >
+
+                    <span class="material-icons">
+                        chevron_right
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

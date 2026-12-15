@@ -1,0 +1,155 @@
+<div class="announcements-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1>Announcements</h1>
+    <p>Stay up to date with schedules, rule updates, and important Onam notices</p>
+  </div>
+
+  <!-- Search bar -->
+  <div class="filter-bar">
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        (input)="onSearchInput()"
+        placeholder="Search announcements by title...">
+      <button
+        *ngIf="searchText"
+        type="button"
+        class="clear-search"
+        (click)="clearSearch()"
+        aria-label="Clear search">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <div class="total-badge" *ngIf="!loading && !errorMessage">
+      <span class="material-icons">campaign</span>
+      <span>{{ totalCount }} {{ totalCount === 1 ? 'Announcement' : 'Announcements' }}</span>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="loading">
+    <span class="material-icons loading-icon">sync</span>
+    <p>Loading announcements...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="empty-state" *ngIf="!loading && errorMessage">
+    <span class="material-icons">error_outline</span>
+    <h3>Something went wrong</h3>
+    <p>{{ errorMessage }}</p>
+    <button type="button" class="action-btn" (click)="loadAnnouncements()">Try Again</button>
+  </div>
+
+  <!-- Empty -->
+  <div class="empty-state" *ngIf="!loading && !errorMessage && announcements.length === 0">
+    <span class="material-icons">campaign</span>
+    <h3>No announcements found</h3>
+    <p *ngIf="searchText">No announcements match "{{ searchText }}".</p>
+    <p *ngIf="!searchText">Check back soon for updates from the organizing committee.</p>
+    <button *ngIf="searchText" type="button" class="action-btn" (click)="clearSearch()">
+      Clear Search
+    </button>
+  </div>
+
+  <!-- List -->
+  <div class="announcements-list" *ngIf="!loading && !errorMessage && announcements.length > 0">
+
+    <article
+      class="announcement-card"
+      *ngFor="let item of announcements"
+      (click)="openDetail(item)">
+
+      <div class="announcement-media">
+        <img
+          *ngIf="item.image"
+          [src]="getImageUrl(item.image)"
+          [alt]="item.title">
+        <div class="media-placeholder" *ngIf="!item.image">
+          <span class="material-icons">campaign</span>
+        </div>
+      </div>
+
+      <div class="announcement-body">
+        <div class="announcement-top">
+          <span class="date-pill">
+            <span class="material-icons">calendar_today</span>
+            {{ item.created_at | date:'MMM d, y' }}
+          </span>
+          <span class="active-pill">Official Notice</span>
+        </div>
+
+        <h2>{{ item.title }}</h2>
+        <p class="announcement-desc">{{ item.description }}</p>
+
+        <div class="announcement-footer">
+          <span class="read-more">
+            Read full announcement
+            <span class="material-icons">arrow_forward</span>
+          </span>
+        </div>
+      </div>
+
+    </article>
+
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-bar" *ngIf="!loading && !errorMessage && announcements.length > 0 && totalPages > 1">
+    <button type="button" class="page-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+      <span class="material-icons">chevron_left</span>
+      Previous
+    </button>
+
+    <div class="page-numbers">
+      <button
+        type="button"
+        *ngFor="let page of pageNumbers"
+        class="page-number"
+        [class.active]="currentPage === page"
+        (click)="goToPage(page)">
+        {{ page }}
+      </button>
+    </div>
+
+    <button type="button" class="page-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+      Next
+      <span class="material-icons">chevron_right</span>
+    </button>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" *ngIf="selectedAnnouncement" (click)="closeDetail()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+
+      <button type="button" class="modal-close" (click)="closeDetail()" aria-label="Close">
+        <span class="material-icons">close</span>
+      </button>
+
+      <div class="modal-image" *ngIf="selectedAnnouncement.image">
+        <img
+          [src]="getImageUrl(selectedAnnouncement.image)"
+          [alt]="selectedAnnouncement.title">
+      </div>
+
+      <div class="modal-body">
+        <div class="announcement-top">
+          <span class="date-pill">
+            <span class="material-icons">calendar_today</span>
+            {{ selectedAnnouncement.created_at | date:'MMMM d, y · h:mm a' }}
+          </span>
+          <span class="active-pill">Official Notice</span>
+        </div>
+
+        <h2>{{ selectedAnnouncement.title }}</h2>
+        <p class="modal-description">{{ selectedAnnouncement.description }}</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>

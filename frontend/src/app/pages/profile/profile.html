@@ -1,0 +1,587 @@
+<div class="profile-page">
+
+  <!-- ================= HEADER ================= -->
+
+  <div class="page-header">
+
+    <div class="header-left">
+
+      <button
+        class="back-btn"
+        type="button"
+        (click)="goBack()">
+
+        <span class="material-icons">
+          arrow_back
+        </span>
+
+      </button>
+
+      <div>
+
+        <h1>
+          Administrator Profile
+        </h1>
+
+        <p>
+          Manage your administrator account
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="header-actions">
+
+      <button
+        class="password-btn"
+        type="button"
+        (click)="changePassword()">
+
+        <span class="material-icons">
+          lock
+        </span>
+
+        Change Password
+
+      </button>
+
+
+      <!-- <button
+        class="edit-btn"
+        type="button"
+        (click)="editProfile()">
+
+        <span class="material-icons">
+          edit
+        </span>
+
+        Edit Profile
+
+      </button> -->
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= LOADING ================= -->
+
+  <div
+    class="loading-state"
+    *ngIf="loading">
+
+    <span class="material-icons loading-icon">
+      progress_activity
+    </span>
+
+    <p>
+      Loading administrator profile...
+    </p>
+
+  </div>
+
+
+  <!-- ================= ERROR ================= -->
+
+  <div
+    class="error-state"
+    *ngIf="!loading && errorMessage">
+
+    <span class="material-icons">
+      error_outline
+    </span>
+
+    <p>
+      {{ errorMessage }}
+    </p>
+
+    <button
+      type="button"
+      (click)="loadProfile()">
+
+      Try Again
+
+    </button>
+
+  </div>
+
+
+  <!-- ================= PROFILE ================= -->
+
+  <div
+    class="profile-content"
+    *ngIf="!loading && profile">
+
+
+    <!-- ================= PROFILE HERO ================= -->
+
+    <section class="profile-hero">
+
+      <div class="profile-main">
+
+        <div class="avatar-wrapper">
+
+          <img
+            *ngIf="profile.profile_image"
+            [src]="getProfileImage()"
+            [alt]="getFullName()"
+            class="profile-avatar">
+
+          <div
+            *ngIf="!profile.profile_image"
+            class="profile-avatar default-avatar">
+
+            <span class="material-icons">
+              person
+            </span>
+
+          </div>
+
+          <span
+            class="online-dot"
+            [class.inactive]="!profile.is_active">
+          </span>
+
+        </div>
+
+
+        <div class="profile-identity">
+
+          <h2>
+            {{ getFullName() }}
+          </h2>
+
+          <p class="profile-role">
+            {{ getRole() }}
+          </p>
+
+          <div class="status-row">
+
+            <span
+              class="status-badge active"
+              *ngIf="profile.is_active">
+
+              <span class="status-dot"></span>
+
+              Active
+
+            </span>
+
+            <span
+              class="status-badge inactive"
+              *ngIf="!profile.is_active">
+
+              <span class="status-dot"></span>
+
+              Inactive
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="admin-access">
+
+        <div class="access-icon">
+
+          <span class="material-icons">
+            admin_panel_settings
+          </span>
+
+        </div>
+
+        <div>
+
+          <span>
+            System Access
+          </span>
+
+          <strong>
+            Full Administrative Access
+          </strong>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= PERSONAL INFORMATION ================= -->
+
+    <section class="profile-card">
+
+      <div class="section-heading">
+
+        <div class="section-icon green">
+
+          <span class="material-icons">
+            person
+          </span>
+
+        </div>
+
+        <div>
+
+          <h3>
+            Personal Information
+          </h3>
+
+          <p>
+            Your basic administrator information
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="info-grid">
+
+        <!-- First Name -->
+
+        <div class="info-item">
+
+          <span class="info-label">
+            First Name
+          </span>
+
+          <span class="info-value">
+            {{ profile.first_name || 'Not provided' }}
+          </span>
+
+        </div>
+
+
+        <!-- Last Name -->
+
+        <div class="info-item">
+
+          <span class="info-label">
+            Last Name
+          </span>
+
+          <span class="info-value">
+            {{ profile.last_name || 'Not provided' }}
+          </span>
+
+        </div>
+
+
+        <!-- Email -->
+
+        <div class="info-item full">
+
+          <span class="info-label">
+            Email Address
+          </span>
+
+          <span class="info-value email-value">
+
+            <span class="material-icons">
+              email
+            </span>
+
+            {{ profile.email }}
+
+          </span>
+
+        </div>
+
+
+        <!-- Phone -->
+
+        <div class="info-item full">
+
+          <span class="info-label">
+            Phone Number
+          </span>
+
+          <span class="info-value">
+
+            <span class="material-icons">
+              phone
+            </span>
+
+            {{ profile.phone_number || 'Not provided' }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= ACCOUNT INFORMATION ================= -->
+
+    <section class="profile-card">
+
+      <div class="section-heading">
+
+        <div class="section-icon gold">
+
+          <span class="material-icons">
+            verified_user
+          </span>
+
+        </div>
+
+        <div>
+
+          <h3>
+            Account Information
+          </h3>
+
+          <p>
+            Administrator access and account status
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="account-grid">
+
+
+        <!-- Role -->
+
+        <div class="account-item">
+
+          <div class="account-item-icon">
+
+            <span class="material-icons">
+              shield
+            </span>
+
+          </div>
+
+          <div>
+
+            <span>
+              Role
+            </span>
+
+            <strong>
+              {{ getRole() }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- Account Status -->
+
+        <div class="account-item">
+
+          <div class="account-item-icon">
+
+            <span class="material-icons">
+              account_circle
+            </span>
+
+          </div>
+
+          <div>
+
+            <span>
+              Account Status
+            </span>
+
+            <strong
+              [class.success-text]="profile.is_active"
+              [class.danger-text]="!profile.is_active">
+
+              {{ profile.is_active ? 'Active' : 'Inactive' }}
+
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- Email Verification -->
+
+        <div class="account-item">
+
+          <div class="account-item-icon">
+
+            <span class="material-icons">
+              mark_email_read
+            </span>
+
+          </div>
+
+          <div>
+
+            <span>
+              Email Verification
+            </span>
+
+            <strong
+              [class.success-text]="profile.is_verified"
+              [class.danger-text]="!profile.is_verified">
+
+              {{ profile.is_verified ? 'Verified' : 'Not Verified' }}
+
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- Staff Access -->
+
+        <div class="account-item">
+
+          <div class="account-item-icon">
+
+            <span class="material-icons">
+              badge
+            </span>
+
+          </div>
+
+          <div>
+
+            <span>
+              Staff Access
+            </span>
+
+            <strong
+              [class.success-text]="profile.is_staff">
+
+              {{ profile.is_staff ? 'Enabled' : 'Disabled' }}
+
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- Superuser -->
+
+        <div class="account-item full">
+
+          <div class="account-item-icon premium">
+
+            <span class="material-icons">
+              admin_panel_settings
+            </span>
+
+          </div>
+
+          <div>
+
+            <span>
+              Superuser Access
+            </span>
+
+            <strong class="success-text">
+
+              <span class="material-icons check-icon">
+                check_circle
+              </span>
+
+              Full Administrative Access
+
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= ACCOUNT ACTIVITY ================= -->
+
+    <section class="profile-card">
+
+      <div class="section-heading">
+
+        <div class="section-icon blue">
+
+          <span class="material-icons">
+            history
+          </span>
+
+        </div>
+
+        <div>
+
+          <h3>
+            Account Activity
+          </h3>
+
+          <p>
+            Account creation and recent access information
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="activity-grid">
+
+        <div class="activity-item">
+
+          <span class="info-label">
+            Account Created
+          </span>
+
+          <strong>
+            {{ formatDate(profile.created_at) }}
+          </strong>
+
+        </div>
+
+
+        <div class="activity-item">
+
+          <span class="info-label">
+            Last Login
+          </span>
+
+          <strong>
+            {{ formatDateTime(profile.last_login) }}
+          </strong>
+
+        </div>
+
+
+        <div class="activity-item">
+
+          <span class="info-label">
+            Last Updated
+          </span>
+
+          <strong>
+            {{ formatDate(profile.updated_at) }}
+          </strong>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+  </div>
+
+</div>

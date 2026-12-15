@@ -1,0 +1,131 @@
+<div class="events-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1>Explore Events</h1>
+    <p>Register for your favourite Onam competitions</p>
+  </div>
+
+
+  <!-- Search + Category filters -->
+  <div class="filter-bar">
+
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        (input)="onSearchInput()"
+        placeholder="Search events...">
+    </div>
+
+    <div class="category-pills">
+      <button
+        type="button"
+        *ngFor="let cat of categories"
+        class="pill"
+        [class.active]="categoryFilter === cat.value"
+        (click)="onCategoryChange(cat.value)">
+        {{ cat.label }}
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="loading">
+    <span class="material-icons loading-icon">sync</span>
+    <p>Loading events...</p>
+  </div>
+
+
+  <!-- Empty -->
+  <div class="empty-state" *ngIf="!loading && events.length === 0">
+    <span class="material-icons">event_busy</span>
+    <h3>No events found</h3>
+    <p>Try a different search or category.</p>
+  </div>
+
+
+  <!-- Events grid -->
+  <div class="events-grid" *ngIf="!loading && events.length > 0">
+
+    <div class="event-card" *ngFor="let event of events">
+
+      <div class="event-image">
+
+        <img [src]="getImageUrl(event.image)" [alt]="event.title">
+
+        <span class="category-badge">{{ event.category }}</span>
+
+      </div>
+
+      <div class="event-body">
+
+        <h3>{{ event.title }}</h3>
+        <p class="event-description">{{ event.description }}</p>
+
+        <div class="event-meta">
+          <span class="material-icons">calendar_today</span>
+          {{ event.event_date | date:'MMM d, y' }}, {{ event.start_time | slice:0:5 }}
+        </div>
+
+        <div class="event-meta">
+          <span class="material-icons">location_on</span>
+          {{ event.venue }}
+        </div>
+
+        <div class="slots-block">
+          <div class="slots-bar-track">
+            <div class="slots-bar-fill" [style.width.%]="getFillPercent(event)"></div>
+          </div>
+          <span class="slots-text">{{ event.registered_count ?? 0 }}/{{ event.max_participants }} slots filled</span>
+        </div>
+
+        <button
+          type="button"
+          class="register-btn"
+          [class.registered]="event.is_registered"
+          [disabled]="event.is_registered || isRegistrationClosed(event) || registeringId === event.id"
+          (click)="register(event)">
+
+          <span class="material-icons" *ngIf="event.is_registered">check_circle</span>
+          {{ registeringId === event.id ? 'Registering...' : getButtonLabel(event) }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Pagination -->
+  <div class="pagination-bar" *ngIf="!loading && events.length > 0 && totalPages > 1">
+
+    <button type="button" class="page-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+      <span class="material-icons">chevron_left</span>
+      Previous
+    </button>
+
+    <div class="page-numbers">
+      <button
+        type="button"
+        *ngFor="let page of pageNumbers"
+        class="page-number"
+        [class.active]="currentPage === page"
+        (click)="goToPage(page)">
+        {{ page }}
+      </button>
+    </div>
+
+    <button type="button" class="page-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+      Next
+      <span class="material-icons">chevron_right</span>
+    </button>
+
+  </div>
+
+</div>

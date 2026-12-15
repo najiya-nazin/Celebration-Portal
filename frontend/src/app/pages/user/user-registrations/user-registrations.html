@@ -1,0 +1,190 @@
+<div class="registrations-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1>My Registrations</h1>
+    <p>Track all your game and cultural event entries in one place</p>
+  </div>
+
+  <!-- Summary Strip -->
+  <div class="summary-grid" *ngIf="!loading && !errorMessage">
+    <div class="summary-card">
+      <div class="summary-icon green">
+        <span class="material-icons">assignment_turned_in</span>
+      </div>
+      <div>
+        <span>Total Registrations</span>
+        <strong>{{ registrations.length }}</strong>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon gold">
+        <span class="material-icons">sports_esports</span>
+      </div>
+      <div>
+        <span>Games Joined</span>
+        <strong>{{ gameCount }}</strong>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon blue">
+        <span class="material-icons">calendar_month</span>
+      </div>
+      <div>
+        <span>Events Joined</span>
+        <strong>{{ eventCount }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="type-pills">
+      <button
+        type="button"
+        class="pill"
+        [class.active]="typeFilter === 'all'"
+        (click)="setTypeFilter('all')">
+        All ({{ registrations.length }})
+      </button>
+      <button
+        type="button"
+        class="pill"
+        [class.active]="typeFilter === 'game'"
+        (click)="setTypeFilter('game')">
+        Games ({{ gameCount }})
+      </button>
+      <button
+        type="button"
+        class="pill"
+        [class.active]="typeFilter === 'event'"
+        (click)="setTypeFilter('event')">
+        Events ({{ eventCount }})
+      </button>
+    </div>
+
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        placeholder="Search by title or venue...">
+      <button
+        *ngIf="searchText"
+        type="button"
+        class="clear-search"
+        (click)="searchText = ''"
+        aria-label="Clear search">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="state-card" *ngIf="loading">
+    <span class="material-icons loading-icon">sync</span>
+    <p>Loading your registrations...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="state-card" *ngIf="!loading && errorMessage">
+    <span class="material-icons state-icon error">error_outline</span>
+    <h3>Unable to load registrations</h3>
+    <p>{{ errorMessage }}</p>
+    <button type="button" class="action-btn" (click)="loadRegistrations()">Try Again</button>
+  </div>
+
+  <!-- Empty -->
+  <div class="state-card" *ngIf="!loading && !errorMessage && filteredRegistrations.length === 0">
+    <span class="material-icons state-icon">event_busy</span>
+    <h3>No registrations found</h3>
+    <p *ngIf="searchText || typeFilter !== 'all'">
+      Try clearing your search or switching filter tabs.
+    </p>
+    <p *ngIf="!searchText && typeFilter === 'all'">
+      You haven't registered for any games or events yet.
+    </p>
+    <div class="empty-actions">
+      <button
+        *ngIf="searchText || typeFilter !== 'all'"
+        type="button"
+        class="action-btn"
+        (click)="clearFilters()">
+        Reset Filters
+      </button>
+      <a routerLink="/user/games" class="action-btn">Browse Games</a>
+      <a routerLink="/user/events" class="secondary-btn">Explore Events</a>
+    </div>
+  </div>
+
+  <!-- List -->
+  <div class="reg-grid" *ngIf="!loading && !errorMessage && filteredRegistrations.length > 0">
+
+    <article class="reg-card" *ngFor="let item of filteredRegistrations">
+
+      <div class="reg-media">
+        <img *ngIf="item.imageUrl" [src]="item.imageUrl" [alt]="item.title">
+        <div class="media-placeholder" *ngIf="!item.imageUrl">
+          <span class="material-icons">
+            {{ item.kind === 'game' ? 'sports_esports' : 'event' }}
+          </span>
+        </div>
+
+        <span class="kind-badge" [class.event]="item.kind === 'event'">
+          {{ item.kind === 'game' ? 'Game' : 'Event' }}
+        </span>
+      </div>
+
+      <div class="reg-body">
+        <div class="reg-top">
+          <span class="subtitle">{{ item.subtitle }}</span>
+          <span class="status-badge" [ngClass]="getStatusClass(item.status)">
+            {{ item.status }}
+          </span>
+        </div>
+
+        <h3>{{ item.title }}</h3>
+
+        <div class="reg-meta" *ngIf="item.date">
+          <span class="material-icons">calendar_today</span>
+          <span>
+            {{ item.date | date:'MMM d, y' }}
+            <ng-container *ngIf="item.startTime">· {{ item.startTime | slice:0:5 }}</ng-container>
+          </span>
+        </div>
+
+        <div class="reg-meta" *ngIf="item.venue">
+          <span class="material-icons">location_on</span>
+          <span>{{ item.venue }}</span>
+        </div>
+
+        <div class="reg-meta" *ngIf="item.registeredAt">
+          <span class="material-icons">schedule</span>
+          <span>Registered on {{ item.registeredAt | date:'MMM d, y' }}</span>
+        </div>
+
+        <div class="reg-actions">
+          <button
+            *ngIf="canCancel(item)"
+            type="button"
+            class="cancel-btn"
+            [disabled]="cancellingId === item.itemId"
+            (click)="cancelGameRegistration(item)">
+            <span class="material-icons">cancel</span>
+            {{ cancellingId === item.itemId ? 'Cancelling...' : 'Cancel Registration' }}
+          </button>
+
+          <a routerLink="/user/contact" class="help-link">
+            <span class="material-icons">headset_mic</span>
+            Need Help?
+          </a>
+        </div>
+      </div>
+
+    </article>
+
+  </div>
+
+</div>

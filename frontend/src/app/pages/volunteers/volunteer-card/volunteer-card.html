@@ -1,0 +1,47 @@
+<section class="volunteer-section">
+
+    <div class="section-header">
+
+        <h2>Become a Volunteer</h2>
+
+        <p>
+            Join our Onam Celebration team and make this event memorable.
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div
+            class="card"
+            *ngFor="let role of volunteerRoles">
+
+            <div class="icon">
+
+                {{ role.icon }}
+
+            </div>
+
+            <h3>
+
+                {{ role.title }}
+
+            </h3>
+
+            <p>
+
+                {{ role.description }}
+
+            </p>
+
+            <a
+  routerLink="/dashboard/volunteer/apply"
+  class="apply-btn">
+  Apply Now
+</a>
+
+        </div>
+
+    </div>
+
+</section>

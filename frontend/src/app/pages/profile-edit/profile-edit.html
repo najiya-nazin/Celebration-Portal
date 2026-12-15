@@ -1,0 +1,300 @@
+<div class="profile-edit-page">
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+
+    <button class="back-btn" (click)="cancel()">
+      <span class="material-icons">arrow_back</span>
+    </button>
+
+    <div class="header-content">
+      <span class="eyebrow">ADMINISTRATION</span>
+
+      <h1>Edit Profile</h1>
+
+      <p>
+        Update your administrator account information
+      </p>
+    </div>
+
+  </section>
+
+
+  <!-- LOADING -->
+  <div class="loading-state" *ngIf="loading">
+
+    <span class="material-icons spin">
+      sync
+    </span>
+
+    <p>Loading profile...</p>
+
+  </div>
+
+
+  <!-- ERROR -->
+  <div class="message error-message"
+       *ngIf="!loading && errorMessage">
+
+    <span class="material-icons">
+      error_outline
+    </span>
+
+    {{ errorMessage }}
+
+  </div>
+
+
+  <!-- FORM -->
+  <section
+    class="edit-card"
+    *ngIf="!loading && profile"
+  >
+
+    <div class="card-header">
+
+      <div class="header-icon">
+        <span class="material-icons">
+          person
+        </span>
+      </div>
+
+      <div>
+        <h2>Personal Information</h2>
+
+        <p>
+          Update your basic administrator details
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="profile-image-section">
+
+  <div class="image-wrapper">
+
+    <img
+      [src]="imagePreview || 'assets/images/default-profile.png'"
+      alt="Profile image"
+    >
+
+    <div class="online-dot"></div>
+
+  </div>
+
+  <div class="image-info">
+
+    <h3>Profile Photo</h3>
+
+    <p>
+      Upload a professional profile image
+    </p>
+
+    <label class="upload-btn">
+
+      <span class="material-icons">
+        upload
+      </span>
+
+      Choose Image
+
+      <input
+        type="file"
+        accept="image/*"
+        (change)="onImageSelected($event)"
+        hidden
+      >
+
+    </label>
+
+  </div>
+
+</div>
+
+
+    <!-- FORM -->
+    <div class="form-grid">
+
+      <!-- FIRST NAME -->
+      <div class="form-group">
+
+        <label>
+          First Name
+        </label>
+
+        <div class="input-box">
+
+          <span class="material-icons">
+            person
+          </span>
+
+          <input
+            type="text"
+            [(ngModel)]="first_name"
+            placeholder="Enter first name"
+          >
+
+        </div>
+
+      </div>
+
+
+      <!-- LAST NAME -->
+      <div class="form-group">
+
+        <label>
+          Last Name
+        </label>
+
+        <div class="input-box">
+
+          <span class="material-icons">
+            person
+          </span>
+
+          <input
+            type="text"
+            [(ngModel)]="last_name"
+            placeholder="Enter last name"
+          >
+
+        </div>
+
+      </div>
+
+
+      <!-- EMAIL -->
+      <div class="form-group full">
+
+        <label>
+          Email Address
+        </label>
+
+        <div class="input-box disabled">
+
+          <span class="material-icons">
+            email
+          </span>
+
+          <input
+            type="email"
+            [value]="profile.email"
+            disabled
+          >
+
+          <span class="readonly-label">
+            Read only
+          </span>
+
+        </div>
+
+        <small>
+          Email address cannot be changed from this page.
+        </small>
+
+      </div>
+
+
+      <!-- PHONE -->
+      <div class="form-group full">
+
+        <label>
+          Phone Number
+        </label>
+
+        <div class="input-box">
+
+          <span class="material-icons">
+            phone
+          </span>
+
+          <input
+            type="tel"
+            [(ngModel)]="phone_number"
+            placeholder="Enter phone number"
+          >
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- MESSAGES -->
+
+    <div
+      class="message success-message"
+      *ngIf="successMessage"
+    >
+
+      <span class="material-icons">
+        check_circle
+      </span>
+
+      {{ successMessage }}
+
+    </div>
+
+
+    <div
+      class="message error-message"
+      *ngIf="errorMessage"
+    >
+
+      <span class="material-icons">
+        error_outline
+      </span>
+
+      {{ errorMessage }}
+
+    </div>
+
+
+    <!-- ACTIONS -->
+
+    <div class="form-actions">
+
+      <button
+        type="button"
+        class="cancel-btn"
+        (click)="cancel()"
+        [disabled]="saving"
+      >
+
+        Cancel
+
+      </button>
+
+
+      <button
+        type="button"
+        class="save-btn"
+        (click)="saveProfile()"
+        [disabled]="saving"
+      >
+
+        <span
+          class="material-icons"
+          *ngIf="!saving"
+        >
+          save
+        </span>
+
+        <span
+          class="material-icons spin"
+          *ngIf="saving"
+        >
+          sync
+        </span>
+
+        {{ saving ? 'Saving...' : 'Save Changes' }}
+
+      </button>
+
+    </div>
+
+  </section>
+
+</div>

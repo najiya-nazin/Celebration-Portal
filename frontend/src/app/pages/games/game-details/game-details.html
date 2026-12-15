@@ -1,0 +1,165 @@
+<div class="page-header">
+
+    <button type="button" class="back-btn" (click)="goBack()">
+        <span class="material-icons">arrow_back</span>
+    </button>
+
+    <div class="page-title-content">
+        <h1>Game Details</h1>
+        <p>View full information about this game</p>
+    </div>
+
+    <!-- <div class="header-actions" *ngIf="game">
+        <button type="button" class="edit-btn" (click)="editGame()">
+            <span class="material-icons">edit</span>
+            Edit
+        </button>
+        <button type="button" class="delete-btn" (click)="deleteGame()">
+            <span class="material-icons">delete_outline</span>
+            Delete
+        </button>
+    </div> -->
+
+</div>
+
+
+<div class="loading-state" *ngIf="loading">
+    <span class="material-icons loading-icon">sync</span>
+    <p>Loading game details...</p>
+</div>
+
+
+<div class="details-layout" *ngIf="!loading && game">
+
+    <!-- Left: Image + Key Info -->
+
+    <div class="details-main">
+
+        <div class="cover-card">
+
+            <img
+                *ngIf="game.image"
+                [src]="getImageUrl(game.image)"
+                [alt]="game.title"
+                class="cover-image">
+
+            <div class="cover-placeholder" *ngIf="!game.image">
+                <span class="material-icons">sports_esports</span>
+            </div>
+
+            <div class="cover-overlay">
+                <span class="status-badge" [ngClass]="game.status.toLowerCase()">
+                    <span class="status-dot"></span>
+                    {{ game.status }}
+                </span>
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <div class="title-row">
+                <h2>{{ game.title }}</h2>
+                <span class="type-badge" [ngClass]="game.participation_type.toLowerCase()">
+                    <span class="material-icons">
+                        {{ game.participation_type === 'Team' ? 'groups' : 'person' }}
+                    </span>
+                    {{ game.participation_type }}
+                </span>
+            </div>
+
+            <p class="description">{{ game.description }}</p>
+
+            <div class="meta-grid">
+
+                <div class="meta-item">
+                    <span class="material-icons">location_on</span>
+                    <div>
+                        <small>Venue</small>
+                        <strong>{{ game.venue }}</strong>
+                    </div>
+                </div>
+
+                <div class="meta-item">
+                    <span class="material-icons">calendar_today</span>
+                    <div>
+                        <small>Game Date</small>
+                        <strong>{{ game.game_date | date:'MMM d, yyyy' }}</strong>
+                    </div>
+                </div>
+
+                <div class="meta-item">
+                    <span class="material-icons">schedule</span>
+                    <div>
+                        <small>Time</small>
+                        <strong>{{ formatTime(game.start_time) }} - {{ formatTime(game.end_time) }}</strong>
+                    </div>
+                </div>
+
+                <div class="meta-item">
+                    <span class="material-icons">event_busy</span>
+                    <div>
+                        <small>Registration Deadline</small>
+                        <strong>{{ game.registration_deadline | date:'MMM d, yyyy' }}</strong>
+                    </div>
+                </div>
+
+                <div class="meta-item">
+                    <span class="material-icons">groups</span>
+                    <div>
+                        <small>Max {{ game.participation_type === 'Team' ? 'Teams' : 'Participants' }}</small>
+                        <strong>{{ game.max_participants }}</strong>
+                    </div>
+                </div>
+
+                <div class="meta-item" *ngIf="game.team_size">
+                    <span class="material-icons">group</span>
+                    <div>
+                        <small>Team Size</small>
+                        <strong>{{ game.team_size }} members</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Right: Rules / Eligibility / Prizes -->
+
+    <div class="details-sidebar">
+
+        <div class="side-card" *ngIf="game.rules">
+            <div class="side-header">
+                <span class="material-icons">gavel</span>
+                <h3>Rules</h3>
+            </div>
+            <p>{{ game.rules }}</p>
+        </div>
+
+        <div class="side-card" *ngIf="game.eligibility">
+            <div class="side-header">
+                <span class="material-icons">how_to_reg</span>
+                <h3>Eligibility</h3>
+            </div>
+            <p>{{ game.eligibility }}</p>
+        </div>
+
+        <div class="side-card" *ngIf="game.prize_details">
+            <div class="side-header">
+                <span class="material-icons">emoji_events</span>
+                <h3>Prize Details</h3>
+            </div>
+            <p>{{ game.prize_details }}</p>
+        </div>
+
+        <div class="side-card empty-side" *ngIf="!game.rules && !game.eligibility && !game.prize_details">
+            <span class="material-icons">info</span>
+            <p>No additional details added for this game.</p>
+        </div>
+
+    </div>
+
+</div>

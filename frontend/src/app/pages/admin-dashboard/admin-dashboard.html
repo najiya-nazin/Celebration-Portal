@@ -1,0 +1,253 @@
+<div class="dashboard">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h2>Welcome back, Admin! 👋</h2>
+      <p>Here's what's happening with your Onam Celebration Portal.</p>
+    </div>
+
+    <div class="date-badge">
+      <span class="material-icons">calendar_today</span>
+      {{ today | date:'EEEE, MMMM d, y' }}
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon icon-green">
+        <span class="material-icons">event</span>
+      </div>
+      <div class="stat-info">
+        <p class="stat-label">Total Events</p>
+        <h3>{{ dashboard?.cards?.total_events ?? 0 }}</h3>
+        <span class="trend up" *ngIf="dashboard?.cards?.events_growth">
+          <span class="material-icons">trending_up</span>
+          {{ dashboard.cards.events_growth }}% from last month
+        </span>
+        <span class="trend neutral">Total Events</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon icon-orange">
+        <span class="material-icons">campaign</span>
+      </div>
+      <div class="stat-info">
+        <p class="stat-label">Announcements</p>
+        <h3>{{ dashboard?.cards?.total_announcements ?? 0 }}</h3>
+        <span class="trend up" *ngIf="dashboard?.cards?.announcements_growth">
+          <span class="material-icons">trending_up</span>
+          {{ dashboard.cards.announcements_growth }}% from last month
+        </span>
+        <span class="trend neutral">Total Announcements</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon icon-purple">
+        <span class="material-icons">event_available</span>
+      </div>
+      <div class="stat-info">
+        <p class="stat-label">Upcoming Events</p>
+        <h3>{{ dashboard?.cards?.upcoming_events ?? 0 }}</h3>
+        <span class="trend neutral">View upcoming schedule</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon icon-blue">
+        <span class="material-icons">task_alt</span>
+      </div>
+      <div class="stat-info">
+        <p class="stat-label">Completed Events</p>
+        <h3>{{ dashboard?.cards?.completed_events ?? 0 }}</h3>
+        <span class="trend neutral">This year so far</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Charts -->
+  <div class="chart-grid">
+
+    <div class="recent-events-card">
+    <div class="table-header">
+      <h3>Recent Events</h3>
+      <a class="view-all" routerLink="/admin/events">View All</a>
+    </div>
+
+    <div class="events-grid" *ngIf="dashboard?.recent_events?.length">
+      <div
+        class="event-card"
+        *ngFor="let event of dashboard.recent_events"
+        [routerLink]="['/admin/events', event.id]">
+
+        <div class="event-image">
+          <img [src]="event.image_url || 'assets/images/event-placeholder.jpg'" [alt]="event.title">
+          <div class="event-date-badge">
+            <span class="day">{{ event.date | date:'dd' }}</span>
+            <span class="month">{{ event.date | date:'MMM' | uppercase }}</span>
+          </div>
+        </div>
+
+        <div class="event-info">
+          <h4>{{ event.title }}</h4>
+          <p>{{ event.category }}</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="filler-panel" *ngIf="!dashboard?.recent_events?.length">
+      <span class="material-icons">photo_camera_back</span>
+      <p>No recent events</p>
+      <small>Events with photos will show up here.</small>
+    </div>
+
+    <div class="chart-card">
+      <h3>Events Overview by Status</h3>
+      <div class="chart-container">
+        <canvas
+          #barChart
+          baseChart
+          [data]="barChartData"
+          [type]="barChartType"
+          [options]="barChartOptions">
+        </canvas>
+      </div>
+    </div>
+  </div>
+
+
+
+    <div class="chart-card">
+      <h3>Events by Category</h3>
+      <div class="doughnut-wrap">
+        <div class="chart-container small">
+          <canvas
+        #doughnutChart
+        baseChart
+        [data]="doughnutChartData"
+        [type]="doughnutChartType"
+        [options]="doughnutChartOptions"
+        [plugins]="[centerTextPlugin]">
+      </canvas>
+        </div>
+
+        <ul class="legend-list">
+          <li *ngFor="let cat of dashboard?.category_chart; let i = index">
+            <span class="dot" [style.background]="categoryColors[i % categoryColors.length]"></span>
+            <span class="legend-label">{{ cat.category }}</span>
+            <span class="legend-value">{{ getCategoryPercent(cat.count) }}%</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tables -->
+   <div class="table-grid">
+  <div class="table-card">
+    <div class="table-header">
+      <h3>Recent Announcements</h3>
+      <a class="view-all" routerLink="/admin/announcements">View All</a>
+    </div>
+
+    <ul class="announcement-list">
+      <li *ngFor="let announcement of dashboard?.recent_announcements">
+        <div class="announcement-icon">
+          <span class="material-icons">campaign</span>
+        </div>
+        <div class="announcement-body">
+          <p>{{ announcement.title }}</p>
+          <small>{{ announcement.created_at | date:'dd MMM yyyy' }}</small>
+        </div>
+      </li>
+    </ul>
+
+    <div class="filler-panel" *ngIf="hasFewAnnouncements">
+      <span class="material-icons">campaign</span>
+      <p>No more updates</p>
+      <small>New announcements will show up here as they're posted.</small>
+    </div>
+
+    <div class="filler-panel" *ngIf="!dashboard?.recent_announcements?.length">
+      <span class="material-icons">notifications_off</span>
+      <p>No announcements yet</p>
+      <small>Recent announcements will appear here.</small>
+    </div>
+  </div>
+</div>
+<div class="table-card full-width">
+  <div class="table-header">
+    <h3>Upcoming Events</h3>
+    <a class="view-all" routerLink="/admin/events">View All</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Event</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Venue</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let event of filteredUpcomingEvents">
+        <td>
+          <div class="event-row">
+            <img
+              class="event-thumb"
+              [src]="event.image_url || 'assets/images/event-placeholder.jpg'"
+              [alt]="event.title">
+            <span class="event-row-title">{{ event.title }}</span>
+          </div>
+        </td>
+        <td>
+          <span class="category-pill" [ngClass]="getCategoryClass(event.category)">
+            {{ event.category }}
+          </span>
+        </td>
+        <td>
+          <div class="date-cell">
+            <span class="material-icons">calendar_today</span>
+            {{ event.date | date:'MMM d, y • h:mm a' }}
+          </div>
+        </td>
+        <td>{{ event.venue }}</td>
+        <td>
+          <span class="status" [ngClass]="event.status?.toLowerCase()">
+            {{ event.status }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="filler-panel" *ngIf="hasFewUpcomingEvents">
+    <span class="material-icons">event_available</span>
+    <p>You're all caught up!</p>
+    <small>No more events scheduled right now — check back soon.</small>
+  </div>
+
+  <div class="filler-panel" *ngIf="!filteredUpcomingEvents.length">
+    <span class="material-icons">event_busy</span>
+    <p>No upcoming events</p>
+    <small>New events will appear here once they're scheduled.</small>
+  </div>
+
+  <div class="view-all-footer" *ngIf="filteredUpcomingEvents.length">
+    <a routerLink="/admin/events" class="view-all-btn">
+      View All Events
+      <span class="material-icons">arrow_forward</span>
+    </a>
+  </div>
+</div>
+
+</div>

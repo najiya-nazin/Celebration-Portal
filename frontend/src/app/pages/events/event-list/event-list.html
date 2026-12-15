@@ -1,0 +1,739 @@
+<!-- =====================================================
+     PAGE HEADER
+====================================================== -->
+
+<div class="page-header">
+
+    <div class="page-title-section">
+
+        <div class="page-icon">
+
+            <span class="material-icons">
+                event
+            </span>
+
+        </div>
+
+        <div class="page-title-content">
+
+            <h1>
+                Events
+            </h1>
+
+            <p>
+                Create, manage and organize Onam celebration events.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD EVENT -->
+
+    <a
+        routerLink="/admin/events/add"
+        class="add-btn">
+
+        <span class="material-icons">
+            add
+        </span>
+
+        Add Event
+
+    </a>
+
+</div>
+
+
+<!-- =====================================================
+     STATISTICS
+====================================================== -->
+
+<div class="statistics-grid">
+
+
+    <!-- TOTAL -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon total">
+
+            <span class="material-icons">
+                event
+            </span>
+
+        </div>
+
+        <div class="stat-content">
+
+            <span class="stat-label">
+                Total Events
+            </span>
+
+            <strong>
+                {{ totalCount }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- UPCOMING -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon upcoming">
+
+            <span class="material-icons">
+                event_available
+            </span>
+
+        </div>
+
+        <div class="stat-content">
+
+            <span class="stat-label">
+                Upcoming Events
+            </span>
+
+            <strong>
+                {{ upcomingCount }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- ONGOING -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon ongoing">
+
+            <span class="material-icons">
+                schedule
+            </span>
+
+        </div>
+
+        <div class="stat-content">
+
+            <span class="stat-label">
+                Ongoing Events
+            </span>
+
+            <strong>
+                {{ ongoingCount }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPLETED -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon completed">
+
+            <span class="material-icons">
+                task_alt
+            </span>
+
+        </div>
+
+        <div class="stat-content">
+
+            <span class="stat-label">
+                Completed Events
+            </span>
+
+            <strong>
+                {{ completedCount }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     EVENTS CARD
+====================================================== -->
+
+<div class="events-card">
+
+    <div class="filter-bar">
+
+
+        <!-- STATUS -->
+
+        <div class="filter-group">
+
+            <select
+                [(ngModel)]="statusFilter"
+                (change)="onStatusChange()"
+                class="filter-select">
+
+                <option value="all">
+                    All Status
+                </option>
+
+                <option
+                    *ngFor="let status of statuses"
+                    [value]="status">
+
+                    {{ status }}
+
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- CATEGORY -->
+
+        <div class="filter-group">
+
+            <select
+                [(ngModel)]="categoryFilter"
+                (change)="onCategoryChange()"
+                class="filter-select">
+
+                <option value="all">
+                    All Categories
+                </option>
+
+                <option
+                    *ngFor="let category of categories"
+                    [value]="category">
+
+                    {{ category }}
+
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-group">
+          
+            <div class="event-search-box">
+
+                <span class="material-icons">
+                    search
+                </span>
+
+                <input
+                    type="text"
+                    [(ngModel)]="searchText"
+                    (input)="onSearch()"
+                    placeholder="Search events..."
+                />
+
+            </div>
+
+        </div>
+
+
+        <!-- CLEAR -->
+
+        <button
+            type="button"
+            class="clear-filter-btn"
+            *ngIf="
+                searchText ||
+                statusFilter !== 'all' ||
+                categoryFilter !== 'all'
+            "
+            (click)="clearFilters()">
+
+            <span class="material-icons">
+                close
+            </span>
+
+            Clear
+
+        </button>
+
+    </div>
+
+
+    <!-- =================================================
+         LOADING
+    ================================================== -->
+
+    <div
+        class="loading-state"
+        *ngIf="loading">
+
+        <span class="material-icons loading-icon">
+            sync
+        </span>
+
+        <p>
+            Loading events...
+        </p>
+
+    </div>
+
+
+    <!-- =================================================
+         EMPTY STATE
+    ================================================== -->
+
+    <div
+        class="empty-state"
+        *ngIf="
+            !loading &&
+            events.length === 0
+        ">
+
+        <div class="empty-icon">
+
+            <span class="material-icons">
+                event_busy
+            </span>
+
+        </div>
+
+        <h3>
+            No events found
+        </h3>
+
+        <p>
+            Try changing your search or filters.
+        </p>
+
+
+        <button
+            type="button"
+            class="empty-clear-btn"
+            *ngIf="
+                searchText ||
+                statusFilter !== 'all' ||
+                categoryFilter !== 'all'
+            "
+            (click)="clearFilters()">
+
+            Clear Filters
+
+        </button>
+
+
+        <a
+            routerLink="/admin/events/add"
+            class="empty-add-btn"
+            *ngIf="
+                !searchText &&
+                statusFilter === 'all' &&
+                categoryFilter === 'all'
+            ">
+
+            <span class="material-icons">
+                add
+            </span>
+
+            Add Event
+
+        </a>
+
+    </div>
+
+
+    <!-- =================================================
+         TABLE
+    ================================================== -->
+
+    <div
+        class="table-wrapper"
+        *ngIf="
+            !loading &&
+            events.length > 0
+        ">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Event
+                    </th>
+
+                    <th>
+                        Category
+                    </th>
+
+                    <th>
+                        Venue
+                    </th>
+
+                    <th>
+                        Date
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                        Actions
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr
+                    *ngFor="
+                        let event of events
+                    ">
+
+
+                    <!-- =================================
+                         EVENT
+                    ================================== -->
+
+                    <td>
+
+                        <div class="event-info">
+
+
+                            <!-- IMAGE -->
+
+                            <div class="event-image">
+
+                                <img
+                                    *ngIf="event.image"
+                                    [src]="event.image"
+                                    [alt]="event.title"
+                                />
+
+
+                                <div
+                                    class="image-placeholder"
+                                    *ngIf="!event.image">
+
+                                    <span class="material-icons">
+                                        event
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- TEXT -->
+
+                            <div class="event-text">
+
+  <h3>{{ event.title }}</h3>
+
+  <p class="event-description">
+    {{ event.description }}
+  </p>
+
+</div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- =================================
+                         CATEGORY
+                    ================================== -->
+
+                    <td>
+
+                        <span class="category-badge">
+
+                            {{ event.category }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- =================================
+                         VENUE
+                    ================================== -->
+
+                    <td>
+
+                        <div class="venue-info">
+
+                            <span class="material-icons">
+                                location_on
+                            </span>
+
+                            <span>
+                                {{ event.venue }}
+                            </span>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- =================================
+                         DATE
+                    ================================== -->
+
+                    <td>
+
+                        <div class="date-info">
+
+                            <span class="material-icons">
+                                calendar_today
+                            </span>
+
+                            <span>
+
+                                {{
+                                    event.event_date
+                                    | date:'MMM d, yyyy'
+                                }}
+
+                            </span>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="status-badge"
+
+                            [class.ongoing]="
+                                event.status === 'Ongoing'
+                            "
+
+                            [class.upcoming]="
+                                event.status === 'Upcoming'
+                            "
+
+                            [class.completed]="
+                                event.status === 'Completed'
+                            "
+
+                            [class.cancelled]="
+                                event.status === 'Cancelled'
+                            ">
+
+                            <span class="status-dot"></span>
+
+                            {{ event.status }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- =================================
+                         ACTIONS
+                    ================================== -->
+
+                    <td>
+
+                        <div class="actions">
+
+
+                            <!-- VIEW -->
+
+                            <a
+                                [routerLink]="[
+                                    '/admin/events',
+                                    event.id
+                                ]"
+                                class="view-btn">
+
+                                <span class="material-icons">
+                                    visibility
+                                </span>
+
+                                View
+
+                            </a>
+
+
+                            <!-- EDIT -->
+
+                            <a
+                                [routerLink]="[
+                                    '/admin/events/edit',
+                                    event.id
+                                ]"
+                                class="edit-btn">
+
+                                <span class="material-icons">
+                                    edit
+                                </span>
+
+                                Edit
+
+                            </a>
+
+
+                            <!-- DELETE -->
+
+                            <button
+                                type="button"
+                                class="delete-btn"
+                                (click)="
+                                    deleteEvent(
+                                        event.id!
+                                    )
+                                ">
+
+                                <span class="material-icons">
+                                    delete_outline
+                                </span>
+
+                                Delete
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <!-- =================================================
+             TABLE FOOTER
+        ================================================== -->
+
+        <div class="table-footer">
+
+
+            <!-- RESULT COUNT -->
+
+            <div class="result-count">
+
+                Showing
+
+                <strong>
+                    {{ events.length }}
+                </strong>
+
+                of
+
+                <strong>
+                    {{ totalItems }}
+                </strong>
+
+                events
+
+            </div>
+
+
+            <!-- PAGINATION -->
+
+            <div
+                class="pagination"
+                *ngIf="totalPages > 1">
+
+
+                <!-- PREVIOUS -->
+
+                <button
+                    type="button"
+                    class="page-btn previous-btn"
+
+                    [disabled]="
+                        currentPage === 1
+                    "
+
+                    (click)="previousPage()">
+
+                    <span class="material-icons">
+                        chevron_left
+                    </span>
+
+                    <span class="pagination-text">
+                        Previous
+                    </span>
+
+                </button>
+
+
+                <!-- PAGE NUMBERS -->
+
+                <div class="page-numbers">
+
+                    <button
+                        type="button"
+
+                        *ngFor="
+                            let page of pageNumbers
+                        "
+
+                        class="page-number"
+
+                        [class.active]="
+                            currentPage === page
+                        "
+
+                        (click)="
+                            goToPage(page)
+                        ">
+
+                        {{ page }}
+
+                    </button>
+
+                </div>
+
+
+                <!-- NEXT -->
+
+                <button
+                    type="button"
+                    class="page-btn next-btn"
+
+                    [disabled]="
+                        currentPage === totalPages
+                    "
+
+                    (click)="nextPage()">
+
+                    <span class="pagination-text">
+                        Next
+                    </span>
+
+                    <span class="material-icons">
+                        chevron_right
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

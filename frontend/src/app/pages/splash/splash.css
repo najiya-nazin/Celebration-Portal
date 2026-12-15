@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;500;600&display=swap');
+
+.splash-container{
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:#051a0c;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+}
+
+.bg-glow{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 50%,
+      #052f16 0%,
+      #042b14 35%,
+      #052210 65%,
+      #051a0c 100%);
+}
+
+
+.content{
+  position:relative; z-index:2;
+  text-align:center; padding:0 24px; width:100%;
+  animation:fadeUp .9s ease-out both;
+}
+
+.eyebrow{
+  margin:0 0 14px;
+  font-size:.72rem; font-weight:500;
+  letter-spacing:.45em; text-transform:uppercase;
+  color:#3f9a63;
+}
+
+.title{
+  margin:0;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,9vw,6.5rem);
+  font-weight:700; line-height:1;
+  color:#f5cf49;
+  text-shadow:0 0 40px rgba(245,207,73,.25);
+}
+
+.tagline{
+  margin:18px 0 0;
+  font-size:clamp(1rem,2vw,1.35rem);
+  font-weight:300; color:#b9c9bd;
+}
+
+.rule{
+  width:64px; height:2px; margin:38px auto 0;
+  background:linear-gradient(90deg,transparent,#f5cf49,transparent);
+  opacity:.7;
+}
+
+.countdown{
+  display:flex; align-items:center; justify-content:center;
+  gap:clamp(14px,4vw,34px);
+  margin-top:34px;
+}
+
+.cd-item{ display:flex; flex-direction:column; align-items:center; min-width:64px; }
+
+.cd-num{
+  font-size:clamp(1.9rem,5vw,2.6rem);
+  font-weight:600; letter-spacing:.06em;
+  color:#f5cf49; font-variant-numeric:tabular-nums;
+}
+
+.cd-label{
+  margin-top:6px;
+  font-size:.62rem; letter-spacing:.28em; text-transform:uppercase;
+  color:#7d8f82;
+}
+
+.cd-sep{ width:1px; height:46px; background:rgba(255,255,255,.12); }
+
+.loading-wrap{ width:min(350px,80vw); margin:64px auto 0; }
+
+.loading-labels{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:10px;
+  font-size:.62rem; letter-spacing:.3em; text-transform:uppercase;
+}
+.loading-text{ color:#3f9a63; }
+.loading-pct{ color:#f5cf49; }
+
+.loading-track{
+  height:2px; width:100%;
+  background:rgba(255,255,255,.1); border-radius:2px; overflow:hidden;
+}
+.loading-fill{
+  height:100%; width:0;
+  background:linear-gradient(90deg,#f5cf49,#2fa35f);
+  animation:load 5s linear forwards;
+}
+
+@keyframes load{ to{ width:100%; } }
+@keyframes fadeUp{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;} }

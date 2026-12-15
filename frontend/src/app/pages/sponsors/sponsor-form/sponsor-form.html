@@ -1,0 +1,380 @@
+<div class="sponsor-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <div class="header-left">
+
+            <button
+                type="button"
+                class="back-btn"
+                routerLink="/admin/sponsors">
+
+                <span class="material-icons">
+                    arrow_back
+                </span>
+
+            </button>
+
+            <div>
+                <h1>
+                    {{ isEdit ? 'Edit Sponsor' : 'Add Sponsor' }}
+                </h1>
+
+                <p>
+                    {{ isEdit
+                    ? 'Update sponsor details for the Onam Celebration Portal'
+                    : 'Add a new sponsor to showcase in the Onam Celebration Portal' }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FORM CARD -->
+
+    <div class="sponsor-card">
+
+        <!-- CARD HEADER -->
+
+        <div class="form-heading">
+
+            <div class="heading-icon">
+
+                <span class="material-icons">
+                    handshake
+                </span>
+
+            </div>
+
+            <div>
+
+                <h2>Sponsor Details</h2>
+
+                <p>
+                    Enter accurate information about the sponsor
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="heading-divider"></div>
+
+
+        <form
+            [formGroup]="sponsorForm"
+            (ngSubmit)="submit()">
+
+
+            <!-- ROW 1 -->
+
+            <div class="form-row">
+
+                <!-- Sponsor Name -->
+
+                <div class="form-group">
+
+                    <label>
+                        Sponsor Name <span>*</span>
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="material-icons">
+                            title
+                        </span>
+
+                        <input
+                            type="text"
+                            formControlName="name"
+                            placeholder="Enter sponsor name">
+
+                    </div>
+
+                </div>
+
+
+                <!-- Sponsor Level -->
+
+                <div class="form-group">
+
+                    <label>
+                        Sponsor Level <span>*</span>
+                    </label>
+
+                    <select formControlName="level">
+
+                        <option value="">
+                            Select level
+                        </option>
+
+                        <option
+                            *ngFor="let item of levels"
+                            [value]="item">
+
+                            {{ item }}
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- ROW 2 -->
+
+            <div class="form-row">
+
+                <!-- Website -->
+
+                <div class="form-group">
+
+                    <label>
+                        Website
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="material-icons">
+                            language
+                        </span>
+
+                        <input
+                            type="url"
+                            formControlName="website"
+                            placeholder="https://example.com">
+
+                    </div>
+
+                </div>
+
+
+                <!-- Display Order -->
+
+                <div class="form-group">
+
+                    <label>
+                        Display Order
+                    </label>
+
+                    <input
+                        type="number"
+                        formControlName="display_order"
+                        placeholder="0">
+
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION + ACTIVE -->
+
+            <div class="description-row">
+
+                <!-- Description -->
+
+                <div class="form-group">
+
+                    <label>
+                        Description
+                    </label>
+
+                    <textarea
+                        rows="5"
+                        formControlName="description"
+                        maxlength="1000"
+                        placeholder="Enter sponsor description...">
+                    </textarea>
+
+                    <div class="character-count">
+
+                        {{ sponsorForm.get('description')?.value?.length || 0 }}/1000
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVE SPONSOR -->
+
+                <div class="active-card">
+
+                    <div class="active-card-content">
+
+                        <div class="active-icon">
+
+                            <span class="material-icons">
+                                star
+                            </span>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Active Sponsor
+                            </strong>
+
+                            <p>
+                                Display this sponsor prominently
+                                in the portal
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TOGGLE -->
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            formControlName="is_active">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- MEDIA ROW -->
+
+            <div class="media-row">
+
+                <!-- LOGO -->
+
+                <div class="form-group">
+
+                    <label>
+                        Sponsor Logo <span>*</span>
+                    </label>
+
+                    <div class="upload-box">
+
+                        <input
+                            id="logoUpload"
+                            type="file"
+                            accept="image/*"
+                            (change)="onLogoSelected($event)">
+
+                        <label
+                            for="logoUpload"
+                            class="upload-content">
+
+                            <span class="material-icons upload-icon">
+                                cloud_upload
+                            </span>
+
+                            <strong>
+                                Click to upload sponsor logo
+                            </strong>
+
+                            <small>
+                                PNG or JPG · Recommended square image
+                            </small>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROMO MEDIA -->
+
+                <div class="form-group">
+
+                    <label>
+                        Promo Media
+                    </label>
+
+                    <div class="upload-box">
+
+                        <input
+                            id="promoUpload"
+                            type="file"
+                            accept="image/*,video/*"
+                            (change)="onPromoSelected($event)">
+
+                        <label
+                            for="promoUpload"
+                            class="upload-content">
+
+                            <span class="material-icons upload-icon">
+                                perm_media
+                            </span>
+
+                            <strong>
+                                Click to upload promo media
+                            </strong>
+
+                            <small>
+                                JPG, PNG, MP4, MOV, AVI · Optional
+                            </small>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGO PREVIEW -->
+
+            <div
+                class="preview"
+                *ngIf="preview">
+
+                <img
+                    [src]="preview"
+                    alt="Sponsor Logo Preview">
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="button-group">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    routerLink="/admin/sponsors">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                    [disabled]="loading">
+
+                    <span class="material-icons">
+                        {{ isEdit ? 'save' : 'add' }}
+                    </span>
+
+                    {{ isEdit ? 'Update Sponsor' : 'Save Sponsor' }}
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,334 @@
+<div
+  class="event-details-page"
+  *ngIf="event"
+>
+
+  <!-- =================================
+       PAGE HEADER
+  ================================== -->
+
+  <div class="details-header">
+
+    <div class="header-left">
+
+      <div class="header-icon">
+        <span class="material-icons">
+          event
+        </span>
+      </div>
+
+      <div>
+
+        <h1>
+          Event Details
+        </h1>
+
+        <p>
+          View complete details about this event and its schedule.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <a
+      [routerLink]="['/admin/events']"
+      class="back-link"
+    >
+
+      <span class="material-icons">
+        arrow_back
+      </span>
+
+      Back to Events
+
+    </a>
+
+  </div>
+
+
+  <!-- =================================
+       MAIN CARD
+  ================================== -->
+
+  <div class="details-card">
+
+
+    <!-- =================================
+         LEFT IMAGE
+    ================================== -->
+
+    <div class="image-section">
+
+      <div class="image-wrapper">
+
+        <img
+          class="event-main-image"
+          [src]="event.image"
+          [alt]="event.title"
+        >
+
+
+        <!-- Category -->
+
+        <div class="category-badge">
+
+          <span class="material-icons">
+            category
+          </span>
+
+          {{ event.category }}
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- =================================
+         RIGHT INFORMATION
+    ================================== -->
+
+    <div class="event-info">
+
+
+      <!-- STATUS -->
+
+      <div class="status-badge">
+
+        <span class="status-dot"></span>
+
+        {{ event.status }}
+
+      </div>
+
+
+      <!-- TITLE -->
+
+      <h2>
+        {{ event.title }}
+      </h2>
+
+
+      <!-- DESCRIPTION -->
+
+      <p class="event-description">
+
+        {{ event.description }}
+
+      </p>
+
+
+      <!-- =================================
+           INFORMATION
+      ================================== -->
+
+      <div class="info-grid">
+
+
+        <!-- DATE -->
+
+        <div class="info-item">
+
+          <div class="info-icon">
+
+            <span class="material-icons">
+              calendar_month
+            </span>
+
+          </div>
+
+          <div>
+
+            <span class="info-label">
+              Date
+            </span>
+
+            <strong>
+              {{ event.event_date }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- MAX PARTICIPANTS -->
+
+        <div class="info-item">
+
+          <div class="info-icon">
+
+            <span class="material-icons">
+              groups
+            </span>
+
+          </div>
+
+          <div>
+
+            <span class="info-label">
+              Maximum Participants
+            </span>
+
+            <strong>
+              {{ event.max_participants }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- TIME -->
+
+        <div class="info-item">
+
+          <div class="info-icon">
+
+            <span class="material-icons">
+              schedule
+            </span>
+
+          </div>
+
+          <div>
+
+            <span class="info-label">
+              Time
+            </span>
+
+            <strong>
+              {{ event.start_time }}
+              -
+              {{ event.end_time }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- REGISTRATION DEADLINE -->
+
+        <div class="info-item">
+
+          <div class="info-icon">
+
+            <span class="material-icons">
+              event_available
+            </span>
+
+          </div>
+
+          <div>
+
+            <span class="info-label">
+              Registration Deadline
+            </span>
+
+            <strong>
+              {{ event.registration_deadline || 'Not specified' }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- VENUE -->
+
+        <div class="info-item">
+
+          <div class="info-icon">
+
+            <span class="material-icons">
+              location_on
+            </span>
+
+          </div>
+
+          <div>
+
+            <span class="info-label">
+              Venue
+            </span>
+
+            <strong>
+              {{ event.venue }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- CATEGORY -->
+
+        <div class="info-item">
+
+          <div class="info-icon">
+
+            <span class="material-icons">
+              category
+            </span>
+
+          </div>
+
+          <div>
+
+            <span class="info-label">
+              Category
+            </span>
+
+            <strong>
+              {{ event.category }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div
+  class="event-actions"
+  *ngIf="userRole === 'REGISTERED_USER'"
+>
+
+  <button
+    *ngIf="!event.is_registered"
+    type="button"
+    class="register-btn"
+    (click)="registerEvent()"
+  >
+    <span class="material-icons">groups</span>
+    Register Now
+  </button>
+
+  <button
+    *ngIf="event.is_registered"
+    type="button"
+    class="registered-btn"
+    disabled
+  >
+    <span class="material-icons">check_circle</span>
+    Already Registered
+  </button>
+
+</div>
+
+
+    </div>
+
+  </div>
+
+</div>

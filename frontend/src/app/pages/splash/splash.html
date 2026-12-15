@@ -1,0 +1,45 @@
+<div class="splash-container">
+  <div class="bg-glow"></div>
+
+  <div class="content">
+    <p class="eyebrow">Kerala Festival Portal</p>
+
+    <h1 class="title">Onam 2026</h1>
+
+    <p class="tagline">Celebrating Heritage • Embracing Togetherness • Creating Memories</p>
+
+    <div class="rule"></div>
+
+    <div class="countdown">
+      <div class="cd-item">
+        <span class="cd-num">{{ days() }}</span>
+        <span class="cd-label">Days</span>
+      </div>
+      <div class="cd-sep"></div>
+      <div class="cd-item">
+        <span class="cd-num">{{ hours() }}</span>
+        <span class="cd-label">Hours</span>
+      </div>
+      <div class="cd-sep"></div>
+      <div class="cd-item">
+        <span class="cd-num">{{ minutes() }}</span>
+        <span class="cd-label">Minutes</span>
+      </div>
+      <div class="cd-sep"></div>
+      <div class="cd-item">
+        <span class="cd-num">{{ seconds() }}</span>
+        <span class="cd-label">Seconds</span>
+      </div>
+    </div>
+
+    <div class="loading-wrap">
+      <div class="loading-labels">
+        <span class="loading-text">GETTING THINGS READY</span>
+        <span class="loading-pct">{{ pct() }}%</span>
+      </div>
+      <div class="loading-track">
+        <div class="loading-fill"></div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+<div class="page-header">
+
+    <button type="button" class="back-btn" (click)="goBack()">
+        <span class="material-icons">arrow_back</span>
+    </button>
+
+    <div class="page-title-content">
+        <h1>Team Details</h1>
+        <p>View team roster and information</p>
+    </div>
+
+    <!-- <div class="header-actions" *ngIf="team">
+        <button type="button" class="edit-btn" (click)="editTeam()">
+            <span class="material-icons">edit</span>
+            Edit
+        </button>
+        <button type="button" class="delete-btn" (click)="deleteTeam()">
+            <span class="material-icons">delete_outline</span>
+            Delete
+        </button>
+    </div> -->
+
+</div>
+
+
+<div class="loading-state" *ngIf="loading">
+    <span class="material-icons loading-icon">sync</span>
+    <p>Loading team details...</p>
+</div>
+
+
+<div class="details-layout" *ngIf="!loading && team">
+
+    <div class="info-card">
+
+        <div class="title-row">
+            <h2>{{ team.name }}</h2>
+            <span class="game-badge">{{ team.game_title }}</span>
+        </div>
+
+        <div class="captain-block">
+            <div class="captain-avatar">{{ team.captain_detail.name.charAt(0) }}</div>
+            <div>
+                <small>Team Captain</small>
+                <strong>{{ team.captain_detail.name }}</strong>
+                <span>{{ team.captain_detail.email }}</span>
+            </div>
+        </div>
+
+        <div class="meta-grid">
+
+            <div class="meta-item">
+                <span class="material-icons">group</span>
+                <div>
+                    <small>Total Members</small>
+                    <strong>{{ team.member_count }}{{ team.team_size_limit ? ' / ' + team.team_size_limit : '' }}</strong>
+                </div>
+            </div>
+
+            <div class="meta-item">
+                <span class="material-icons">calendar_today</span>
+                <div>
+                    <small>Created</small>
+                    <strong>{{ team.created_at | date:'MMM d, yyyy' }}</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="members-card">
+
+        <div class="side-header">
+            <span class="material-icons">groups</span>
+            <h3>Team Roster</h3>
+        </div>
+
+        <div class="roster-item" *ngFor="let m of team.members_detail">
+
+            <div class="roster-avatar">{{ m.name.charAt(0) }}</div>
+
+            <div class="roster-text">
+                <strong>{{ m.name }}</strong>
+                <small>{{ m.email }}</small>
+            </div>
+
+            <span class="captain-tag" *ngIf="m.id === team.captain">Captain</span>
+
+        </div>
+
+        <div class="empty-roster" *ngIf="team.members_detail.length === 0">
+            <p>No members added yet.</p>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,122 @@
+<div class="page-header">
+
+    <button type="button" class="back-btn" (click)="cancel()">
+        <span class="material-icons">arrow_back</span>
+    </button>
+
+    <div class="page-title-content">
+        <h1>{{ isEditMode ? 'Edit Match' : 'Add Match' }}</h1>
+        <p>{{ isEditMode ? 'Update match details' : 'Schedule a new match or fixture' }}</p>
+    </div>
+
+</div>
+
+
+<div class="loading-state" *ngIf="loading">
+    <span class="material-icons loading-icon">sync</span>
+    <p>Loading match details...</p>
+</div>
+
+
+<form class="form-card" [formGroup]="matchForm" (ngSubmit)="submit()" *ngIf="!loading">
+
+    <div class="form-row">
+
+        <div class="form-group">
+            <label>Game</label>
+            <select formControlName="game">
+                <option value="" disabled>Select a game</option>
+                <option *ngFor="let g of games" [value]="g.id">{{ g.title }} ({{ g.participation_type }})</option>
+            </select>
+            <small class="error" *ngIf="f['game'].touched && f['game'].errors?.['required']">
+                Please select a game.
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+            <select formControlName="status">
+                <option value="SCHEDULED">Scheduled</option>
+                <option value="LIVE">Live</option>
+                <option value="COMPLETED">Completed</option>
+            </select>
+        </div>
+
+    </div>
+
+
+    <div class="form-row" *ngIf="isTeamGame">
+
+        <div class="form-group">
+            <label>Team A</label>
+            <select formControlName="team_a">
+                <option value="" disabled>Select Team A</option>
+                <option *ngFor="let t of teamsForGame" [value]="t.id">{{ t.name }}</option>
+            </select>
+            <small class="error" *ngIf="f['team_a'].touched && f['team_a'].errors?.['required']">
+                Please select Team A.
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label>Team B</label>
+            <select formControlName="team_b">
+                <option value="" disabled>Select Team B</option>
+                <option *ngFor="let t of teamsForGame" [value]="t.id">{{ t.name }}</option>
+            </select>
+            <small class="error" *ngIf="f['team_b'].touched && f['team_b'].errors?.['required']">
+                Please select Team B.
+            </small>
+        </div>
+
+    </div>
+
+    <div class="info-note" *ngIf="selectedGame && !isTeamGame">
+        <span class="material-icons">info</span>
+        This is an individual event — no team matchup needed.
+    </div>
+
+
+    <div class="form-row">
+
+        <div class="form-group">
+            <label>Scheduled Date</label>
+            <input type="date" formControlName="scheduled_date">
+            <small class="error" *ngIf="f['scheduled_date'].touched && f['scheduled_date'].errors?.['required']">
+                Date is required.
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label>Scheduled Time</label>
+            <input type="time" formControlName="scheduled_time">
+            <small class="error" *ngIf="f['scheduled_time'].touched && f['scheduled_time'].errors?.['required']">
+                Time is required.
+            </small>
+        </div>
+
+    </div>
+
+
+    <div class="form-group full-width">
+        <label>Venue</label>
+        <input type="text" formControlName="venue" placeholder="e.g. College Ground">
+        <small class="error" *ngIf="f['venue'].touched && f['venue'].errors?.['required']">
+            Venue is required.
+        </small>
+    </div>
+
+
+    <div class="button-group">
+
+        <button type="submit" class="submit-btn" [disabled]="submitting">
+            {{ submitting ? 'Saving...' : (isEditMode ? 'Update Match' : 'Create Match') }}
+        </button>
+
+        <button type="button" class="cancel-btn" (click)="cancel()">
+            Cancel
+        </button>
+
+    </div>
+
+</form>

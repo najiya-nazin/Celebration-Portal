@@ -1,0 +1,669 @@
+/* =========================================
+   EVENT DETAILS PAGE
+========================================= */
+
+.event-details-page {
+  width: 100%;
+  min-height: calc(100vh - 90px);
+
+  padding: 12px 12px 30px;
+
+  background: #f5f8f6;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.details-header {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 20px;
+}
+
+
+.header-left {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+
+.header-icon {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  border-radius: 13px;
+
+  background: #e3f5ec;
+
+  color: #08764e;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.header-icon .material-icons {
+  font-size: 25px;
+}
+
+
+.header-left h1 {
+  margin: 0;
+
+  color: #092f24;
+
+  font-size: 28px;
+  font-weight: 800;
+
+  line-height: 1.2;
+}
+
+
+.header-left p {
+  margin: 4px 0 0;
+
+  color: #718079;
+
+  font-size: 13px;
+}
+
+
+/* =========================================
+   BACK LINK
+========================================= */
+
+.back-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 11px 15px;
+
+  border: 1px solid #d9e4df;
+
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: #31554a;
+
+  text-decoration: none;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  transition: all .2s ease;
+}
+
+
+.back-link .material-icons {
+  font-size: 17px;
+}
+
+
+.back-link:hover {
+  background: #075b3d;
+
+  color: #ffffff;
+
+  border-color: #075b3d;
+}
+
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.details-card {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: 43% 57%;
+
+  background: #ffffff;
+
+  border: 1px solid #e1ebe6;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 8px 30px rgba(5, 60, 40, .07);
+}
+
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.image-section {
+  padding: 18px;
+
+  background: #f9fbfa;
+
+  box-sizing: border-box;
+}
+
+
+.image-wrapper {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 455px;
+
+  overflow: hidden;
+
+  border-radius: 14px;
+
+  background: #eaf5ef;
+}
+
+
+.event-main-image {
+  width: 100%;
+  height: 100%;
+
+  min-height: 455px;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+/* =========================================
+   CATEGORY BADGE
+========================================= */
+
+.category-badge {
+  position: absolute;
+
+  top: 14px;
+  left: 14px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 7px 12px;
+
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, .95);
+
+  color: #08764e;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  box-shadow:
+    0 4px 12px rgba(0,0,0,.12);
+
+  backdrop-filter: blur(6px);
+}
+
+
+.category-badge .material-icons {
+  font-size: 14px;
+}
+
+
+/* =========================================
+   EVENT INFO
+========================================= */
+
+.event-info {
+  padding: 28px 30px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.status-badge {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 7px 12px;
+
+  margin-bottom: 10px;
+
+  border-radius: 20px;
+
+  background: #e5f7ed;
+
+  color: #08764e;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #16a34a;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.event-info h2 {
+  margin: 0 0 8px;
+
+  color: #073b2a;
+
+  font-size: 30px;
+  font-weight: 800;
+
+  line-height: 1.2;
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.event-description {
+  margin: 0 0 22px;
+
+  color: #697a73;
+
+  font-size: 13px;
+
+  line-height: 1.65;
+
+  max-width: 95%;
+}
+
+
+/* =========================================
+   INFORMATION GRID
+========================================= */
+
+.info-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 18px 28px;
+
+  padding: 20px 0;
+
+  border-top: 1px solid #edf1ef;
+
+  border-bottom: 1px solid #edf1ef;
+}
+
+
+/* =========================================
+   INFO ITEM
+========================================= */
+
+.info-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  min-width: 0;
+}
+
+
+.info-icon {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  background: #edf8f3;
+
+  color: #08764e;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.info-icon .material-icons {
+  font-size: 18px;
+}
+
+
+.info-label {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #87948f;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.info-item strong {
+  display: block;
+
+  color: #253e35;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+/* =========================================
+   USER REGISTRATION
+========================================= */
+
+.event-actions {
+  width: 100%;
+
+  margin-top: 20px;
+}
+
+
+.register-btn {
+  width: 100%;
+
+  height: 48px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #f4d35e,
+    #e9bf32
+  );
+
+  color: #17352a;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  font-family: inherit;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 7px 18px rgba(224, 181, 37, .22);
+
+  transition: all .2s ease;
+}
+
+
+.register-btn:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 10px 22px rgba(224, 181, 37, .30);
+}
+
+
+.register-btn .material-icons {
+  font-size: 18px;
+}
+
+
+/* =========================================
+   ALREADY REGISTERED
+========================================= */
+
+.registered-btn {
+  width: 100%;
+
+  height: 48px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #e7f5ed;
+
+  color: #08764e;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  font-family: inherit;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: not-allowed;
+}
+
+
+.registered-btn .material-icons {
+  font-size: 18px;
+}
+
+
+/* =========================================
+   ADMIN VIEW
+========================================= */
+
+.admin-view {
+  width: 100%;
+
+  margin-top: 20px;
+
+  padding: 14px 16px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  border-radius: 10px;
+
+  background: #edf7f2;
+
+  border: 1px solid #dceee5;
+
+  color: #08764e;
+}
+
+
+.admin-view > .material-icons {
+  font-size: 22px;
+}
+
+
+.admin-view strong {
+  display: block;
+
+  color: #174c3b;
+
+  font-size: 13px;
+}
+
+
+.admin-view span:not(.material-icons) {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #6d8178;
+
+  font-size: 11px;
+}
+
+
+/* =========================================
+   BOTTOM ACTION
+========================================= */
+
+.bottom-action {
+  display: flex;
+
+  justify-content: flex-end;
+
+  margin-top: 18px;
+}
+
+
+.back-btn {
+  height: 40px;
+
+  padding: 0 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  border: 1px solid #d9e4df;
+
+  color: #41534c;
+
+  text-decoration: none;
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  transition: all .2s ease;
+}
+
+
+.back-btn .material-icons {
+  font-size: 16px;
+}
+
+
+.back-btn:hover {
+  background: #f2f7f4;
+
+  border-color: #bfcfc7;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .event-details-page {
+    padding: 24px 22px 35px;
+  }
+
+  .details-card {
+    grid-template-columns: 1fr;
+  }
+
+  .image-wrapper {
+    min-height: 350px;
+  }
+
+  .event-main-image {
+    min-height: 350px;
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  .event-details-page {
+    padding: 18px 14px 30px;
+  }
+
+  .details-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .back-link {
+    align-self: flex-start;
+  }
+
+  .header-left h1 {
+    font-size: 24px;
+  }
+
+  .event-info {
+    padding: 20px;
+  }
+
+  .event-info h2 {
+    font-size: 26px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-action {
+    justify-content: stretch;
+  }
+
+  .back-btn {
+    width: 100%;
+  }
+
+}

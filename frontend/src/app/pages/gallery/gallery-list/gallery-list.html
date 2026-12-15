@@ -1,0 +1,373 @@
+<!-- =====================================================
+     PAGE HEADER
+====================================================== -->
+
+<div class="page-header">
+
+    <div class="page-title-section">
+
+        <div class="page-icon">
+            <span class="material-icons">photo_library</span>
+        </div>
+
+        <div class="page-title-content">
+            <h1>Gallery Images</h1>
+            <p>Manage gallery images for the Onam Celebration Portal.</p>
+        </div>
+
+    </div>
+
+    <button class="add-btn" type="button" (click)="addImage()">
+        <span class="material-icons">add</span>
+        Upload Image
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     STATISTICS
+====================================================== -->
+
+<div class="statistics-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon total">
+            <span class="material-icons">photo_library</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Total Images</span>
+            <strong>{{ totalImages }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon featured">
+            <span class="material-icons">star</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Featured</span>
+            <strong>{{ featuredCount }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon category">
+            <span class="material-icons">category</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Categories</span>
+            <strong>{{ categoryCount }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon month">
+            <span class="material-icons">calendar_month</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">This Month</span>
+            <strong>{{ thisMonthCount }}</strong>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     GALLERY CARD
+====================================================== -->
+
+<div class="gallery-card">
+
+    <div class="filter-bar">
+
+        <div class="filter-group">
+
+            <select [(ngModel)]="categoryFilter" (change)="onCategoryChange()" class="filter-select">
+                <option value="all">All Categories</option>
+                <option *ngFor="let cat of categories" [value]="cat.name">{{ cat.name }}</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+
+            <select [(ngModel)]="featuredFilter" (change)="onFeaturedChange()" class="filter-select">
+                <option value="all">All Images</option>
+                <option value="featured">Featured Only</option>
+                <option value="normal">Normal Only</option>
+            </select>
+        </div>
+
+        <div class="search-group">
+         
+            <div class="gallery-search-box">
+                <span class="material-icons">search</span>
+                <input type="text" [(ngModel)]="searchText" (input)="onSearch()" placeholder="Search images...">
+            </div>
+        </div>
+
+        <button
+            type="button"
+            class="clear-filter-btn"
+            *ngIf="searchText || categoryFilter !== 'all' || featuredFilter !== 'all'"
+            (click)="clearFilters()">
+            <span class="material-icons">close</span>
+            Clear
+        </button>
+
+    </div>
+
+
+    <!-- Loading -->
+
+    <div class="loading-state" *ngIf="loading">
+        <span class="material-icons loading-icon">sync</span>
+        <p>Loading gallery images...</p>
+    </div>
+
+
+    <!-- Empty State -->
+
+    <div class="empty-state" *ngIf="!loading && images.length === 0">
+        <div class="empty-icon">
+            <span class="material-icons">image_not_supported</span>
+        </div>
+        <h3>No images found</h3>
+        <p>Try changing your search or filters.</p>
+
+        <button
+            type="button"
+            class="empty-clear-btn"
+            *ngIf="searchText || categoryFilter !== 'all' || featuredFilter !== 'all'"
+            (click)="clearFilters()">
+            Clear Filters
+        </button>
+
+        <button
+            type="button"
+            class="empty-add-btn"
+            *ngIf="!searchText && categoryFilter === 'all' && featuredFilter === 'all'"
+            (click)="addImage()">
+            <span class="material-icons">add</span>
+            Upload Image
+        </button>
+    </div>
+
+
+    <!-- Table -->
+
+    <!-- =====================================================
+     GALLERY GRID
+====================================================== -->
+
+<div
+    class="gallery-content"
+    *ngIf="!loading && images.length > 0">
+
+    <div class="gallery-grid">
+
+        <!-- IMAGE CARDS -->
+
+        <div
+            class="gallery-item"
+            *ngFor="let image of images">
+
+            <!-- Image -->
+            <div class="gallery-image">
+
+                <img
+                    [src]="image.image"
+                    [alt]="image.title">
+
+                <!-- Action buttons -->
+                <div class="image-actions">
+
+                    <button
+                        type="button"
+                        class="image-action edit"
+                        title="Edit"
+                        (click)="editImage(image.id)">
+
+                        <span class="material-icons">
+                            edit
+                        </span>
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="image-action delete"
+                        title="Delete"
+                        (click)="deleteImage(image.id)">
+
+                        <span class="material-icons">
+                            delete_outline
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Card Content -->
+
+            <div class="gallery-item-content">
+
+                <h3>
+                    {{ image.title }}
+                </h3>
+
+
+                <div class="category-row">
+
+                    <span class="category-badge">
+                        {{ image.category_name }}
+                    </span>
+
+                </div>
+
+
+                <div class="gallery-meta">
+
+                    <div
+                        class="featured-status"
+                        [class.featured]="image.is_featured">
+
+                        <span class="material-icons">
+                            star
+                        </span>
+
+                        {{ image.is_featured ? 'Featured' : 'Normal' }}
+
+                    </div>
+
+
+                    <div class="upload-date">
+
+                        <span class="material-icons">
+                            calendar_today
+                        </span>
+
+                        {{ image.uploaded_at | date:'MMM d, yyyy' }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD / UPLOAD CARD -->
+
+        <button
+            type="button"
+            class="upload-card"
+            (click)="addImage()">
+
+            <div class="upload-card-icon">
+
+                <span class="material-icons">
+                    cloud_upload
+                </span>
+
+            </div>
+
+            <strong>
+                Upload New Image
+            </strong>
+
+            <span>
+                Add another image to the gallery
+            </span>
+
+            <div class="browse-btn">
+                Browse Files
+            </div>
+
+        </button>
+
+    </div>
+
+
+    <!-- =================================================
+         FOOTER / PAGINATION
+    ================================================== -->
+
+    <div class="gallery-footer">
+
+        <div class="result-count">
+
+            Showing
+            <strong>{{ images.length }}</strong>
+            of
+            <strong>{{ totalCount }}</strong>
+            images
+
+        </div>
+
+
+        <div
+            class="pagination"
+            *ngIf="totalPages > 1">
+
+            <button
+                type="button"
+                class="page-btn"
+                [disabled]="currentPage === 1"
+                (click)="previousPage()">
+
+                <span class="material-icons">
+                    chevron_left
+                </span>
+
+                <span class="pagination-text">
+                    Previous
+                </span>
+
+            </button>
+
+
+            <div class="page-numbers">
+
+                <button
+                    type="button"
+                    *ngFor="let page of pageNumbers"
+                    class="page-number"
+                    [class.active]="currentPage === page"
+                    (click)="goToPage(page)">
+
+                    {{ page }}
+
+                </button>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="page-btn"
+                [disabled]="currentPage === totalPages"
+                (click)="nextPage()">
+
+                <span class="pagination-text">
+                    Next
+                </span>
+
+                <span class="material-icons">
+                    chevron_right
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>

@@ -1,0 +1,86 @@
+<div class="page-header">
+    <div class="page-title-section">
+        <button class="back-btn" type="button" (click)="goBack()">
+        <span class="material-icons">arrow_back</span>
+        </button>
+        <div class="page-title-content">
+            <h1>Score Details</h1>
+            <p>View recorded match result.</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="loading-state" *ngIf="loading">
+    <span class="material-icons loading-icon">sync</span>
+    <p>Loading score...</p>
+</div>
+
+<div class="details-card" *ngIf="!loading && score">
+
+    <div class="match-header">
+
+        <div class="matchup" *ngIf="score.match_detail?.team_a_detail && score.match_detail?.team_b_detail">
+
+            <div class="team-block">
+                <div class="team-avatar">{{ score.match_detail?.team_a_detail?.name?.charAt(0) }}</div>
+                <strong>{{ score.match_detail?.team_a_detail?.name }}</strong>
+                <span class="score-num">{{ score.team_a_score }}</span>
+            </div>
+
+            <span class="vs-label">VS</span>
+
+            <div class="team-block">
+                <div class="team-avatar">{{ score.match_detail?.team_b_detail?.name?.charAt(0) }}</div>
+                <strong>{{ score.match_detail?.team_b_detail?.name }}</strong>
+                <span class="score-num">{{ score.team_b_score }}</span>
+            </div>
+
+        </div>
+
+        <div class="matchup" *ngIf="score.player_detail">
+            <div class="team-block">
+                <div class="team-avatar">{{ score.player_detail?.name?.charAt(0) }}</div>
+                <strong>{{ score.player_detail?.name }}</strong>
+                <span class="score-num">{{ score.player_score }}</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="detail-grid">
+
+        <div class="detail-item">
+            <span class="detail-label">Game</span>
+            <span class="detail-value">{{ score.match_detail?.game_title }}</span>
+        </div>
+
+        <div class="detail-item">
+            <span class="detail-label">Venue</span>
+            <span class="detail-value">{{ score.match_detail?.venue }}</span>
+        </div>
+
+        <div class="detail-item">
+            <span class="detail-label">Recorded By</span>
+            <span class="detail-value">{{ score.recorded_by_detail?.name || '—' }}</span>
+        </div>
+
+        <div class="detail-item">
+            <span class="detail-label">Recorded On</span>
+            <span class="detail-value">{{ score.recorded_at | date:'medium' }}</span>
+        </div>
+
+    </div>
+
+    <!-- <div class="details-actions">
+        <button type="button" class="edit-btn" (click)="editScore()">
+            <span class="material-icons">edit</span>
+            Edit
+        </button>
+        <button type="button" class="delete-btn" (click)="deleteScore()">
+            <span class="material-icons">delete_outline</span>
+            Delete Score
+        </button>
+    </div> -->
+
+</div>

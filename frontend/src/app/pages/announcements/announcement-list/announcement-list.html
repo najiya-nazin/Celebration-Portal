@@ -1,0 +1,544 @@
+<div class="announcement-page">
+
+  <!-- =====================================
+       PAGE HEADER
+  ====================================== -->
+
+  <div class="page-header">
+
+    <div class="page-title-section">
+
+      <div class="page-icon">
+
+        <span class="material-icons">
+          campaign
+        </span>
+
+      </div>
+
+      <div>
+
+        <h1>
+          Announcements
+        </h1>
+
+        <p>
+          Create, manage and publish announcements
+          for the Onam celebration.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <button
+      class="add-btn"
+      (click)="addAnnouncement()">
+
+      <span class="material-icons">
+        add
+      </span>
+
+      Add Announcement
+
+    </button>
+
+  </div>
+
+
+   <div class="stats-grid">
+
+  <!-- Total -->
+  <div class="stat-card">
+
+    <div class="stat-icon total">
+      <span class="material-icons">
+        campaign
+      </span>
+    </div>
+
+    <div class="stat-content">
+      <span class="stat-label">
+        Total Announcements
+      </span>
+
+      <strong>
+        {{ totalCount }}
+      </strong>
+    </div>
+
+  </div>
+
+
+  <!-- Active -->
+  <div class="stat-card">
+
+    <div class="stat-icon active">
+      <span class="material-icons">
+        check_circle
+      </span>
+    </div>
+
+    <div class="stat-content">
+      <span class="stat-label">
+        Active Announcements
+      </span>
+
+      <strong>
+        {{ activeCount }}
+      </strong>
+    </div>
+
+  </div>
+
+
+  <!-- Inactive -->
+  <div class="stat-card">
+
+    <div class="stat-icon inactive">
+      <span class="material-icons">
+        pause_circle
+      </span>
+    </div>
+
+    <div class="stat-content">
+      <span class="stat-label">
+        Inactive Announcements
+      </span>
+
+      <strong>
+        {{ inactiveCount }}
+      </strong>
+    </div>
+
+  </div>
+
+</div>
+
+
+  <div class="announcement-card">
+
+
+    <!-- FILTER BAR -->
+
+    <div class="filter-bar">
+
+      <!-- Status -->
+
+      <select
+        [(ngModel)]="statusFilter"
+        (change)="onStatusChange()"
+        class="status-select">
+
+        <option value="all">
+          All Status
+        </option>
+
+        <option value="active">
+          Active
+        </option>
+
+        <option value="inactive">
+          Inactive
+        </option>
+
+      </select>
+
+
+      <!-- Search -->
+
+      <div class="search-box">
+
+        <span class="material-icons">
+          search
+        </span>
+
+        <input
+          type="text"
+          [(ngModel)]="searchText"
+          (input)="onSearch()"
+          placeholder="Search announcements..."
+        />
+
+      </div>
+
+
+      <!-- Clear -->
+
+      <button
+        class="clear-btn"
+        *ngIf="searchText || statusFilter !== 'all'"
+        (click)="clearFilters()">
+
+        <span class="material-icons">
+          close
+        </span>
+
+        Clear
+
+      </button>
+
+    </div>
+
+
+    <!-- =====================================
+         LOADING
+    ====================================== -->
+
+    <div
+      class="loading-state"
+      *ngIf="loading">
+
+      <span class="material-icons loading-icon">
+        sync
+      </span>
+
+      <p>
+        Loading announcements...
+      </p>
+
+    </div>
+
+
+    <!-- =====================================
+         EMPTY
+    ====================================== -->
+
+    <div
+      class="empty-state"
+      *ngIf="
+        !loading &&
+        filteredAnnouncements.length === 0
+      ">
+
+      <div class="empty-icon">
+
+        <span class="material-icons">
+          campaign
+        </span>
+
+      </div>
+
+      <h3>
+        No announcements found
+      </h3>
+
+      <p>
+        Try changing your search or filter.
+      </p>
+
+    </div>
+
+
+    <!-- =====================================
+         TABLE
+    ====================================== -->
+
+    <div
+      class="table-wrapper"
+      *ngIf="
+        !loading &&
+        filteredAnnouncements.length > 0
+      ">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Announcement
+            </th>
+
+            <th>
+              Status
+            </th>
+
+            <th>
+              Created
+            </th>
+
+            <th>
+              Actions
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <tr
+            *ngFor="
+              let announcement
+              of filteredAnnouncements
+            ">
+
+
+            <!-- ANNOUNCEMENT -->
+
+            <td>
+
+              <div class="announcement-info">
+
+
+                <!-- IMAGE -->
+
+                <div class="announcement-image">
+
+                  <img
+                    *ngIf="announcement.image"
+                    [src]="mediaUrl + announcement.image"
+                    alt="Announcement"
+                  />
+
+                  <div
+                    class="image-placeholder"
+                    *ngIf="!announcement.image">
+
+                    <span class="material-icons">
+                      campaign
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                <!-- TEXT -->
+
+                <div class="announcement-text">
+
+                  <h3>
+                    {{ announcement.title }}
+                  </h3>
+
+                  <p>
+                    {{ announcement.description }}
+                  </p>
+
+                </div>
+
+              </div>
+
+            </td>
+
+
+            <!-- STATUS -->
+
+            <td>
+
+              <span
+                class="status-badge active"
+                *ngIf="announcement.is_active">
+
+                <span class="status-dot"></span>
+
+                Active
+
+              </span>
+
+
+              <span
+                class="status-badge inactive"
+                *ngIf="!announcement.is_active">
+
+                <span class="status-dot"></span>
+
+                Inactive
+
+              </span>
+
+            </td>
+
+
+            <!-- CREATED -->
+
+            <td>
+
+              <div class="created-info">
+
+                <span class="material-icons">
+                  calendar_today
+                </span>
+
+                <div>
+
+                  <strong>
+                    {{
+                      announcement.created_at
+                      | date:'MMM d, yyyy'
+                    }}
+                  </strong>
+
+                  <small>
+                    {{
+                      announcement.created_at
+                      | date:'hh:mm a'
+                    }}
+                  </small>
+
+                </div>
+
+              </div>
+
+            </td>
+
+
+            <!-- ACTIONS -->
+
+            <td>
+
+              <div class="actions">
+
+
+                <button
+                  class="edit-btn"
+                  (click)="
+                    editAnnouncement(
+                      announcement.id
+                    )
+                  ">
+
+                  <span class="material-icons">
+                    edit
+                  </span>
+
+                  Edit
+
+                </button>
+
+
+                <button
+                  class="delete-btn"
+                  (click)="
+                    deleteAnnouncement(
+                      announcement.id
+                    )
+                  ">
+
+                  <span class="material-icons">
+                    delete_outline
+                  </span>
+
+                  Delete
+
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- =====================================================
+     TABLE FOOTER + PAGINATION
+====================================================== -->
+
+<div
+  class="table-footer"
+  *ngIf="
+    !loading &&
+    filteredAnnouncements.length > 0
+  ">
+
+  <!-- Showing count -->
+
+  <div class="table-info">
+
+    Showing
+
+    <strong>
+      {{ filteredAnnouncements.length }}
+    </strong>
+
+    of
+
+    <strong>
+      {{ totalItems }}
+    </strong>
+
+    announcements
+
+  </div>
+
+
+  <!-- Pagination -->
+
+  <div
+    class="pagination"
+    *ngIf="totalPages > 1">
+
+
+    <!-- Previous -->
+
+    <button
+      type="button"
+      class="page-btn previous-btn"
+      [disabled]="currentPage === 1"
+      (click)="previousPage()">
+
+      <span class="material-icons">
+        chevron_left
+      </span>
+
+      <span class="pagination-text">
+        Previous
+      </span>
+
+    </button>
+
+
+    <!-- Page Numbers -->
+
+    <div class="page-numbers">
+
+      <button
+        type="button"
+        *ngFor="let page of pageNumbers"
+        class="page-number"
+        [class.active]="currentPage === page"
+        (click)="goToPage(page)">
+
+        {{ page }}
+
+      </button>
+
+    </div>
+
+
+    <!-- Next -->
+
+    <button
+      type="button"
+      class="page-btn next-btn"
+      [disabled]="currentPage === totalPages"
+      (click)="nextPage()">
+
+      <span class="pagination-text">
+        Next
+      </span>
+
+      <span class="material-icons">
+        chevron_right
+      </span>
+
+    </button>
+
+  </div>
+
+</div>
+
+
+  </div>
+
+</div>

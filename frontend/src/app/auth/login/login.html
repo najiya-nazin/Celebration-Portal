@@ -1,0 +1,69 @@
+<div class="login-page">
+
+  <div class="overlay"></div>
+  <div class="grid"></div>
+
+  <div class="particles">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="login-card">
+
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Sign in to continue to your Onam Celebration Portal</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <div class="input-group">
+        <label>Email Address</label>
+        <div class="input-box">
+          <i class="fa-solid fa-envelope"></i>
+          <input type="email" placeholder="Enter your email" formControlName="email">
+        </div>
+        <small class="hint" *ngIf="f.email.touched && f.email.invalid">
+          Enter a valid email address
+        </small>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <div class="input-box">
+          <i class="fa-solid fa-lock"></i>
+          <input [type]="showPassword ? 'text' : 'password'"
+                 placeholder="Enter password"
+                 formControlName="password">
+          <i class="eye fa-solid"
+             [class.fa-eye]="!showPassword"
+             [class.fa-eye-slash]="showPassword"
+             (click)="togglePassword()"></i>
+        </div>
+        <small class="hint" *ngIf="f.password.touched && f.password.invalid">
+          Password is required
+        </small>
+      </div>
+
+      <div class="forgot">
+        <a routerLink="/forgot-password">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="login-btn" [disabled]="loading">
+        {{ loading ? 'Signing in...' : 'Login' }}
+      </button>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    </form>
+
+    <div class="divider">
+      <span></span><p>OR</p><span></span>
+    </div>
+
+    <div class="register">
+      Don't have an account?
+      <a routerLink="/register">Register</a>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,144 @@
+<div class="feedback-container">
+
+    <div class="feedback-card">
+
+        <div class="card-header">
+
+            <h2>Share Your Feedback</h2>
+
+            <p>
+                We'd love to hear your thoughts about the Onam Celebration.
+            </p>
+
+        </div>
+
+        <form
+            [formGroup]="feedbackForm"
+            (ngSubmit)="submit()">
+
+            <!-- Subject -->
+
+            <div class="form-group">
+
+                <label>Subject</label>
+
+                <input
+                    type="text"
+                    formControlName="subject"
+                    placeholder="Enter feedback subject">
+
+                <small
+                    class="error"
+                    *ngIf="f['subject'].touched && f['subject'].errors?.['required']">
+
+                    Subject is required.
+
+                </small>
+
+                <small
+                    class="error"
+                    *ngIf="f['subject'].touched && f['subject'].errors?.['minlength']">
+
+                    Subject must contain at least 5 characters.
+
+                </small>
+
+                <small
+                    class="error"
+                    *ngIf="f['subject'].touched && f['subject'].errors?.['maxlength']">
+
+                    Subject cannot exceed 150 characters.
+
+                </small>
+
+            </div>
+
+            <!-- Rating -->
+
+            <div class="form-group">
+
+                <label>Rating</label>
+
+                <div class="rating-group">
+
+                    <label
+                        class="rating-option"
+                        *ngFor="let rate of ratings">
+
+                        <input
+                            type="radio"
+                            [value]="rate"
+                            formControlName="rating">
+
+                        <span class="star">
+
+                            {{ rate }} ⭐
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- Message -->
+
+            <div class="form-group">
+
+                <label>Message</label>
+
+                <textarea
+                    rows="6"
+                    formControlName="message"
+                    placeholder="Write your feedback...">
+
+                </textarea>
+
+                <small
+                    class="error"
+                    *ngIf="f['message'].touched && f['message'].errors?.['required']">
+
+                    Message is required.
+
+                </small>
+
+                <small
+                    class="error"
+                    *ngIf="f['message'].touched && f['message'].errors?.['minlength']">
+
+                    Message must contain at least 10 characters.
+
+                </small>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="button-group">
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                    [disabled]="loading">
+
+                    {{ loading ? 'Submitting...' : 'Submit Feedback' }}
+
+                </button>
+
+                <button
+                    type="button"
+                    class="reset-btn"
+                    (click)="resetForm()">
+
+                    Reset
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

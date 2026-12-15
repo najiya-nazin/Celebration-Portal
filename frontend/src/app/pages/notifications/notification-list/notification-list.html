@@ -1,0 +1,233 @@
+
+
+<div class="page-header">
+
+    <div class="header-left">
+        <button
+            type="button"
+            class="back-btn"
+            (click)="goBack()">
+            <span class="material-icons">arrow_back</span>
+        </button>
+
+        <div class="page-title-content">
+            <h1>Notifications</h1>
+            <p>Manage all notifications sent through the portal</p>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <button
+            type="button"
+            class="mark-all-btn"
+            *ngIf="unreadCount > 0"
+            (click)="markAllRead()">
+            <span class="material-icons">done_all</span>
+            Mark All Read
+        </button>
+
+        <button
+            type="button"
+            class="create-btn"
+            (click)="addNotification()">
+            <span class="material-icons">add</span>
+            Send Notification
+        </button>
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     SEARCH
+========================================== -->
+
+<div class="search-card">
+
+    <span class="material-icons search-icon">search</span>
+
+    <input
+        type="text"
+        placeholder="Search by title"
+        [(ngModel)]="search"
+        (input)="searchNotifications()">
+
+    <button
+        type="button"
+        class="clear-btn"
+        *ngIf="search"
+        (click)="clearSearch()">
+
+        <span class="material-icons">
+            close
+        </span>
+
+        Clear
+
+    </button>
+
+</div>
+
+
+<!-- ==========================================
+     TABLE
+========================================== -->
+
+<div class="table-card">
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Message</th>
+                    <th>Recipient</th>
+                    <th>Created By</th>
+                    <th>Created Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <!-- Loading -->
+
+                <tr *ngIf="loading">
+                    <td colspan="6" class="state-cell">
+                        <span class="material-icons loading-icon">sync</span>
+                        Loading notifications...
+                    </td>
+                </tr>
+
+                <!-- Data -->
+
+                <tr *ngFor="let notification of pagedNotifications" [class.unread-row]="!notification.is_read">
+
+                    <td>
+                        <div class="title-info">
+
+                            <div
+                                class="notification-icon"
+                                [ngClass]="getNotificationIconClass(notification.title)">
+                                <span class="material-icons">
+                                    {{ getNotificationIcon(notification.title) }}
+                                </span>
+                            </div>
+
+                            <div>
+                                <span class="title-text">{{ notification.title }}</span>
+                                <span class="new-pill" *ngIf="!notification.is_read">Unread</span>
+                            </div>
+
+                        </div>
+                    </td>
+
+                    <td class="message">
+                        {{ notification.message }}
+                    </td>
+
+                    <td>
+                        <span class="recipient-badge" [ngClass]="getRecipientClass(notification.recipient)">
+                            {{ getRecipientLabel(notification.recipient) }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ notification.created_by_name }}
+                    </td>
+
+                    <td>
+                        <div class="date-info">
+                            <span class="material-icons">calendar_today</span>
+                            <div>
+                                <strong>{{ notification.created_at | date:'dd MMM yyyy' }}</strong>
+                                <small>{{ notification.created_at | date:'hh:mm a' }}</small>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="row-actions">
+                            <button
+                                *ngIf="!notification.is_read"
+                                type="button"
+                                class="read-btn"
+                                (click)="markAsRead(notification)">
+                                <span class="material-icons">check_circle_outline</span>
+                                Read
+                            </button>
+
+                            <button
+                                type="button"
+                                class="delete-btn"
+                                (click)="deleteNotification(notification.id!)">
+                                <span class="material-icons">delete_outline</span>
+                                Delete
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+
+                <!-- Empty State -->
+
+                <tr *ngIf="!loading && filteredNotifications.length === 0">
+                    <td colspan="6" class="state-cell">
+                        No notifications found.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <div class="table-footer" *ngIf="!loading && filteredNotifications.length > 0">
+
+        <div class="table-info">
+            Showing <strong>{{ pagedNotifications.length }}</strong> of
+            <strong>{{ filteredNotifications.length }}</strong> notifications
+        </div>
+
+        <div class="pagination" *ngIf="totalPages > 1">
+
+            <button
+                type="button"
+                class="page-btn"
+                [disabled]="currentPage === 1"
+                (click)="previousPage()">
+                <span class="material-icons">chevron_left</span>
+                Previous
+            </button>
+
+            <div class="page-numbers">
+                <button
+                    type="button"
+                    *ngFor="let page of pageNumbers"
+                    class="page-number"
+                    [class.active]="currentPage === page"
+                    (click)="goToPage(page)">
+                    {{ page }}
+                </button>
+            </div>
+
+            <button
+                type="button"
+                class="page-btn"
+                [disabled]="currentPage === totalPages"
+                (click)="nextPage()">
+                Next
+                <span class="material-icons">chevron_right</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

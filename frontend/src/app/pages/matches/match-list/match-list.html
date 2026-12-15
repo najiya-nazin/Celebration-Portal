@@ -1,0 +1,246 @@
+<div class="page-header">
+
+    <div class="page-title-section">
+        <div class="page-icon">
+            <span class="material-icons">event_note</span>
+        </div>
+        <div class="page-title-content">
+            <h1>Matches</h1>
+            <p>Manage the schedule and fixtures for all games.</p>
+        </div>
+    </div>
+
+    <button class="add-btn" type="button" (click)="addMatch()">
+        <span class="material-icons">add</span>
+        Add Match
+    </button>
+
+</div>
+
+
+<div class="statistics-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon total">
+            <span class="material-icons">event_note</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Total Matches</span>
+            <strong>{{ totalMatches }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon scheduled">
+            <span class="material-icons">schedule</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Scheduled</span>
+            <strong>{{ scheduledCount }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon live">
+            <span class="material-icons">sensors</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Live</span>
+            <strong>{{ liveCount }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon completed">
+            <span class="material-icons">task_alt</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Completed</span>
+            <strong>{{ completedCount }}</strong>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="matches-card">
+
+    <div class="filter-bar">
+
+        <select class="filter-select" [(ngModel)]="gameFilter" (change)="onFilterChange()">
+            <option value="all">All Games</option>
+            <option *ngFor="let g of games" [value]="g.id">{{ g.title }}</option>
+        </select>
+
+        <select class="filter-select" [(ngModel)]="statusFilter" (change)="onFilterChange()">
+            <option value="all">All Status</option>
+            <option value="SCHEDULED">Scheduled</option>
+            <option value="LIVE">Live</option>
+            <option value="COMPLETED">Completed</option>
+        </select>
+
+        <input
+            type="date"
+            class="date-filter"
+            [(ngModel)]="dateFilter"
+            (change)="onFilterChange()">
+
+        <div class="search-box">
+            <span class="material-icons">search</span>
+            <input
+                type="text"
+                [(ngModel)]="searchText"
+                (input)="onSearchInput()"
+                placeholder="Search matches...">
+        </div>
+
+        <button
+            type="button"
+            class="clear-btn"
+            *ngIf="searchText || gameFilter !== 'all' || statusFilter !== 'all' || dateFilter"
+            (click)="clearFilters()">
+            <span class="material-icons">close</span>
+            Clear
+        </button>
+
+    </div>
+
+
+    <div class="loading-state" *ngIf="loading">
+        <span class="material-icons loading-icon">sync</span>
+        <p>Loading matches...</p>
+    </div>
+
+
+    <div class="empty-state" *ngIf="!loading && matches.length === 0">
+        <div class="empty-icon">
+            <span class="material-icons">event_busy</span>
+        </div>
+        <h3>No matches found</h3>
+        <p>Try changing your search or filters.</p>
+
+        <button
+            type="button"
+            class="empty-add-btn"
+            *ngIf="!searchText && gameFilter === 'all' && statusFilter === 'all' && !dateFilter"
+            (click)="addMatch()">
+            <span class="material-icons">add</span>
+            Add Match
+        </button>
+    </div>
+
+
+    <div class="table-wrapper" *ngIf="!loading && matches.length > 0">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Game</th>
+                    <th>Matchup</th>
+                    <th>Venue</th>
+                    <th>Date &amp; Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let match of matches">
+
+                    <td>
+                        <span class="game-badge">{{ match.game_title }}</span>
+                    </td>
+
+                    <td>
+                        <div class="matchup" *ngIf="match.team_a_detail || match.team_b_detail">
+                            <span class="team-name">{{ match.team_a_detail?.name || 'TBD' }}</span>
+                            <span class="vs">vs</span>
+                            <span class="team-name">{{ match.team_b_detail?.name || 'TBD' }}</span>
+                        </div>
+                        <span class="individual-tag" *ngIf="!match.team_a_detail && !match.team_b_detail">
+                            Individual event
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="venue-info">
+                            <span class="material-icons">location_on</span>
+                            {{ match.venue }}
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="date-info">
+                            <span class="material-icons">calendar_today</span>
+                            <div>
+                                <strong>{{ match.scheduled_date | date:'MMM d, yyyy' }}</strong>
+                                <small>{{ formatTime(match.scheduled_time) }}</small>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="status-badge" [ngClass]="match.status.toLowerCase()">
+                            <span class="status-dot"></span>
+                            {{ match.status_display || match.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="actions">
+                            <button type="button" class="view-btn" (click)="viewMatch(match.id)">
+                                <span class="material-icons">visibility</span>
+                                View
+                            </button>
+                            <button type="button" class="edit-btn" (click)="editMatch(match.id)">
+                                <span class="material-icons">edit</span>
+                                Edit
+                            </button>
+                            <button type="button" class="delete-btn" (click)="deleteMatch(match.id)">
+                                <span class="material-icons">delete_outline</span>
+                                Delete
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+
+
+        <div class="table-footer">
+
+            <div class="table-info">
+                Showing <strong>{{ matches.length }}</strong> of <strong>{{ totalCount }}</strong> matches
+            </div>
+
+            <div class="pagination" *ngIf="totalPages > 1">
+
+                <button type="button" class="page-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+                    <span class="material-icons">chevron_left</span>
+                    Previous
+                </button>
+
+                <div class="page-numbers">
+                    <button
+                        type="button"
+                        *ngFor="let page of pageNumbers"
+                        class="page-number"
+                        [class.active]="currentPage === page"
+                        (click)="goToPage(page)">
+                        {{ page }}
+                    </button>
+                </div>
+
+                <button type="button" class="page-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+                    Next
+                    <span class="material-icons">chevron_right</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,170 @@
+<div class="gallery-category-container">
+
+    <div class="page-header">
+        <h2>Gallery Categories</h2>
+        <p>Manage gallery categories for the Onam Celebration Portal.</p>
+    </div>
+
+    <!-- Category Form -->
+    <div class="form-card">
+
+        <h3>
+            {{ editing ? 'Edit Category' : 'Add Category' }}
+        </h3>
+
+        <form
+            [formGroup]="categoryForm"
+            (ngSubmit)="saveCategory()">
+
+            <div class="form-group">
+
+                <label>Category Name</label>
+
+                <input
+                    type="text"
+                    formControlName="name"
+                    placeholder="Enter category name">
+
+                <small
+                    class="error"
+                    *ngIf="categoryForm.get('name')?.touched &&
+                           categoryForm.get('name')?.invalid">
+
+                    Category name is required.
+
+                </small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Description</label>
+
+                <textarea
+                    rows="4"
+                    formControlName="description"
+                    placeholder="Enter description"></textarea>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    [disabled]="submitting">
+
+                    {{ editing ? 'Update Category' : 'Save Category' }}
+
+                </button>
+
+                <button
+                    *ngIf="editing"
+                    type="button"
+                    class="btn btn-secondary"
+                    (click)="cancelEdit()">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- Category Table -->
+    <div class="table-card">
+
+        <div class="table-header">
+            <h3>Category List</h3>
+        </div>
+
+        <div
+            class="loading"
+            *ngIf="loading">
+
+            Loading categories...
+
+        </div>
+
+        <div
+            class="empty-state"
+            *ngIf="!loading && categories.length === 0">
+
+            No categories available.
+
+        </div>
+
+        <table
+            *ngIf="!loading && categories.length > 0">
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Name</th>
+
+                    <th>Description</th>
+
+                    <th>Created</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr
+                    *ngFor="let category of categories; let i = index">
+
+                    <td>{{ i + 1 }}</td>
+
+                    <td>{{ category.name }}</td>
+
+                    <td>
+
+                        {{ category.description || '-' }}
+
+                    </td>
+
+                    <td>
+
+                        {{ category.created_at | date:'mediumDate' }}
+
+                    </td>
+
+                    <td class="actions">
+
+                        <button
+                            class="btn btn-edit"
+                            (click)="editCategory(category)">
+
+                            Edit
+
+                        </button>
+
+                        <button
+                            class="btn btn-delete"
+                            (click)="deleteCategory(category.id)">
+
+                            Delete
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

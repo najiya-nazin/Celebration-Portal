@@ -1,0 +1,138 @@
+<header class="navbar">
+
+  <div class="left">
+    <div class="search-wrapper">
+      <div class="search-box">
+        <button type="button" class="search-icon" (click)="submitSearch()" aria-label="Search">
+          <span class="material-icons">search</span>
+        </button>
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          (focus)="onSearchFocus()"
+          (input)="onSearchInput()"
+          (keydown.enter)="submitSearch()"
+          placeholder="Quick jump to events, announcements, notifications...">
+        <button
+          *ngIf="searchQuery"
+          type="button"
+          class="search-clear"
+          (click)="clearSearch()"
+          aria-label="Clear search">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+
+      <div class="dropdown search-dropdown" *ngIf="showSearchResults">
+        <button
+          type="button"
+          class="search-result-item"
+          *ngFor="let item of filteredQuickRoutes"
+          (click)="navigateToQuickRoute(item.route)">
+          <span class="material-icons">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </button>
+        <div class="search-empty" *ngIf="filteredQuickRoutes.length === 0">
+          No matching admin pages found.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+
+    <button class="icon-btn" (click)="toggleTheme()" aria-label="Toggle theme">
+      <span class="material-icons">
+        {{ darkMode ? 'light_mode' : 'dark_mode' }}
+      </span>
+    </button>
+
+    <div class="notification">
+      <button class="icon-btn" (click)="toggleNotifications(); $event.stopPropagation()" aria-label="Notifications">
+        <span class="material-icons">notifications</span>
+        <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount > 99 ? '99+' : unreadCount }}</span>
+      </button>
+
+      <div class="dropdown notif-dropdown" *ngIf="showNotifications" (click)="$event.stopPropagation()">
+        <div class="dropdown-header">
+          <div class="dropdown-title-wrap">
+            <h4>Notifications</h4>
+            <span class="unread-pill" *ngIf="unreadCount > 0">{{ unreadCount }} new</span>
+          </div>
+
+          <div class="header-actions">
+            <button
+              type="button"
+              class="mark-all-btn"
+              *ngIf="unreadCount > 0"
+              (click)="markAllRead()">
+              Mark all read
+            </button>
+            <button type="button" class="add-btn" (click)="addNotification()" title="Send Notification">
+              <span class="material-icons">add</span>
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="loadingNotifications" class="notif-empty">
+          Loading...
+        </div>
+
+        <div
+          class="notif-item"
+          [class.unread]="!n.is_read"
+          *ngFor="let n of notifications"
+          (click)="openNotification(n)">
+          <div class="notif-icon-wrap">
+            <span class="material-icons">{{ getNotificationIcon(n.title) }}</span>
+          </div>
+          <div class="notif-text">
+            <div class="notif-title-row">
+              <p>{{ n.title }}</p>
+              <span class="unread-dot" *ngIf="!n.is_read"></span>
+            </div>
+            <span class="notif-msg">{{ n.message }}</span>
+            <div class="notif-meta-row">
+              <span class="notif-time">{{ n.created_at | date:'dd MMM yyyy' }}</span>
+              <span class="recipient-tag">{{ getRecipientLabel(n.recipient) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="notif-empty" *ngIf="!loadingNotifications && notifications.length === 0">
+          No notifications yet.
+        </div>
+
+        <div class="dropdown-footer" (click)="goToNotifications()">
+          View All Notifications
+        </div>
+      </div>
+    </div>
+
+    <div class="profile">
+
+      <div class="profile-info" (click)="toggleProfile(); $event.stopPropagation()">
+        <span class="profile-name">{{ adminName }}</span>
+        <span class="profile-role">Administrator</span>
+      </div>
+
+      <button class="expand-btn" (click)="toggleProfile(); $event.stopPropagation()" aria-label="Profile menu">
+        <span class="material-icons">
+          {{ showProfileMenu ? 'expand_less' : 'expand_more' }}
+        </span>
+      </button>
+
+      <div class="dropdown profile-dropdown" *ngIf="showProfileMenu" (click)="$event.stopPropagation()">
+        <a routerLink="/admin/profile" (click)="showProfileMenu = false">
+          <span class="material-icons">person</span> My Profile
+        </a>
+
+        <a (click)="logout()" class="logout-item">
+          <span class="material-icons">logout</span> Logout
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+</header>

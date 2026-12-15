@@ -1,0 +1,110 @@
+<div class="page-header">
+    <div class="page-title-section">
+
+        <button type="button" class="back-btn" (click)="cancel()">
+        <span class="material-icons">arrow_back</span>
+        </button>
+
+        <div class="page-title-content">
+            <h1>{{ isEditMode ? 'Edit Score' : 'Record Score' }}</h1>
+            <p>{{ isEditMode ? 'Update this match result.' : 'Enter the result for a completed match.' }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="form-card">
+
+    <div class="loading-state" *ngIf="loading">
+        <span class="material-icons loading-icon">sync</span>
+        <p>Loading score...</p>
+    </div>
+
+    <form *ngIf="!loading" (ngSubmit)="onSubmit()" #scoreForm="ngForm">
+
+        <div class="form-group">
+            <label for="match">Match <span class="required">*</span></label>
+            <select
+                id="match"
+                name="match"
+                [(ngModel)]="formData.match"
+                (change)="onMatchChange()"
+                required
+                [disabled]="isEditMode">
+                <option [ngValue]="null" disabled>Select a match</option>
+                <option *ngFor="let m of matches" [ngValue]="m.id">
+                    {{ m.team_a_detail && m.team_b_detail
+                        ? (m.team_a_detail.name + ' vs ' + m.team_b_detail.name)
+                        : m.game_title }}
+                    — {{ m.scheduled_date }}
+                </option>
+            </select>
+        </div>
+
+        <ng-container *ngIf="selectedMatch && isTeamMatch">
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="team_a_score">{{ selectedMatch.team_a_detail?.name }} Score <span class="required">*</span></label>
+                    <input
+                        type="number"
+                        id="team_a_score"
+                        name="team_a_score"
+                        min="0"
+                        [(ngModel)]="formData.team_a_score"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="team_b_score">{{ selectedMatch.team_b_detail?.name }} Score <span class="required">*</span></label>
+                    <input
+                        type="number"
+                        id="team_b_score"
+                        name="team_b_score"
+                        min="0"
+                        [(ngModel)]="formData.team_b_score"
+                        required>
+                </div>
+
+            </div>
+
+        </ng-container>
+
+        <ng-container *ngIf="selectedMatch && !isTeamMatch">
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="player">Player <span class="required">*</span></label>
+                    <select id="player" name="player" [(ngModel)]="formData.player" required>
+                        <option [ngValue]="null" disabled>Select a player</option>
+                        <option *ngFor="let u of users" [ngValue]="u.id">{{ u.name }}</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="player_score">Score <span class="required">*</span></label>
+                    <input
+                        type="number"
+                        id="player_score"
+                        name="player_score"
+                        min="0"
+                        [(ngModel)]="formData.player_score"
+                        required>
+                </div>
+
+            </div>
+
+        </ng-container>
+
+        <div class="form-actions">
+            <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
+            <button type="submit" class="save-btn" [disabled]="saving || !selectedMatch">
+                <span class="material-icons" *ngIf="saving">sync</span>
+                {{ saving ? 'Saving...' : (isEditMode ? 'Update Score' : 'Record Score') }}
+            </button>
+        </div>
+
+    </form>
+
+</div>

@@ -1,0 +1,52 @@
+<div class="page-header">
+    <div class="page-title-section">
+        <div class="page-icon">
+            <span class="material-icons">{{ isEditMode ? 'edit' : 'person_add' }}</span>
+        </div>
+        <div class="page-title-content">
+            <h1>{{ isEditMode ? 'Edit Team Member' : 'Add Team Member' }}</h1>
+            <p>{{ isEditMode ? 'Update the team assignment for this member.' : 'Assign a registered user to a team.' }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="form-card">
+
+    <div class="loading-state" *ngIf="loading">
+        <span class="material-icons loading-icon">sync</span>
+        <p>Loading member...</p>
+    </div>
+
+    <form *ngIf="!loading" (ngSubmit)="onSubmit()" #memberForm="ngForm">
+
+        <div class="form-group">
+            <label for="team">Team <span class="required">*</span></label>
+            <select id="team" name="team" [(ngModel)]="formData.team" required>
+                <option [ngValue]="null" disabled>Select a team</option>
+                <option *ngFor="let t of teams" [ngValue]="t.id">
+                    {{ t.name }} ({{ t.game_title }})
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="user">Member <span class="required">*</span></label>
+            <select id="user" name="user" [(ngModel)]="formData.user" required>
+                <option [ngValue]="null" disabled>Select a registered user</option>
+                <option *ngFor="let u of users" [ngValue]="u.id">
+                    {{ u.name }} — {{ u.email }}
+                </option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
+            <button type="submit" class="save-btn" [disabled]="saving">
+                <span class="material-icons" *ngIf="saving">sync</span>
+                {{ saving ? 'Saving...' : (isEditMode ? 'Update Member' : 'Add Member') }}
+            </button>
+        </div>
+
+    </form>
+
+</div>

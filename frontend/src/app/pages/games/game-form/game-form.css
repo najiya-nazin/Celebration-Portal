@@ -1,0 +1,909 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.page-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 16px;
+
+}
+
+
+.page-title-section {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+
+.page-title-content h1 {
+
+    margin: 0;
+
+    color: #064e3b;
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.6px;
+
+}
+
+
+.page-title-content p {
+
+    margin: 5px 0 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+}
+
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+
+.back-btn {
+
+    width: 48px;
+
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid #dce7e1;
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    color: #087f5b;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, .04);
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+
+}
+
+
+.back-btn:hover {
+
+    background: #ecfdf5;
+
+    border-color: #b7dcca;
+
+    transform: translateX(-2px);
+
+}
+
+
+.back-btn .material-icons {
+
+    font-size: 28px;
+
+}
+
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+.loading-state {
+
+    min-height: 250px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    color: var(--text-muted);
+
+}
+
+
+.loading-icon {
+
+    font-size: 28px;
+
+    color: var(--primary);
+
+    animation: gfSpin 1s linear infinite;
+
+}
+
+
+@keyframes gfSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =====================================================
+   MAIN FORM CARD
+===================================================== */
+
+.form-card {
+
+    width: 100%;
+
+    max-width: 1350px;
+
+    background: var(--card, #ffffff);
+
+    border: 1px solid var(--card-border, #e1ebe6);
+
+    border-radius: 22px;
+
+    padding: 32px 38px;
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, .05);
+
+    box-sizing: border-box;
+
+    display: block;
+
+}
+
+
+/* =====================================================
+   FORM CARD HEADER
+===================================================== */
+
+.form-card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.form-card-icon {
+
+    width: 54px;
+
+    height: 54px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background: #e8f7ef;
+
+    color: #087f5b;
+
+}
+
+
+.form-card-icon .material-icons {
+
+    font-size: 28px;
+
+}
+
+
+.form-card-header h2 {
+
+    margin: 0;
+
+    color: #073b2c;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+}
+
+
+.form-card-header p {
+
+    margin: 5px 0 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+}
+
+
+/* =====================================================
+   DIVIDER
+===================================================== */
+
+.form-divider {
+
+    width: 100%;
+
+    height: 1px;
+
+    background: #e7eeeb;
+
+    margin-bottom: 26px;
+
+}
+
+
+/* =====================================================
+   FORM GROUP
+===================================================== */
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.form-group.full-width {
+
+    width: 100%;
+
+}
+
+
+.form-group label {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #073b2c;
+
+}
+
+
+.form-group label > span:not(.optional) {
+
+    color: #dc2626;
+
+}
+
+
+.optional {
+
+    color: #94a3b8;
+
+    font-weight: 400;
+
+}
+
+
+/* =====================================================
+   FORM ROW
+===================================================== */
+
+.form-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 24px;
+
+    width: 100%;
+
+}
+
+
+/* =====================================================
+   INPUT / SELECT / TEXTAREA
+===================================================== */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d5e1dc;
+
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    color: #16352b;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.form-group input,
+.form-group select {
+
+    height: 46px;
+
+    padding: 0 16px;
+
+}
+
+
+.form-group textarea {
+
+    height: 80px;
+
+    padding: 14px 16px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+
+}
+
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+
+    color: #9aa9b5;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    border-color: #087f5b;
+
+    box-shadow:
+        0 0 0 3px rgba(8, 127, 91, .08);
+
+}
+
+
+/* =====================================================
+   DATE / TIME
+===================================================== */
+
+.form-group input[type="date"],
+.form-group input[type="time"] {
+
+    color: #173f32;
+
+}
+
+
+.form-group input[type="date"]::-webkit-calendar-picker-indicator,
+.form-group input[type="time"]::-webkit-calendar-picker-indicator {
+
+    cursor: pointer;
+
+    opacity: .75;
+
+}
+
+
+/* =====================================================
+   IMAGE UPLOAD
+===================================================== */
+
+.image-upload-box {
+
+    position: relative;
+
+    width: 100%;
+
+}
+
+
+.upload-placeholder {
+
+    width: 100%;
+
+    height: 120px;
+
+    box-sizing: border-box;
+
+    border: 1.5px dashed #cadbd3;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    background: #ffffff;
+
+    cursor: pointer;
+
+    transition:
+        border-color .2s ease,
+        background .2s ease;
+
+}
+
+
+.upload-placeholder:hover {
+
+    border-color: #087f5b;
+
+    background: #f8fffb;
+
+}
+
+
+.upload-placeholder .upload-icon {
+
+    font-size: 30px;
+
+    color: #087f5b;
+
+}
+
+
+.upload-title {
+
+    color: #174437;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+.upload-placeholder small {
+
+    color: #94a3b8;
+
+    font-size: 12px;
+
+}
+
+
+/* =====================================================
+   IMAGE PREVIEW
+===================================================== */
+
+.image-preview {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 160px;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    background: #f8faf9;
+
+    border: 1px solid #dce7e1;
+
+}
+
+
+.image-preview img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+
+}
+
+
+.remove-image-btn {
+
+    position: absolute;
+
+    top: 10px;
+
+    right: 10px;
+
+    width: 32px;
+
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(15, 23, 42, .65);
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+}
+
+
+.remove-image-btn:hover {
+
+    background: #dc2626;
+
+}
+
+
+.remove-image-btn .material-icons {
+
+    font-size: 18px;
+
+}
+
+
+/* =====================================================
+   CHANGE IMAGE
+===================================================== */
+
+.change-image-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-top: 10px;
+
+    padding: 9px 16px;
+
+    border: 1px solid #d5e1dc;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #087f5b;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.change-image-btn:hover {
+
+    background: #ecfdf5;
+
+    border-color: #b7dcca;
+
+}
+
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+.error {
+
+    color: #dc2626;
+
+    font-size: 11.5px;
+
+    margin-top: 2px;
+
+}
+
+
+/* =====================================================
+   FORM FOOTER
+===================================================== */
+
+.form-footer {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 12px;
+
+    border-top: 1px solid #e5ebe8;
+
+    padding-top: 19px;
+
+    margin-top: 4px;
+
+}
+
+
+/* =====================================================
+   CANCEL BUTTON
+===================================================== */
+
+.cancel-btn {
+
+    height: 46px;
+
+    padding: 0 28px;
+
+    border: 1px solid #d7e2dd;
+
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    color: #334155;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all .2s ease;
+
+}
+
+
+.cancel-btn:hover {
+
+    background: #f8faf9;
+
+    border-color: #b8c9c1;
+
+}
+
+
+/* =====================================================
+   SUBMIT BUTTON
+===================================================== */
+
+.submit-btn {
+
+    height: 46px;
+
+    padding: 0 28px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background: #087f5b;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    cursor: pointer;
+
+    transition: all .2s ease;
+
+}
+
+
+.submit-btn:hover:not(:disabled) {
+
+    background: #066b4c;
+
+    transform: translateY(-1px);
+
+}
+
+
+.submit-btn:disabled {
+
+    background: #8bb8a7;
+
+    cursor: not-allowed;
+
+    opacity: .85;
+
+}
+
+
+.submit-btn .material-icons {
+
+    font-size: 19px;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .form-card {
+
+        padding: 28px;
+
+    }
+
+    .form-row {
+
+        grid-template-columns: 1fr;
+
+        gap: 0;
+
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .page-header {
+
+        gap: 12px;
+
+    }
+
+    .page-title-content h1 {
+
+        font-size: 27px;
+
+    }
+
+    .page-title-content p {
+
+        font-size: 14px;
+
+    }
+
+    .form-card {
+
+        padding: 22px;
+
+        border-radius: 17px;
+
+    }
+
+    .form-card-header h2 {
+
+        font-size: 21px;
+
+    }
+
+    .form-footer {
+
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+    }
+
+    .submit-btn,
+    .cancel-btn {
+
+        width: 100%;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .back-btn {
+
+        width: 46px;
+
+        height: 46px;
+
+    }
+
+    .back-btn .material-icons {
+
+        font-size: 24px;
+
+    }
+
+    .form-card {
+
+        padding: 18px;
+
+    }
+
+    .form-card-header {
+
+        gap: 11px;
+
+    }
+
+    .form-card-icon {
+
+        width: 46px;
+
+        height: 46px;
+
+    }
+
+}

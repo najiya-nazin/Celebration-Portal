@@ -1,0 +1,209 @@
+<div class="page-header">
+
+    <div class="page-title-section">
+        <div class="page-icon">
+            <span class="material-icons">badge</span>
+        </div>
+        <div class="page-title-content">
+            <button *ngIf="lockedTeamName" type="button" class="back-link" (click)="backToTeam()">
+                <span class="material-icons">arrow_back</span>
+                Back to {{ lockedTeamName }}
+            </button>
+            <h1>{{ lockedTeamName ? lockedTeamName + ' — Roster' : 'Team Members' }}</h1>
+            <p>{{ lockedTeamName ? 'Members registered under this team.' : 'Manage members belonging to registered teams.' }}</p>
+        </div>
+    </div>
+
+    <button class="add-btn" type="button" (click)="addMember()">
+        <span class="material-icons">person_add</span>
+        Add Member
+    </button>
+
+</div>
+
+
+<div class="statistics-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon total">
+            <span class="material-icons">groups</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Total Members</span>
+            <strong>{{ totalMembers }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon members">
+            <span class="material-icons">shield</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Teams Represented (this page)</span>
+            <strong>{{ totalTeamsRepresented }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon games">
+            <span class="material-icons">sports_esports</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Total Teams Available</span>
+            <strong>{{ teams.length }}</strong>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="teams-card">
+
+    <div class="filter-bar">
+
+        <select class="filter-select" [(ngModel)]="teamFilter" (change)="onFilterChange()">
+            <option value="all">All Teams</option>
+            <option *ngFor="let t of teams" [value]="t.id">{{ t.name }}</option>
+        </select>
+
+        <div class="search-box">
+            <span class="material-icons">search</span>
+            <input
+                type="text"
+                [(ngModel)]="searchText"
+                (input)="onSearchInput()"
+                placeholder="Search members...">
+        </div>
+
+        <button
+            type="button"
+            class="clear-btn"
+            *ngIf="searchText || teamFilter !== 'all'"
+            (click)="clearFilters()">
+            <span class="material-icons">close</span>
+            Clear
+        </button>
+
+    </div>
+
+
+    <div class="loading-state" *ngIf="loading">
+        <span class="material-icons loading-icon">sync</span>
+        <p>Loading members...</p>
+    </div>
+
+
+    <div class="empty-state" *ngIf="!loading && members.length === 0">
+        <div class="empty-icon">
+            <span class="material-icons">badge</span>
+        </div>
+        <h3>No members found</h3>
+        <p>Try changing your search or filters.</p>
+
+        <button
+            type="button"
+            class="empty-add-btn"
+            *ngIf="!searchText && teamFilter === 'all'"
+            (click)="addMember()">
+            <span class="material-icons">person_add</span>
+            Add Member
+        </button>
+    </div>
+
+
+    <div class="table-wrapper" *ngIf="!loading && members.length > 0">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Member</th>
+                    <th>Team</th>
+                    <th>Game</th>
+                    <th>Joined On</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let member of members">
+
+                    <td>
+                        <div class="captain-info">
+                            <div class="captain-avatar">{{ member.user_detail?.name?.charAt(0) }}</div>
+                            <div>
+                                <strong>{{ member.user_detail?.name }}</strong>
+                                <small>{{ member.user_detail?.email }}</small>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="team-name">{{ member.team_detail?.name }}</span>
+                    </td>
+
+                    <td>
+                        <span class="game-badge">{{ member.team_detail?.game_title }}</span>
+                    </td>
+
+                    <td>
+                        {{ member.joined_at | date:'mediumDate' }}
+                    </td>
+
+                    <td>
+                        <div class="actions">
+                            <button type="button" class="view-btn" (click)="viewMember(member.id)">
+                                <span class="material-icons">visibility</span>
+                                View
+                            </button>
+                            <button type="button" class="edit-btn" (click)="editMember(member.id)">
+                                <span class="material-icons">edit</span>
+                                Edit
+                            </button>
+                            <button type="button" class="delete-btn" (click)="deleteMember(member.id)">
+                                <span class="material-icons">delete_outline</span>
+                                Remove
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+
+
+        <div class="table-footer">
+
+            <div class="table-info">
+                Showing <strong>{{ members.length }}</strong> of <strong>{{ totalCount }}</strong> members
+            </div>
+
+            <div class="pagination" *ngIf="totalPages > 1">
+
+                <button type="button" class="page-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+                    <span class="material-icons">chevron_left</span>
+                    Previous
+                </button>
+
+                <div class="page-numbers">
+                    <button
+                        type="button"
+                        *ngFor="let page of pageNumbers"
+                        class="page-number"
+                        [class.active]="currentPage === page"
+                        (click)="goToPage(page)">
+                        {{ page }}
+                    </button>
+                </div>
+
+                <button type="button" class="page-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+                    Next
+                    <span class="material-icons">chevron_right</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

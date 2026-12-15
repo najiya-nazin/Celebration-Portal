@@ -1,0 +1,351 @@
+<div class="certificates-page">
+
+    <!-- Header -->
+
+    <div class="page-header">
+
+        <button
+            type="button"
+            class="back-button"
+            (click)="goBack()">
+
+            <span class="material-icons">
+                arrow_back
+            </span>
+
+        </button>
+
+
+        <div class="header-content">
+
+            <h1>My Certificates</h1>
+
+            <p>
+                View and download your Onam celebration certificates
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Loading -->
+
+    <div
+        class="loading-state"
+        *ngIf="loading">
+
+        <span class="material-icons loading-icon">
+            sync
+        </span>
+
+        <p>
+            Loading your certificates...
+        </p>
+
+    </div>
+
+
+    <!-- Error -->
+
+    <div
+        class="error-state"
+        *ngIf="!loading && errorMessage">
+
+        <span class="material-icons">
+            error_outline
+        </span>
+
+        <h3>
+            Unable to load certificates
+        </h3>
+
+        <p>
+            {{ errorMessage }}
+        </p>
+
+        <button
+            type="button"
+            class="retry-button"
+            (click)="loadCertificates()">
+
+            Try Again
+
+        </button>
+
+    </div>
+
+
+    <!-- Empty -->
+
+    <div
+        class="empty-state"
+        *ngIf="
+            !loading &&
+            !errorMessage &&
+            certificates.length === 0
+        ">
+
+        <div class="empty-icon">
+
+            <span class="material-icons">
+                workspace_premium
+            </span>
+
+        </div>
+
+        <h2>
+            No Certificates Yet
+        </h2>
+
+        <p>
+            Your certificates will appear here once they are issued.
+        </p>
+
+        <button
+            type="button"
+            class="browse-button"
+            (click)="router.navigate(['/user/events'])">
+
+            Browse Events
+
+        </button>
+
+    </div>
+
+
+    <!-- Certificates -->
+
+    <div
+        class="certificate-grid"
+        *ngIf="
+            !loading &&
+            !errorMessage &&
+            certificates.length > 0
+        ">
+
+        <div
+            class="certificate-card"
+            *ngFor="let certificate of certificates">
+
+
+            <!-- Certificate preview -->
+
+            <div class="certificate-preview">
+
+                <div
+                    class="certificate-icon"
+                    [ngClass]="
+                        getTypeClass(
+                            certificate.certificate_type
+                        )
+                    ">
+
+                    <span class="material-icons">
+
+                        {{
+                            getCertificateIcon(
+                                certificate.certificate_type
+                            )
+                        }}
+
+                    </span>
+
+                </div>
+
+
+                <div class="certificate-watermark">
+
+                    ONAM
+
+                </div>
+
+
+                <div class="preview-title">
+
+                    <span>
+                        ONAM CELEBRATION
+                    </span>
+
+                    <strong>
+                        Certificate
+                    </strong>
+
+                </div>
+
+
+                <div class="preview-recipient">
+
+                    Awarded to
+
+                    <strong>
+                        {{ certificate.user_name }}
+                    </strong>
+
+                </div>
+
+
+                <div class="preview-game">
+
+                    For
+
+                    <strong>
+                        {{ certificate.game_title }}
+                    </strong>
+
+                </div>
+
+
+                <div class="preview-footer">
+
+                    <span>
+                        {{ certificate.certificate_type }}
+                    </span>
+
+                    <span>
+                        {{
+                            certificate.issued_at
+                            | date:'MMM d, yyyy'
+                        }}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Details -->
+
+            <div class="certificate-content">
+
+                <div class="certificate-heading">
+
+                    <div>
+
+                        <span
+                            class="certificate-type"
+                            [ngClass]="
+                                getTypeClass(
+                                    certificate.certificate_type
+                                )
+                            ">
+
+                            {{
+                                certificate.certificate_type
+                            }}
+
+                        </span>
+
+                        <h3>
+                            {{ certificate.game_title }}
+                        </h3>
+
+                    </div>
+
+
+                    <span class="material-icons award-icon">
+
+                        {{
+                            getCertificateIcon(
+                                certificate.certificate_type
+                            )
+                        }}
+
+                    </span>
+
+                </div>
+
+
+                <div class="certificate-meta">
+
+                    <div class="meta-item">
+
+                        <span class="material-icons">
+                            event
+                        </span>
+
+                        <div>
+
+                            <small>
+                                Issued On
+                            </small>
+
+                            <strong>
+                                {{
+                                    certificate.issued_at
+                                    | date:'MMMM d, yyyy'
+                                }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="meta-item"
+                        *ngIf="certificate.issued_by_name">
+
+                        <span class="material-icons">
+                            verified
+                        </span>
+
+                        <div>
+
+                            <small>
+                                Issued By
+                            </small>
+
+                            <strong>
+                                {{ certificate.issued_by_name }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Actions -->
+
+                <div class="certificate-actions">
+
+                    <button
+                        type="button"
+                        class="view-button"
+                        (click)="viewCertificate(certificate)"
+                        [disabled]="!certificate.certificate_file">
+
+                        <span class="material-icons">
+                            visibility
+                        </span>
+
+                        View Certificate
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="download-button"
+                        (click)="downloadCertificate(certificate)"
+                        [disabled]="!certificate.certificate_file">
+
+                        <span class="material-icons">
+                            download
+                        </span>
+
+                        Download
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

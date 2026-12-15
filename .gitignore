@@ -1,0 +1,12 @@
+# Angular / Node
+node_modules/
+dist/
+.angular/
+.env
+.env.*
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

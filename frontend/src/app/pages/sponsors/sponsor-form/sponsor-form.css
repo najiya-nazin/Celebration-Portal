@@ -1,0 +1,837 @@
+/* =====================================================
+   PAGE
+===================================================== */
+
+.sponsor-page {
+    min-height: calc(100vh - 90px);
+    padding: 10px 10px 20px;
+    background: #f7f9f8;
+}
+
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.page-header {
+    margin-bottom: 16px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.back-btn {
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid #dce6e1;
+    border-radius: 14px;
+
+    background: #ffffff;
+    color: #08764e;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+.back-btn:hover {
+    background: #08764e;
+    color: #ffffff;
+}
+
+.back-btn .material-icons {
+    font-size: 25px;
+}
+
+.page-header h1 {
+    margin: 0;
+
+    color: #003d2b;
+
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.page-header p {
+    margin: 7px 0 0;
+
+    color: #718096;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   MAIN CARD
+===================================================== */
+
+.sponsor-card {
+
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #e2ebe7;
+
+    border-radius: 22px;
+
+    padding: 30px 36px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 10px 30px rgba(0, 64, 43, .06);
+}
+
+
+/* =====================================================
+   FORM HEADING
+===================================================== */
+
+.form-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+}
+
+.heading-icon {
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 15px;
+
+    background: #e6f6ee;
+
+    color: #08764e;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.heading-icon .material-icons {
+    font-size: 27px;
+}
+
+.form-heading h2 {
+
+    margin: 0;
+
+    color: #003d2b;
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+}
+
+.form-heading p {
+
+    margin: 3px 0 0;
+
+    color: #7b8b85;
+
+    font-size: 12px;
+
+}
+
+.heading-divider {
+
+    height: 1px;
+
+    background: #edf1ef;
+
+    margin: 24px 0 26px;
+
+}
+
+
+/* =====================================================
+   FORM ROW
+===================================================== */
+
+.form-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 22px;
+
+}
+
+
+/* =====================================================
+   FORM GROUP
+===================================================== */
+
+.form-group {
+
+    position: relative;
+
+    margin-bottom: 16px;
+
+}
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #163e32;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+.form-group label span {
+
+    color: #ef4444;
+
+}
+
+
+/* =====================================================
+   INPUTS
+===================================================== */
+
+.form-group input[type="text"],
+.form-group input[type="url"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d8e2de;
+
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    color: #173b31;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: .2s ease;
+
+}
+
+.form-group input[type="text"],
+.form-group input[type="url"],
+.form-group input[type="number"],
+.form-group select {
+
+    height: 40px;
+
+    padding: 0 12px;
+
+}
+
+.form-group textarea {
+
+    min-height: 100px;
+
+    padding: 11px 12px;
+
+    resize: vertical;
+
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    border-color: #08764e;
+
+    box-shadow:
+        0 0 0 3px rgba(8, 118, 78, .08);
+
+}
+
+
+/* =====================================================
+   INPUT WITH ICON
+===================================================== */
+
+.input-wrapper {
+
+    position: relative;
+
+}
+
+.input-wrapper .material-icons {
+
+    position: absolute;
+
+    left: 12px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #83938d;
+
+    font-size: 17px;
+
+    pointer-events: none;
+
+}
+
+.input-wrapper input {
+
+    padding-left: 42px !important;
+
+}
+
+
+/* =====================================================
+   DESCRIPTION + ACTIVE CARD
+===================================================== */
+
+.description-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 24px;
+
+    align-items: start;
+
+}
+
+.description-row .form-group {
+
+    margin-bottom: 14px;
+
+}
+
+
+/* =====================================================
+   CHARACTER COUNT
+===================================================== */
+
+.character-count {
+
+    text-align: right;
+
+    margin-top: -25px;
+
+    padding-right: 12px;
+
+    position: relative;
+
+    color: #94a3a0;
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   ACTIVE SPONSOR CARD
+===================================================== */
+
+.active-card {
+
+    min-height: 114px;
+
+    margin-top: 25px;
+
+    padding: 18px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #dce8e2;
+
+    border-radius: 13px;
+
+    background: #f8fcfa;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+}
+
+.active-card-content {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+}
+
+.active-icon {
+
+    width: 43px;
+
+    height: 43px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #fff5d9;
+
+    color: #c99b18;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.active-icon .material-icons {
+
+    font-size: 22px;
+
+}
+
+.active-card strong {
+
+    display: block;
+
+    color: #173f32;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+.active-card p {
+
+    margin: 5px 0 0;
+
+    color: #84918d;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+}
+
+
+/* =====================================================
+   TOGGLE
+===================================================== */
+
+.toggle {
+
+    position: relative;
+
+    width: 52px;
+
+    height: 30px;
+
+    flex-shrink: 0;
+
+    cursor: pointer;
+
+}
+
+.toggle input {
+
+    opacity: 0;
+
+    width: 0;
+
+    height: 0;
+
+}
+
+.slider {
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 30px;
+
+    background: #cbd5d1;
+
+    transition: .25s;
+
+}
+
+.slider::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 24px;
+
+    height: 24px;
+
+    left: 3px;
+
+    top: 3px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,.15);
+
+    transition: .25s;
+
+}
+
+.toggle input:checked + .slider {
+
+    background: #08764e;
+
+}
+
+.toggle input:checked + .slider::before {
+
+    transform: translateX(22px);
+
+}
+
+
+/* =====================================================
+   MEDIA ROW
+===================================================== */
+
+.media-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 24px;
+
+}
+
+
+/* =====================================================
+   UPLOAD BOX
+===================================================== */
+
+.upload-box {
+
+    border: 1.5px dashed #bcd3c8;
+
+    border-radius: 11px;
+
+    background: #fbfdfc;
+
+    overflow: hidden;
+
+    transition: .2s ease;
+
+}
+
+.upload-box:hover {
+
+    border-color: #08764e;
+
+    background: #f7fcf9;
+
+}
+
+.upload-box input[type="file"] {
+
+    display: none;
+
+}
+
+.upload-content {
+
+    min-height: 75px;
+
+    padding: 12px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    text-align: center;
+
+}
+
+.upload-icon {
+
+    width: 34px;
+
+    height: 34px;
+
+    margin-bottom: 4px;
+
+    border-radius: 50%;
+
+    background: #e5f5ed;
+
+    color: #08764e;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.upload-icon .material-icons {
+
+    font-size: 21px;
+
+}
+
+.upload-content strong {
+
+    color: #315348;
+
+    font-size: 12px;
+
+}
+
+.upload-content small {
+
+    margin-top: 3px;
+
+    color: #9aa6a1;
+
+    font-size: 10px;
+
+}
+
+
+/* =====================================================
+   PREVIEW
+===================================================== */
+
+.preview {
+
+    margin: 5px 0 20px;
+
+}
+
+.preview img {
+
+    width: 110px;
+
+    height: 110px;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+
+    border: 1px solid #dce8e2;
+
+    padding: 6px;
+
+    background: #ffffff;
+
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.button-group {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    padding-top: 18px;
+
+    margin-top: 2px;
+
+    border-top: 1px solid #edf1ef;
+
+}
+
+.save-btn,
+.cancel-btn {
+
+    height: 44px;
+
+    padding: 0 23px;
+
+    border-radius: 11px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+}
+
+.save-btn {
+
+    border: none;
+
+    background: #08764e;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 7px 18px rgba(8, 118, 78, .16);
+
+}
+
+.save-btn:hover:not(:disabled) {
+
+    background: #05623f;
+
+    transform: translateY(-1px);
+
+}
+
+.save-btn:disabled {
+
+    opacity: .6;
+
+    cursor: not-allowed;
+
+}
+
+.save-btn .material-icons {
+
+    font-size: 19px;
+
+}
+
+.cancel-btn {
+
+    border: 1px solid #dce5e1;
+
+    background: #ffffff;
+
+    color: #52635d;
+
+}
+
+.cancel-btn:hover {
+
+    background: #f4f7f5;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .form-row,
+    .description-row,
+    .media-row {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .active-card {
+
+        margin-top: 0;
+
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .sponsor-page {
+
+        padding: 20px 16px 40px;
+
+    }
+
+    .sponsor-card {
+
+        padding: 22px 18px;
+
+        border-radius: 16px;
+
+    }
+
+    .page-header h1 {
+
+        font-size: 25px;
+
+    }
+
+    .form-heading h2 {
+
+        font-size: 18px;
+
+    }
+
+    .button-group {
+
+        flex-direction: column-reverse;
+
+    }
+
+    .save-btn,
+    .cancel-btn {
+
+        width: 100%;
+
+    }
+
+}

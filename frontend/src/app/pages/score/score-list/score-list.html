@@ -1,0 +1,218 @@
+<div class="page-header">
+
+    <div class="page-title-section">
+        <div class="page-icon">
+            <span class="material-icons">scoreboard</span>
+        </div>
+        <div class="page-title-content">
+            <h1>Scores</h1>
+            <p>Manage recorded match results.</p>
+        </div>
+    </div>
+
+    <button class="add-btn" type="button" (click)="addScore()">
+        <span class="material-icons">add</span>
+        Record Score
+    </button>
+
+</div>
+
+
+<div class="statistics-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon total">
+            <span class="material-icons">scoreboard</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Total Scores</span>
+            <strong>{{ totalScores }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon team">
+            <span class="material-icons">groups</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Team Results (this page)</span>
+            <strong>{{ teamScoreCount }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon individual">
+            <span class="material-icons">person</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Individual Results (this page)</span>
+            <strong>{{ individualScoreCount }}</strong>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="teams-card">
+
+    <div class="filter-bar">
+
+        <select class="filter-select" [(ngModel)]="gameFilter" (change)="onFilterChange()">
+            <option value="all">All Games</option>
+            <option *ngFor="let g of games" [value]="g.id">{{ g.title }}</option>
+        </select>
+
+        <div class="search-box">
+            <span class="material-icons">search</span>
+            <input
+                type="text"
+                [(ngModel)]="searchText"
+                (input)="onSearchInput()"
+                placeholder="Search scores...">
+        </div>
+
+        <button
+            type="button"
+            class="clear-btn"
+            *ngIf="searchText || gameFilter !== 'all'"
+            (click)="clearFilters()">
+            <span class="material-icons">close</span>
+            Clear
+        </button>
+
+    </div>
+
+
+    <div class="loading-state" *ngIf="loading">
+        <span class="material-icons loading-icon">sync</span>
+        <p>Loading scores...</p>
+    </div>
+
+
+    <div class="empty-state" *ngIf="!loading && scores.length === 0">
+        <div class="empty-icon">
+            <span class="material-icons">scoreboard</span>
+        </div>
+        <h3>No scores found</h3>
+        <p>Try changing your search or filters.</p>
+
+        <button
+            type="button"
+            class="empty-add-btn"
+            *ngIf="!searchText && gameFilter === 'all'"
+            (click)="addScore()">
+            <span class="material-icons">add</span>
+            Record Score
+        </button>
+    </div>
+
+
+    <div class="table-wrapper" *ngIf="!loading && scores.length > 0">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Match</th>
+                    <th>Result</th>
+                    <!-- <th>Recorded By</th> -->
+                    <th>Recorded On</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let score of scores">
+
+                    <td>
+                        <span
+                            class="match-title"
+                            *ngIf="score.match_detail?.team_a_detail && score.match_detail?.team_b_detail">
+                            {{ score.match_detail?.team_a_detail?.name }}
+                            <span class="vs">vs</span>
+                            {{ score.match_detail?.team_b_detail?.name }}
+                        </span>
+                        <span
+                            class="match-title"
+                            *ngIf="!score.match_detail?.team_a_detail || !score.match_detail?.team_b_detail">
+                            {{ score.match_detail?.game_title }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="result-badge" *ngIf="score.team_a_score !== null && score.team_b_score !== null">
+                            {{ score.team_a_score }} - {{ score.team_b_score }}
+                        </span>
+                        <span class="result-badge" *ngIf="score.player_score !== null">
+                            {{ score.player_detail?.name }}: {{ score.player_score }}
+                        </span>
+                    </td>
+
+                    <!-- <td>{{ score.recorded_by_detail?.name || '—' }}</td> -->
+
+                    <td>
+                        <div class="date-info">
+                            <span class="material-icons">calendar_today</span>
+                            <div>
+                                <small>{{ score.recorded_at | date:'medium' }}</small>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="actions">
+                            <button type="button" class="view-btn" (click)="viewScore(score.id)">
+                                <span class="material-icons">visibility</span>
+                                View
+                            </button>
+                            <button type="button" class="edit-btn" (click)="editScore(score.id)">
+                                <span class="material-icons">edit</span>
+                                Edit
+                            </button>
+                            <button type="button" class="delete-btn" (click)="deleteScore(score.id)">
+                                <span class="material-icons">delete_outline</span>
+                                Delete
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+
+
+        <div class="table-footer">
+
+            <div class="table-info">
+                Showing <strong>{{ scores.length }}</strong> of <strong>{{ totalCount }}</strong> scores
+            </div>
+
+            <div class="pagination" *ngIf="totalPages > 1">
+
+                <button type="button" class="page-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+                    <span class="material-icons">chevron_left</span>
+                    Previous
+                </button>
+
+                <div class="page-numbers">
+                    <button
+                        type="button"
+                        *ngFor="let page of pageNumbers"
+                        class="page-number"
+                        [class.active]="currentPage === page"
+                        (click)="goToPage(page)">
+                        {{ page }}
+                    </button>
+                </div>
+
+                <button type="button" class="page-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+                    Next
+                    <span class="material-icons">chevron_right</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,81 @@
+@import "./app/shared/styles/auth.css";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html,
+body {
+    height: 100%;
+    background: var(--background);
+    color: var(--text);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* ==========================================
+   THEME COLORS — LIGHT (default)
+========================================== */
+
+:root {
+    --primary: #0B4F2F;
+    --primary-light: #146C43;
+    --gold: #D4AF37;
+    --gold-light: #F4D35E;
+
+    --white: #FFFFFF;
+    --background: #F7F8FA;
+    --card: #FFFFFF;
+    --card-border: #F0F2F1;
+
+    --text: #1F2937;
+    --text-heading: #14251C;
+    --text-light: #6B7280;
+    --text-muted: #9CA3AF;
+
+    --row-border: #F5F6F5;
+    --input-border: #D1D5DB;
+
+    --status-upcoming: #16A34A;
+    --status-ongoing: #F59E0B;
+    --status-completed: #2563EB;
+    --status-cancelled: #DC2626;
+
+    --icon-green-bg: #E7F5EC;
+    --icon-orange-bg: #FDF0E1;
+    --icon-purple-bg: #F1EBFB;
+    --icon-blue-bg: #E7F0FE;
+
+    --icon-purple: #7C3AED;
+    --icon-blue: #2563EB;
+}
+
+/* ==========================================
+   THEME COLORS — DARK
+========================================== */
+
+body.dark-theme {
+    --background: #0F1512;
+    --card: #16201B;
+    --card-border: #253128;
+
+    --text: #E5E9E6;
+    --text-heading: #F1F5F2;
+    --text-light: #9CA3AF;
+    --text-muted: #6B7280;
+
+    --row-border: #1F2A22;
+    --input-border: #253128;
+
+    --icon-green-bg: rgba(11,79,47,.35);
+    --icon-orange-bg: rgba(217,119,6,.2);
+    --icon-purple-bg: rgba(124,58,237,.2);
+    --icon-blue-bg: rgba(37,99,235,.2);
+}
+
+body.dark-theme ::-webkit-scrollbar-track {
+    background: var(--background);
+}

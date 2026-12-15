@@ -1,0 +1,31 @@
+/* Main Layout */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--background);
+}
+
+/* Right Side */
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    transition: margin-left 0.25s ease, width 0.25s ease, background 0.25s ease;
+}
+
+.main-content.collapsed {
+    margin-left: 74px;
+    width: calc(100% - 74px);
+}
+
+/* Page Content */
+.page-content {
+    flex: 1;
+    padding: 15px 20px;
+    background: var(--background);
+    overflow: auto;
+    width: 100%;
+}

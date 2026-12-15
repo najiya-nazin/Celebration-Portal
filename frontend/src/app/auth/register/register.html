@@ -1,0 +1,225 @@
+<div class="register-page">
+
+    <!-- Background -->
+
+    <div class="overlay"></div>
+
+    <div class="particles">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+    <div class="grid"></div>
+
+    <!-- Register Card -->
+
+    <div class="register-card">
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+
+            Join the Onam Celebration Portal
+
+        </p>
+
+        <form
+            [formGroup]="registerForm"
+            (ngSubmit)="onSubmit()">
+
+            <!-- Row -->
+
+            <div class="row">
+
+                <div class="input-group">
+
+                    <label>First Name</label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            placeholder="First Name"
+                            formControlName="first_name">
+
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Last Name</label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            placeholder="Last Name"
+                            formControlName="last_name">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Email -->
+
+            <div class="input-group">
+
+                <label>Email Address</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        placeholder="Enter Email"
+                        formControlName="email">
+
+                </div>
+
+            </div>
+
+            <!-- Phone -->
+
+            <div class="input-group">
+
+                <label>Phone Number</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <input
+                        type="text"
+                        placeholder="Phone Number"
+                        formControlName="phone_number">
+
+                </div>
+
+            </div>
+
+            <!-- Password Row -->
+
+            <div class="row">
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            placeholder="Password"
+                            formControlName="password">
+
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Confirm Password</label>
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            placeholder="Confirm Password"
+                            formControlName="confirm_password">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Image Upload -->
+
+            <div class="input-group">
+
+                <label>Profile Image</label>
+
+                <div class="upload-box">
+
+                    <input
+                        type="file"
+                        accept="image/*"
+                        (change)="onImageSelected($event)">
+
+                </div>
+
+            </div>
+
+
+            <button
+    type="submit"
+    class="register-btn">
+
+    Create Account
+
+</button>
+
+
+        </form>
+
+        <div
+            class="success"
+            *ngIf="successMessage">
+
+            {{ successMessage }}
+
+        </div>
+
+        <div
+            class="error"
+            *ngIf="errorMessage">
+
+            {{ errorMessage }}
+
+        </div>
+
+        <div class="divider">
+
+            <span></span>
+
+            <p>OR</p>
+
+            <span></span>
+
+        </div>
+
+        <div class="register">
+
+            Already have an account?
+
+            <a routerLink="/login">
+
+                Login
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

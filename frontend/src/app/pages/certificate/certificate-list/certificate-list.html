@@ -1,0 +1,228 @@
+<div class="page-header">
+
+    <div class="page-title-section">
+        <div class="page-icon">
+            <span class="material-icons">workspace_premium</span>
+        </div>
+        <div class="page-title-content">
+            <h1>Certificates</h1>
+            <p>Issue and manage certificates for game participants.</p>
+        </div>
+    </div>
+
+    <button class="add-btn" type="button" (click)="addCertificate()">
+        <span class="material-icons">add</span>
+        Issue Certificate
+    </button>
+
+</div>
+
+
+<div class="statistics-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon total">
+            <span class="material-icons">workspace_premium</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Total Issued</span>
+            <strong>{{ totalCertificates }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon winner">
+            <span class="material-icons">emoji_events</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Winner</span>
+            <strong>{{ winnerCount }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon runner">
+            <span class="material-icons">military_tech</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Runner-up</span>
+            <strong>{{ runnerUpCount }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon participation">
+            <span class="material-icons">groups</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Participation</span>
+            <strong>{{ participationCount }}</strong>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="certificates-card">
+
+    <div class="filter-bar">
+
+        <select class="filter-select" [(ngModel)]="typeFilter" (change)="onFilterChange()">
+            <option value="all">All Types</option>
+            <option value="Winner">Winner</option>
+            <option value="Runner-up">Runner-up</option>
+            <option value="Participation">Participation</option>
+        </select>
+
+        <select class="filter-select" [(ngModel)]="gameFilter" (change)="onFilterChange()">
+            <option value="all">All Games</option>
+            <option *ngFor="let g of games" [value]="g.id">{{ g.title }}</option>
+        </select>
+
+        <div class="search-box">
+            <span class="material-icons">search</span>
+            <input
+                type="text"
+                [(ngModel)]="searchText"
+                (input)="onSearchInput()"
+                placeholder="Search by name, email or game...">
+        </div>
+
+        <button
+            type="button"
+            class="clear-btn"
+            *ngIf="searchText || typeFilter !== 'all' || gameFilter !== 'all'"
+            (click)="clearFilters()">
+            <span class="material-icons">close</span>
+            Clear
+        </button>
+
+    </div>
+
+
+    <div class="loading-state" *ngIf="loading">
+        <span class="material-icons loading-icon">sync</span>
+        <p>Loading certificates...</p>
+    </div>
+
+
+    <div class="empty-state" *ngIf="!loading && certificates.length === 0">
+        <div class="empty-icon">
+            <span class="material-icons">workspace_premium</span>
+        </div>
+        <h3>No certificates found</h3>
+        <p>Try changing your search or filters.</p>
+
+        <button
+            type="button"
+            class="empty-add-btn"
+            *ngIf="!searchText && typeFilter === 'all' && gameFilter === 'all'"
+            (click)="addCertificate()">
+            <span class="material-icons">add</span>
+            Issue Certificate
+        </button>
+    </div>
+
+
+    <div class="table-wrapper" *ngIf="!loading && certificates.length > 0">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Recipient</th>
+                    <th>Game</th>
+                    <th>Type</th>
+                    <th>Issued Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let cert of certificates">
+
+                    <td>
+                        <div class="user-info">
+                            <div class="user-avatar">{{ cert.user_name.charAt(0) }}</div>
+                            <div>
+                                <strong>{{ cert.user_name }}</strong>
+                                <small>{{ cert.user_email }}</small>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="game-badge">{{ cert.game_title }}</span>
+                    </td>
+
+                    <td>
+                        <span class="type-badge" [ngClass]="cert.certificate_type.toLowerCase().replace('-', '')">
+                            <span class="material-icons">{{ getTypeIcon(cert.certificate_type) }}</span>
+                            {{ cert.certificate_type }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="date-info">
+                            <span class="material-icons">calendar_today</span>
+                            {{ cert.issued_at | date:'MMM d, yyyy' }}
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="actions">
+                            <button type="button" class="view-btn" (click)="viewCertificate(cert.id)">
+                                <span class="material-icons">visibility</span>
+                                View
+                            </button>
+                            <button type="button" class="download-btn" (click)="downloadCertificate(cert)">
+                                <span class="material-icons">download</span>
+                                PDF
+                            </button>
+                            <button type="button" class="delete-btn" (click)="deleteCertificate(cert.id)">
+                                <span class="material-icons">delete_outline</span>
+                                Delete
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+
+
+        <div class="table-footer">
+
+            <div class="table-info">
+                Showing <strong>{{ certificates.length }}</strong> of <strong>{{ totalCount }}</strong> certificates
+            </div>
+
+            <div class="pagination" *ngIf="totalPages > 1">
+
+                <button type="button" class="page-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+                    <span class="material-icons">chevron_left</span>
+                    Previous
+                </button>
+
+                <div class="page-numbers">
+                    <button
+                        type="button"
+                        *ngFor="let page of pageNumbers"
+                        class="page-number"
+                        [class.active]="currentPage === page"
+                        (click)="goToPage(page)">
+                        {{ page }}
+                    </button>
+                </div>
+
+                <button type="button" class="page-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+                    Next
+                    <span class="material-icons">chevron_right</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

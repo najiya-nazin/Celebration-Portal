@@ -1,0 +1,88 @@
+<div class="page-header">
+
+    <button type="button" class="back-btn" (click)="cancel()">
+        <span class="material-icons">arrow_back</span>
+    </button>
+
+    <div class="page-title-content">
+        <h1>Issue Certificate</h1>
+        <p>Generate a new certificate for a participant</p>
+    </div>
+
+</div>
+
+
+<form class="form-card" [formGroup]="certForm" (ngSubmit)="submit()">
+
+    <div class="form-group full-width">
+        <label>Recipient</label>
+        <select formControlName="user">
+            <option value="" disabled>Select a user</option>
+            <option *ngFor="let u of users" [value]="u.id">{{ u.name }} ({{ u.email }})</option>
+        </select>
+        <small class="error" *ngIf="f['user'].touched && f['user'].errors?.['required']">
+            Please select a recipient.
+        </small>
+    </div>
+
+
+    <div class="form-group full-width">
+        <label>Game</label>
+        <select formControlName="game">
+            <option value="" disabled>Select a game</option>
+            <option *ngFor="let g of games" [value]="g.id">{{ g.title }}</option>
+        </select>
+        <small class="error" *ngIf="f['game'].touched && f['game'].errors?.['required']">
+            Please select a game.
+        </small>
+    </div>
+
+
+    <div class="form-group full-width">
+        <label>Certificate Type</label>
+
+        <div class="type-selector">
+
+            <label class="type-option" [class.selected]="certForm.value.certificate_type === 'Winner'">
+                <input type="radio" formControlName="certificate_type" value="Winner" hidden>
+                <span class="material-icons">emoji_events</span>
+                Winner
+            </label>
+
+            <label class="type-option" [class.selected]="certForm.value.certificate_type === 'Runner-up'">
+                <input type="radio" formControlName="certificate_type" value="Runner-up" hidden>
+                <span class="material-icons">military_tech</span>
+                Runner-up
+            </label>
+
+            <label class="type-option" [class.selected]="certForm.value.certificate_type === 'Participation'">
+                <input type="radio" formControlName="certificate_type" value="Participation" hidden>
+                <span class="material-icons">workspace_premium</span>
+                Participation
+            </label>
+
+        </div>
+
+    </div>
+
+
+    <div class="info-note">
+        <span class="material-icons">auto_awesome</span>
+        A professionally designed PDF certificate will be generated automatically upon submission.
+    </div>
+
+
+    <div class="button-group">
+
+        <button type="submit" class="submit-btn" [disabled]="submitting">
+            <span class="material-icons" *ngIf="!submitting">workspace_premium</span>
+            {{ submitting ? 'Generating Certificate...' : 'Issue Certificate' }}
+        </button>
+
+        <button type="button" class="cancel-btn" (click)="cancel()">
+            Cancel
+        </button>
+
+    </div>
+
+</form>

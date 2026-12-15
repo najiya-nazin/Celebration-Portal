@@ -1,0 +1,178 @@
+<div class="notifications-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1>Notifications</h1>
+    <p>Important reminders, schedule alerts, and celebration updates sent to you</p>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        (input)="onSearchChange()"
+        placeholder="Search notifications...">
+      <button
+        *ngIf="searchText"
+        type="button"
+        class="clear-search"
+        (click)="searchText = ''; onSearchChange()"
+        aria-label="Clear search">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <div class="filter-actions">
+      <div class="filter-pills">
+        <button
+          type="button"
+          class="pill"
+          [class.active]="readFilter === 'all'"
+          (click)="setFilter('all')">
+          All ({{ notifications.length }})
+        </button>
+        <button
+          type="button"
+          class="pill"
+          [class.active]="readFilter === 'unread'"
+          (click)="setFilter('unread')">
+          Unread ({{ unreadCount }})
+        </button>
+        <button
+          type="button"
+          class="pill"
+          [class.active]="readFilter === 'read'"
+          (click)="setFilter('read')">
+          Read ({{ readCount }})
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="mark-all-btn"
+        [disabled]="unreadCount === 0 || markingAll"
+        (click)="markAllAsRead()">
+        <span class="material-icons">done_all</span>
+        {{ markingAll ? 'Marking...' : 'Mark All Read' }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Loading -->
+  <div class="state-card" *ngIf="loading">
+    <span class="material-icons loading-icon">sync</span>
+    <p>Loading notifications...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="state-card" *ngIf="!loading && errorMessage">
+    <span class="material-icons state-icon error">error_outline</span>
+    <h3>Unable to load notifications</h3>
+    <p>{{ errorMessage }}</p>
+    <button type="button" class="action-btn" (click)="loadNotifications()">Try Again</button>
+  </div>
+
+  <!-- Empty -->
+  <div class="state-card" *ngIf="!loading && !errorMessage && filteredNotifications.length === 0">
+    <span class="material-icons state-icon">notifications_none</span>
+    <h3>No notifications found</h3>
+    <p *ngIf="searchText || readFilter !== 'all'">
+      Try clearing your search or switching filter tabs.
+    </p>
+    <p *ngIf="!searchText && readFilter === 'all'">
+      You have no notifications yet.
+    </p>
+    <button
+      *ngIf="searchText || readFilter !== 'all'"
+      type="button"
+      class="action-btn"
+      (click)="clearFilters()">
+      Reset Filters
+    </button>
+  </div>
+
+  <!-- List -->
+  <div class="notifications-list" *ngIf="!loading && !errorMessage && filteredNotifications.length > 0">
+
+    <article
+      class="notification-card"
+      [class.unread]="!item.is_read"
+      *ngFor="let item of pagedNotifications"
+      (click)="markAsRead(item)">
+
+      <div class="notif-icon" [ngClass]="getNotificationIconClass(item.title)">
+        <span class="material-icons">{{ getNotificationIcon(item.title) }}</span>
+      </div>
+
+      <div class="notif-body">
+        <div class="notif-top">
+          <div class="notif-badges">
+            <span class="new-badge" *ngIf="!item.is_read">New</span>
+            <span class="audience-badge">{{ getAudienceLabel(item.recipient) }}</span>
+          </div>
+
+          <span class="notif-date" *ngIf="item.created_at">
+            <span class="material-icons">schedule</span>
+            {{ item.created_at | date:'MMM d, y · h:mm a' }}
+          </span>
+        </div>
+
+        <h2>{{ item.title }}</h2>
+        <p class="notif-message">{{ item.message }}</p>
+
+        <div class="notif-footer">
+          <span class="sender" *ngIf="item.created_by_name">
+            <span class="material-icons">person_outline</span>
+            From {{ item.created_by_name }}
+          </span>
+
+          <button
+            *ngIf="!item.is_read"
+            type="button"
+            class="mark-read-btn"
+            (click)="markAsRead(item, $event)">
+            <span class="material-icons">check_circle_outline</span>
+            Mark as read
+          </button>
+
+          <span class="read-label" *ngIf="item.is_read">
+            <span class="material-icons">check_circle</span>
+            Read
+          </span>
+        </div>
+      </div>
+
+    </article>
+
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-bar" *ngIf="!loading && !errorMessage && filteredNotifications.length > 0 && totalPages > 1">
+    <button type="button" class="page-btn" [disabled]="currentPage === 1" (click)="previousPage()">
+      <span class="material-icons">chevron_left</span>
+      Previous
+    </button>
+
+    <div class="page-numbers">
+      <button
+        type="button"
+        *ngFor="let page of pageNumbers"
+        class="page-number"
+        [class.active]="currentPage === page"
+        (click)="goToPage(page)">
+        {{ page }}
+      </button>
+    </div>
+
+    <button type="button" class="page-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+      Next
+      <span class="material-icons">chevron_right</span>
+    </button>
+  </div>
+
+</div>

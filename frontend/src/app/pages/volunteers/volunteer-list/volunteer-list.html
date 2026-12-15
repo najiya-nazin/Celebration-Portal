@@ -1,0 +1,299 @@
+<!-- =====================================================
+     PAGE HEADER
+====================================================== -->
+
+<div class="page-header">
+
+    <div class="page-title-section">
+
+        <div class="page-icon">
+            <span class="material-icons">groups</span>
+        </div>
+
+        <div class="page-title-content">
+            <h1>Volunteer Applications</h1>
+            <p>Review and manage volunteer applications for the Onam Celebration Portal.</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     STATISTICS
+====================================================== -->
+
+<div class="statistics-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon total">
+            <span class="material-icons">groups</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Total Applications</span>
+            <strong>{{ totalCount_all }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon pending">
+            <span class="material-icons">hourglass_empty</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Pending</span>
+            <strong>{{ pendingCount }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon approved">
+            <span class="material-icons">check_circle</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Approved</span>
+            <strong>{{ approvedCount }}</strong>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon rejected">
+            <span class="material-icons">cancel</span>
+        </div>
+        <div class="stat-content">
+            <span class="stat-label">Rejected</span>
+            <strong>{{ rejectedCount }}</strong>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     VOLUNTEERS CARD
+====================================================== -->
+
+<div class="volunteers-card">
+
+    <!-- Filter bar -->
+
+    <div class="filter-bar">
+
+        <select
+            class="filter-select"
+            [(ngModel)]="selectedStatus"
+            (change)="onStatusChange()">
+
+            <option value="">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+
+        </select>
+
+        <div class="search-box">
+            <span class="material-icons">search</span>
+            <input
+                type="text"
+                [(ngModel)]="searchText"
+                (input)="onSearchInput()"
+                placeholder="Search by name, email or phone...">
+        </div>
+
+        <button
+            type="button"
+            class="clear-btn"
+            *ngIf="searchText || selectedStatus"
+            (click)="clearFilters()">
+            <span class="material-icons">close</span>
+            Clear
+        </button>
+
+    </div>
+
+
+    <!-- Loading -->
+
+    <div class="loading-state" *ngIf="loading">
+        <span class="material-icons loading-icon">sync</span>
+        <p>Loading volunteer applications...</p>
+    </div>
+
+
+    <!-- Empty -->
+
+    <div class="empty-state" *ngIf="!loading && volunteers.length === 0">
+        <div class="empty-icon">
+            <span class="material-icons">person_off</span>
+        </div>
+        <h3>No volunteer applications found</h3>
+        <p>Try changing your search or filters.</p>
+    </div>
+
+
+    <!-- Table -->
+
+    <div class="table-wrapper" *ngIf="!loading && volunteers.length > 0">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Volunteer</th>
+                    <th>Role</th>
+                    <th>Availability</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let volunteer of volunteers">
+
+                    <td>
+
+                        <div class="volunteer-info">
+
+                            <div class="avatar-wrapper">
+
+                                <img
+                                    *ngIf="volunteer.profile_image"
+                                    [src]="getProfileImage(volunteer.profile_image)"
+                                    [alt]="volunteer.user_name"
+                                    class="volunteer-avatar"
+                                    (error)="imageError($event)"
+                                />
+
+                                <div
+                                    class="volunteer-avatar avatar-fallback"
+                                    [style.background]="getAvatarColor(volunteer.user_name)"
+                                    [style.display]="volunteer.profile_image ? 'none' : 'flex'">
+
+                                    {{ getInitials(volunteer.user_name) }}
+
+                                </div>
+
+                            </div>
+
+                            <div class="volunteer-text">
+
+                                <h4>{{ volunteer.user_name }}</h4>
+                                <p>{{ volunteer.user_email }}</p>
+
+                                <span class="volunteer-phone" *ngIf="volunteer.phone">
+                                    <span class="material-icons">phone</span>
+                                    {{ volunteer.phone }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>
+                        <span class="role-badge">
+                            <span class="material-icons role-icon">
+                                {{ getRoleIcon(volunteer.role) }}
+                            </span>
+                            {{ volunteer.role }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="availability-info">
+                            <span class="material-icons">schedule</span>
+                            {{ volunteer.availability }}
+                        </div>
+                    </td>
+
+                    <td>
+                        <span
+                            class="status-badge"
+                            [ngClass]="{
+                              pending: volunteer.status === 'Pending',
+                              approved: volunteer.status === 'Approved',
+                              rejected: volunteer.status === 'Rejected'
+                            }">
+                            <span class="status-dot"></span>
+                            {{ volunteer.status }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <div
+                            class="actions"
+                            *ngIf="volunteer.status === 'Pending'; else noAction">
+
+                            <button type="button" class="approve-btn" (click)="approve(volunteer.id)">
+                                <span class="material-icons">check</span>
+                                Approve
+                            </button>
+
+                            <button type="button" class="reject-btn" (click)="reject(volunteer.id)">
+                                <span class="material-icons">close</span>
+                                Reject
+                            </button>
+
+                        </div>
+
+                        <ng-template #noAction>
+                            <span class="no-action">No Action</span>
+                        </ng-template>
+
+                    </td>
+
+                </tr>
+            </tbody>
+        </table>
+
+
+        <!-- Footer -->
+
+        <div class="table-footer">
+
+    <div class="table-info">
+        Showing <strong>{{ volunteers.length }}</strong> of
+        <strong>{{ totalCount }}</strong> results
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+
+        <button
+            type="button"
+            class="page-btn previous-btn"
+            [disabled]="currentPage === 1"
+            (click)="previousPage()">
+            <span class="material-icons">chevron_left</span>
+            Previous
+        </button>
+
+        <div class="page-numbers">
+            <button
+                type="button"
+                *ngFor="let page of pageNumbers"
+                class="page-number"
+                [class.active]="currentPage === page"
+                (click)="goToPage(page)">
+                {{ page }}
+            </button>
+        </div>
+
+        <button
+            type="button"
+            class="page-btn next-btn"
+            [disabled]="currentPage === totalPages"
+            (click)="nextPage()">
+            Next
+            <span class="material-icons">chevron_right</span>
+        </button>
+
+    </div>
+
+</div>
+
+
+
+    </div>
+
+</div>

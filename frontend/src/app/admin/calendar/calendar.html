@@ -1,0 +1,640 @@
+<div class="calendar-page">
+
+    <!-- =====================================================
+         PAGE HEADER
+    ===================================================== -->
+
+    <div class="page-header">
+
+        <div class="page-title">
+
+            <div class="title-icon">
+                <span class="material-icons">
+                    calendar_month
+                </span>
+            </div>
+
+            <div>
+                <h1>Calendar</h1>
+
+                <p>
+                    View and manage your Onam celebration events.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="page-actions">
+
+            <button
+                class="nav-btn-small"
+                type="button"
+                (click)="previousMonth()">
+
+                <span class="material-icons">
+                    chevron_left
+                </span>
+
+            </button>
+
+            <button
+                class="nav-btn-small"
+                type="button"
+                (click)="nextMonth()">
+
+                <span class="material-icons">
+                    chevron_right
+                </span>
+
+            </button>
+
+
+            <button
+                class="today-btn"
+                type="button"
+                (click)="goToToday()">
+
+                <span class="material-icons">
+                    today
+                </span>
+
+                Today
+
+            </button>
+
+
+            <select
+                class="month-filter-select"
+                [(ngModel)]="selectedMonth"
+                (ngModelChange)="onMonthChange()">
+
+                <option
+                    *ngFor="let m of monthOptions"
+                    [ngValue]="m.value">
+
+                    {{ m.label }}
+
+                </option>
+
+            </select>
+
+
+
+                <a routerLink="/admin/events/add"
+                class="add-event-btn">
+
+                <span class="material-icons">
+                    add
+                </span>
+
+                Add Event
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MAIN CALENDAR LAYOUT
+    ===================================================== -->
+
+    <div class="calendar-layout">
+
+
+        <!-- =================================================
+             LEFT COLUMN: Calendar + Today's Schedule
+        ================================================= -->
+
+        <div class="calendar-main-column">
+
+            <section class="calendar-card">
+
+                <!-- Calendar Header -->
+
+                <div class="calendar-header">
+
+                    <div class="month-title">
+
+                        <h2>
+                            {{ monthName }} &nbsp; {{ year }}
+                        </h2>
+
+                        <!-- <span>
+                            Monthly Event Schedule
+                        </span> -->
+
+                    </div>
+
+                </div>
+
+
+                <!-- Week Header -->
+
+                <div class="week-header">
+
+                    <div *ngFor="let day of weekDays">
+                        {{ day }}
+                    </div>
+
+                </div>
+
+
+                <!-- Loading -->
+
+                <div
+                    class="calendar-loading"
+                    *ngIf="loadingMonthly">
+
+                    <span class="material-icons">
+                        sync
+                    </span>
+
+                    Loading events...
+
+                </div>
+
+
+                <!-- Calendar Grid -->
+
+                <div
+                    class="calendar-grid"
+                    *ngIf="!loadingMonthly">
+
+                    <div
+                        class="calendar-day"
+                        *ngFor="let day of days"
+
+                        [class.empty]="!day"
+
+                        [class.today]="isToday(day)"
+
+                        [class.selected]="day === selectedDay"
+
+                        (click)="selectDay(day)"
+                    >
+
+                        <ng-container *ngIf="day">
+
+                            <div class="day-top">
+
+                                <span class="day-number">
+                                    {{ day }}
+                                </span>
+
+
+                                <span
+                                    class="today-label"
+                                    *ngIf="isToday(day)">
+
+                                    TODAY
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Events -->
+
+                            <div class="day-events">
+
+                                <div
+                                    class="calendar-event"
+                                    *ngFor="
+                                        let event of getEvents(day).slice(0, 2)
+                                    "
+                                    [ngClass]="getEventClass(event)"
+                                >
+
+                                    <span class="event-dot"></span>
+
+                                    <span class="event-name">
+                                        {{ event.title }}
+                                    </span>
+
+                                </div>
+
+
+                                <div
+                                    class="more-events"
+                                    *ngIf="getEvents(day).length > 2">
+
+                                    +{{ getEvents(day).length - 2 }} more
+
+                                </div>
+
+                            </div>
+
+                        </ng-container>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Legend -->
+
+                <div class="calendar-footer">
+
+                    <div class="legend">
+
+                        <span>
+                            <i class="legend-dot green"></i>
+                            Cultural
+                        </span>
+
+                        <span>
+                            <i class="legend-dot orange"></i>
+                            Games
+                        </span>
+
+                        <span>
+                            <i class="legend-dot blue"></i>
+                            Food
+                        </span>
+
+                        <span>
+                            <i class="legend-dot purple"></i>
+                            Competition
+                        </span>
+
+                        <span>
+                            <i class="legend-dot gold"></i>
+                            Other
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- =================================================
+             RIGHT COLUMN: SIDEBAR (unchanged)
+        ================================================= -->
+
+        <aside class="calendar-sidebar">
+
+            <div class="side-card upcoming-card">
+
+                <div class="side-card-header">
+
+                    <div class="side-title">
+
+                        <div class="side-title-icon green-icon">
+
+                            <span class="material-icons">
+                                event_available
+                            </span>
+
+                        </div>
+
+                        <div>
+                            <h3>Upcoming Events</h3>
+
+                            <!-- <span class="side-subtitle">
+                                Next scheduled events
+                            </span> -->
+                        </div>
+
+                    </div>
+
+
+
+                       <a routerLink="/admin/events">
+
+                        View All
+
+                    </a>
+
+                </div>
+
+
+                <!-- Loading -->
+
+                <div
+                    class="side-loading"
+                    *ngIf="loadingUpcoming">
+
+                    <span class="material-icons spin-icon">
+                        sync
+                    </span>
+
+                    Loading...
+
+                </div>
+
+
+                <!-- Empty -->
+
+                <div
+                    class="side-empty"
+                    *ngIf="
+                        !loadingUpcoming &&
+                        upcomingEvents.length === 0
+                    ">
+
+                    <span class="material-icons">
+                        event_busy
+                    </span>
+
+                    <p>
+                        No upcoming events
+                    </p>
+
+                </div>
+
+
+                <!-- Events -->
+
+                <div
+                    class="upcoming-item"
+                    *ngFor="
+                        let event of upcomingEvents.slice(0, 3)
+                    "
+                >
+
+                    <div
+                        class="upcoming-icon"
+                        [ngClass]="getEventClass(event)"
+                    >
+
+                        <span class="material-icons">
+                            event
+                        </span>
+
+                    </div>
+
+
+                    <div class="upcoming-content">
+
+                        <h4>
+                            {{ event.title }}
+                        </h4>
+
+
+                        <div class="event-info">
+
+                            <span class="material-icons">
+                                calendar_today
+                            </span>
+
+                            {{ formatDate(event.date) }}
+
+                        </div>
+
+
+                        <div class="event-info">
+
+                            <span class="material-icons">
+                                schedule
+                            </span>
+
+                            {{ formatTime(event.start_time) }}
+
+                        </div>
+
+
+                        <div class="event-info">
+
+                            <span class="material-icons">
+                                location_on
+                            </span>
+
+                            {{ event.venue }}
+
+                        </div>
+
+
+                        <span class="status">
+                            {{ event.status }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SELECTED DAY
+            ================================================= -->
+
+            <div class="side-card selected-day-card">
+
+                <div class="side-title">
+
+                    <div class="side-title-icon gold-icon">
+
+                        <span class="material-icons">
+                            event_note
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Selected Day
+                        </h3>
+
+                        <!-- <span class="side-subtitle">
+                            Events for selected date
+                        </span> -->
+
+                    </div>
+
+                </div>
+
+
+                <!-- Selected Date -->
+
+                <div class="selected-date">
+
+                    <div>
+
+                        <span class="material-icons">
+                            calendar_today
+                        </span>
+
+                        <strong>
+                            {{ monthName }}
+                            {{ selectedDay }},
+                            {{ year }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Selected Events -->
+
+                <div
+                    class="selected-event"
+                    *ngFor="
+                        let event of getSelectedDayEvents()
+                    "
+                >
+
+                    <div
+                        class="selected-event-dot"
+                        [ngClass]="getEventClass(event)"
+                    ></div>
+
+
+                    <div class="selected-event-content">
+
+                        <strong>
+                            {{ event.title }}
+                        </strong>
+
+                        <span>
+                            {{ formatTime(event.start_time) }}
+                            –
+                            {{ formatTime(event.end_time) }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- No Events -->
+
+                <div
+                    class="no-selected-events"
+                    *ngIf="
+                        getSelectedDayEvents().length === 0
+                    "
+                >
+
+                    <span class="material-icons">
+                        event_busy
+                    </span>
+
+                    <p>
+                        No events scheduled
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 COMPACT STATISTICS
+            ================================================= -->
+
+            <div class="statistics-card">
+
+                <div class="statistics-header">
+
+                    <div>
+
+                        <h3>
+                            Calendar Statistics
+                        </h3>
+
+                        <span>
+                            {{ monthName }} overview
+                        </span>
+
+                    </div>
+
+                    <span class="material-icons">
+                        insights
+                    </span>
+
+                </div>
+
+
+                <div class="statistics-grid">
+
+
+                    <!-- Total -->
+
+                    <div class="stat-item">
+
+                        <div class="stat-icon green">
+
+                            <span class="material-icons">
+                                event
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            {{ monthlyEvents.length }}
+                        </strong>
+
+                        <span>
+                            Total
+                        </span>
+
+                    </div>
+
+
+                    <!-- This Month -->
+
+                    <div class="stat-item">
+
+                        <div class="stat-icon orange">
+
+                            <span class="material-icons">
+                                calendar_month
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            {{ monthlyEvents.length }}
+                        </strong>
+
+                        <span>
+                            This Month
+                        </span>
+
+                    </div>
+
+
+                    <!-- Upcoming -->
+
+                    <div class="stat-item">
+
+                        <div class="stat-icon purple">
+
+                            <span class="material-icons">
+                                event_available
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            {{ upcomingEvents.length }}
+                        </strong>
+
+                        <span>
+                            Upcoming
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </aside>
+
+    </div>
+
+</div>

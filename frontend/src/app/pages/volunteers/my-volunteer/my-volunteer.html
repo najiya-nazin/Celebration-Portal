@@ -1,0 +1,68 @@
+<div class="container">
+
+    <h2>My Volunteer Application</h2>
+
+    <div *ngIf="loading" class="loading">
+        Loading...
+    </div>
+
+    <div
+        *ngIf="!loading && volunteer"
+        class="card">
+
+        <div class="status">
+
+            <span
+                class="badge"
+                [ngClass]="{
+                    'pending': volunteer.status === 'Pending',
+                    'approved': volunteer.status === 'Approved',
+                    'rejected': volunteer.status === 'Rejected'
+                }">
+
+                {{ volunteer.status }}
+
+            </span>
+
+        </div>
+
+        <div class="info">
+
+            <p><strong>Role:</strong> {{ volunteer.role }}</p>
+
+            <p><strong>Phone:</strong> {{ volunteer.phone }}</p>
+
+            <p><strong>Availability:</strong> {{ volunteer.availability }}</p>
+
+            <p><strong>Reason:</strong></p>
+
+            <p>{{ volunteer.reason }}</p>
+
+            <p><strong>Previous Experience:</strong></p>
+
+            <p>
+                {{ volunteer.previous_experience || 'No previous experience provided.' }}
+            </p>
+
+            <p>
+                <strong>Applied On:</strong>
+                {{ volunteer.created_at | date:'medium' }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <div
+        *ngIf="!loading && !volunteer"
+        class="empty">
+
+        <h3>No Volunteer Application Found</h3>
+
+        <p>
+            You haven't applied for volunteering yet.
+        </p>
+
+    </div>
+
+</div>

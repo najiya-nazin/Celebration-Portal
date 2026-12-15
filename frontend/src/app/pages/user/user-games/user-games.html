@@ -1,0 +1,436 @@
+<div class="games-page">
+
+  <!-- =====================================================
+       PAGE HEADER
+  ====================================================== -->
+
+  <div class="page-header">
+
+    <h1>Explore Games</h1>
+
+    <p>
+      Register for your favourite Onam games
+    </p>
+
+  </div>
+
+
+  <!-- =====================================================
+       SEARCH + FILTER BAR
+  ====================================================== -->
+
+  <div class="filter-bar">
+
+    <!-- Search -->
+
+    <div class="search-box">
+
+      <span class="material-icons">
+        search
+      </span>
+
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (keyup.enter)="onSearch()"
+        placeholder="Search games..."
+      />
+
+      <button
+        *ngIf="searchTerm"
+        class="clear-search"
+        type="button"
+        (click)="clearSearch()">
+
+        <span class="material-icons">
+          close
+        </span>
+
+      </button>
+
+    </div>
+
+
+    <!-- Filters -->
+
+    <div class="category-pills">
+
+      <button
+        *ngFor="let filter of participationFilters"
+        type="button"
+        class="pill"
+        [class.active]="
+          selectedParticipation === filter.value
+        "
+        (click)="selectParticipation(filter.value)">
+
+        <span class="material-icons">
+          {{ filter.icon }}
+        </span>
+
+        {{ filter.label }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       LOADING
+  ====================================================== -->
+
+  <div
+    class="loading-state"
+    *ngIf="loading">
+
+    <span class="material-icons loading-icon">
+      refresh
+    </span>
+
+    <p>
+      Loading games...
+    </p>
+
+  </div>
+
+
+  <!-- =====================================================
+       ERROR
+  ====================================================== -->
+
+  <div
+    class="empty-state"
+    *ngIf="!loading && error">
+
+    <span class="material-icons">
+      error_outline
+    </span>
+
+    <h3>
+      Unable to load games
+    </h3>
+
+    <p>
+      Something went wrong while loading the games.
+    </p>
+
+    <button
+      class="retry-button"
+      type="button"
+      (click)="loadGames()">
+
+      Try Again
+
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       EMPTY
+  ====================================================== -->
+
+  <div
+    class="empty-state"
+    *ngIf="
+      !loading &&
+      !error &&
+      games.length === 0
+    ">
+
+    <span class="material-icons">
+      sports_esports
+    </span>
+
+    <h3>
+      No games found
+    </h3>
+
+    <p>
+      Try another search or participation type.
+    </p>
+
+    <button
+      *ngIf="searchTerm"
+      class="reset-button"
+      type="button"
+      (click)="clearSearch()">
+
+      Clear Search
+
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       GAMES GRID
+  ====================================================== -->
+
+  <div
+    class="games-grid"
+    *ngIf="
+      !loading &&
+      !error &&
+      games.length > 0
+    ">
+
+    <article
+      class="game-card"
+      *ngFor="
+        let game of games;
+        trackBy: trackByGameId
+      ">
+
+
+      <!-- IMAGE -->
+
+      <div class="game-image">
+
+        <img
+          *ngIf="game.image"
+          [src]="game.image"
+          [alt]="game.title"
+        />
+
+        <div
+          class="image-placeholder"
+          *ngIf="!game.image">
+
+          <span class="material-icons">
+            sports_esports
+          </span>
+
+        </div>
+
+
+        <!-- Status -->
+
+        <span
+          class="status-badge"
+          [class.ongoing]="
+            game.status === 'Ongoing'
+          "
+          [class.completed]="
+            game.status === 'Completed'
+          "
+          [class.cancelled]="
+            game.status === 'Cancelled'
+          ">
+
+          {{ game.status }}
+
+        </span>
+
+
+        <!-- Participation -->
+
+        <span
+          class="participation-badge">
+
+          <span class="material-icons">
+
+            {{
+              getGameIcon(
+                game.participation_type
+              )
+            }}
+
+          </span>
+
+        </span>
+
+      </div>
+
+
+      <!-- BODY -->
+
+      <div class="game-body">
+
+
+        <!-- TITLE -->
+
+        <h3>
+          {{ game.title }}
+        </h3>
+
+
+        <!-- DESCRIPTION -->
+
+        <p class="game-description">
+
+          {{ game.description }}
+
+        </p>
+
+
+        <!-- DATE -->
+
+        <div class="game-meta">
+
+          <span class="material-icons">
+            calendar_today
+          </span>
+
+          <span>
+            {{ formatDate(game.game_date) }}
+          </span>
+
+        </div>
+
+
+        <!-- TIME -->
+
+        <div class="game-meta">
+
+          <span class="material-icons">
+            schedule
+          </span>
+
+          <span>
+            {{ formatTime(game.start_time) }}
+          </span>
+
+        </div>
+
+
+        <!-- VENUE -->
+
+        <div class="game-meta">
+
+          <span class="material-icons">
+            location_on
+          </span>
+
+          <span class="venue">
+            {{ game.venue }}
+          </span>
+
+        </div>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <div class="game-footer">
+
+
+          <!-- Available -->
+
+          <!-- <div class="slots-badge">
+
+            <span class="slot-dot"></span> -->
+
+            <!-- <span>
+              Registration available
+            </span> -->
+<!--  -->
+          <!-- </div> -->
+
+
+          <!-- Register -->
+
+          <button
+  type="button"
+  class="register-btn"
+  [class.registered]="game.is_registered"
+  [disabled]="
+    game.status !== 'Upcoming' ||
+    game.is_registered
+  "
+  (click)="registerGame(game)">
+
+  <span
+    class="material-icons"
+    *ngIf="game.is_registered">
+
+    check_circle
+
+  </span>
+
+  {{
+    game.is_registered
+      ? 'Registered'
+      : game.status === 'Upcoming'
+        ? 'Register'
+        : game.status
+  }}
+
+</button>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  </div>
+
+
+  <!-- =====================================================
+       PAGINATION
+  ====================================================== -->
+
+  <div
+    class="pagination-bar"
+    *ngIf="
+      !loading &&
+      !error &&
+      totalPages > 1
+    ">
+
+    <button
+      class="page-btn"
+      type="button"
+      [disabled]="currentPage === 1"
+      (click)="goToPage(currentPage - 1)">
+
+      <span class="material-icons">
+        chevron_left
+      </span>
+
+      Previous
+
+    </button>
+
+
+    <div class="page-numbers">
+
+      <button
+        *ngFor="let page of pages"
+        type="button"
+        class="page-number"
+        [class.active]="
+          currentPage === page
+        "
+        (click)="goToPage(page)">
+
+        {{ page }}
+
+      </button>
+
+    </div>
+
+
+    <button
+      class="page-btn"
+      type="button"
+      [disabled]="
+        currentPage === totalPages
+      "
+      (click)="goToPage(currentPage + 1)">
+
+      Next
+
+      <span class="material-icons">
+        chevron_right
+      </span>
+
+    </button>
+
+  </div>
+
+</div>
