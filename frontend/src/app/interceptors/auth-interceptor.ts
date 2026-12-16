@@ -3,6 +3,7 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, catchError, filter, switchMap, take, throwError } from 'rxjs';
 
+import { environment } from '../../environments/environment';
 import { AuthService } from '../services/auth.service';
 import { TokenService } from '../services/token.service';
 
@@ -26,9 +27,12 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   ];
 
   const isPublic = publicUrls.some((url) => req.url.includes(url));
+  const isApiRequest =
+    req.url.startsWith(environment.apiUrl) ||
+    (!req.url.startsWith('http://') && !req.url.startsWith('https://'));
 
   let authReq = req;
-  if (token && !isPublic) {
+  if (token && !isPublic && isApiRequest) {
     authReq = req.clone({
       setHeaders: {
         Authorization: `Bearer ${token}`,
@@ -41,7 +45,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       if (
         error instanceof HttpErrorResponse &&
         error.status === 401 &&
-        !isPublic
+        !isPublic &&
+        isApiRequest
       ) {
         const refreshToken = tokenService.getRefreshToken();
         if (!refreshToken) {

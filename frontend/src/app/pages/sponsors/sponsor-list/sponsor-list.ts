@@ -285,6 +285,14 @@ goToPage(page: number): void {
   // Media Type
   // =============================
 
+  getMediaUrl(path: string | null | undefined): string {
+    if (!path) return '';
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      return path;
+    }
+    return this.mediaUrl + path;
+  }
+
   isImage(
     file: string | null | undefined
   ): boolean {

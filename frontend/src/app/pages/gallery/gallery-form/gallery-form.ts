@@ -190,18 +190,70 @@ export class GalleryForm implements OnInit {
 
     if (!input.files?.length) return;
 
-    this.selectedFile = input.files[0];
+    const file = input.files[0];
+    const allowedExtensions = ['.jpg', '.jpeg', '.png', '.webp'];
+    const lowerName = file.name.toLowerCase();
+    const hasValidExtension = allowedExtensions.some((ext) => lowerName.endsWith(ext));
+    const maxBytes = 5 * 1024 * 1024;
+
+    if (!hasValidExtension) {
+      input.value = '';
+      this.selectedFile = null;
+      this.imagePreview = null;
+      Swal.fire({
+        icon: 'warning',
+        title: 'Unsupported Image Format',
+        text: 'Please choose a JPG, JPEG, PNG, or WEBP image.'
+      });
+      this.cdr.detectChanges();
+      return;
+    }
+
+    if (file.size > maxBytes) {
+      input.value = '';
+      this.selectedFile = null;
+      this.imagePreview = null;
+      Swal.fire({
+        icon: 'warning',
+        title: 'Image Too Large',
+        text: 'Image size must not exceed 5 MB.'
+      });
+      this.cdr.detectChanges();
+      return;
+    }
+
+    this.selectedFile = file;
 
     const reader = new FileReader();
 
     reader.onload = () => {
 
       this.imagePreview = reader.result;
+      this.cdr.detectChanges();
 
     };
 
     reader.readAsDataURL(this.selectedFile);
 
+  }
+
+  private extractErrorMessage(err: any, fallback: string): string {
+    const errorBody = err?.error;
+    if (!errorBody) return fallback;
+    if (typeof errorBody === 'string') return errorBody;
+    if (errorBody.message) return errorBody.message;
+    if (errorBody.detail) return errorBody.detail;
+
+    for (const [field, value] of Object.entries(errorBody)) {
+      if (Array.isArray(value) && value.length > 0) {
+        return `${field}: ${value[0]}`;
+      }
+      if (typeof value === 'string') {
+        return `${field}: ${value}`;
+      }
+    }
+
+    return fallback;
   }
 
   submit(): void {
@@ -279,8 +331,9 @@ export class GalleryForm implements OnInit {
           Swal.fire({
             icon: 'error',
             title: 'Update Failed',
-            text: err?.error?.message || 'Failed to update image.'
+            text: this.extractErrorMessage(err, 'Failed to update image.')
           });
+          this.cdr.detectChanges();
 
         }
 
@@ -315,8 +368,9 @@ export class GalleryForm implements OnInit {
           Swal.fire({
             icon: 'error',
             title: 'Upload Failed',
-            text: err?.error?.message || 'Failed to upload image.'
+            text: this.extractErrorMessage(err, 'Failed to upload image.')
           });
+          this.cdr.detectChanges();
 
         }
 

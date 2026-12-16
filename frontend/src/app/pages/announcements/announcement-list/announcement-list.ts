@@ -31,6 +31,14 @@ export class AnnouncementList implements OnInit {
 
   mediaUrl = environment.mediaUrl;
 
+  getImageUrl(image: string | null | undefined): string {
+    if (!image) return '';
+    if (image.startsWith('http://') || image.startsWith('https://')) {
+      return image;
+    }
+    return this.mediaUrl + image;
+  }
+
 
   // =====================================================
   // CHANGE DETECTOR

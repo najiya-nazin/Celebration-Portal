@@ -319,7 +319,7 @@
             <div class="logo-wrapper">
 
               <img
-                [src]="mediaUrl + sponsor.logo"
+                [src]="getMediaUrl(sponsor.logo)"
                 [alt]="sponsor.name"
                 class="sponsors-logo">
 
@@ -633,10 +633,7 @@
       <div class="preview-logo">
 
         <img
-          [src]="
-            mediaUrl +
-            selectedSponsor?.logo
-          "
+          [src]="getMediaUrl(selectedSponsor?.logo)"
           [alt]="selectedSponsor?.name">
 
       </div>
@@ -738,10 +735,7 @@
 
       <img
         class="promo-image"
-        [src]="
-          mediaUrl +
-          selectedSponsor?.promo_media
-        "
+        [src]="getMediaUrl(selectedSponsor?.promo_media)"
         alt="Promotional image">
 
     </div>
@@ -765,10 +759,7 @@
         controls>
 
         <source
-          [src]="
-            mediaUrl +
-            selectedSponsor?.promo_media
-          "
+          [src]="getMediaUrl(selectedSponsor?.promo_media)"
           type="video/mp4">
 
       </video>

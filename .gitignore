@@ -1,12 +1,24 @@
-# Angular / Node
-node_modules/
-dist/
-.angular/
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+env/
+
+# Environment & Secrets
 .env
 .env.*
+!.env.example
 
-# IDE & OS
-.vscode/
+# Databases & Media
+*.sqlite3
+src/backend/db.sqlite3
+src/backend/media/
+src/backend/staticfiles/
+
+# IDE
 .idea/
-.DS_Store
-Thumbs.db
+.vscode/
+*.iml

@@ -291,7 +291,7 @@
 
                   <img
                     *ngIf="announcement.image"
-                    [src]="mediaUrl + announcement.image"
+                    [src]="getImageUrl(announcement.image)"
                     alt="Announcement"
                   />
 
