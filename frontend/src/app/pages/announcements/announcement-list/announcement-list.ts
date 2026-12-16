@@ -3,6 +3,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import Swal from 'sweetalert2';
 
 import { AnnouncementServiceTs } from '../../../services/announcement.service';
 import { environment } from '../../../../environments/environment';
@@ -391,72 +392,60 @@ export class AnnouncementList implements OnInit {
     id: number
   ): void {
 
-    const confirmed = confirm(
-      'Are you sure you want to delete this announcement?'
-    );
+    Swal.fire({
+      title: 'Delete Announcement?',
+      text: 'Are you sure you want to delete this announcement?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#dc2626',
+      confirmButtonText: 'Yes, Delete',
+      cancelButtonText: 'Cancel'
+    }).then((result) => {
 
+      if (!result.isConfirmed) {
+        return;
+      }
 
-    if (!confirmed) {
+      this.announcementService
+        .deleteAnnouncement(id)
+        .subscribe({
 
-      return;
+          next: () => {
 
-    }
+            Swal.fire({
+              icon: 'success',
+              title: 'Deleted!',
+              text: 'Announcement deleted successfully.',
+              timer: 1600,
+              showConfirmButton: false
+            });
 
+            if (
+              this.announcements.length === 1 &&
+              this.currentPage > 1
+            ) {
+              this.loadAnnouncements(this.currentPage - 1);
+            } else {
+              this.loadAnnouncements(this.currentPage);
+            }
 
-    this.announcementService
-      .deleteAnnouncement(id)
-      .subscribe({
+          },
 
-        next: () => {
+          error: (error) => {
 
-          alert(
-            'Announcement deleted successfully.'
-          );
+            console.error('Delete announcement error:', error);
 
-
-          /*
-           * If this was the only announcement
-           * on the current page, go back
-           * to the previous page.
-           */
-
-          if (
-            this.announcements.length === 1 &&
-            this.currentPage > 1
-          ) {
-
-            this.loadAnnouncements(
-              this.currentPage - 1
-            );
+            Swal.fire({
+              icon: 'error',
+              title: 'Delete Failed',
+              text: 'Failed to delete announcement.'
+            });
 
           }
 
-          else {
+        });
 
-            this.loadAnnouncements(
-              this.currentPage
-            );
-
-          }
-
-        },
-
-
-        error: (error) => {
-
-          console.error(
-            'Delete announcement error:',
-            error
-          );
-
-
-          alert(
-            'Failed to delete announcement.'
-          );
-
-        }
-
-      });
+    });
 
   }
 

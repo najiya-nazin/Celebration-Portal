@@ -17,6 +17,25 @@
     color: #6b7280;
 }
 
+.status-link-btn {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    border: 1px solid #0B4F2F;
+    background: #E7F5EC;
+    color: #0B4F2F;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+.status-link-btn:hover {
+    background: #0B4F2F;
+    color: #ffffff;
+}
+
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

@@ -7,6 +7,7 @@ import {
   Validators
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import Swal from 'sweetalert2';
 import { EventService } from '../../../services/event.service';
 import { environment } from '../../../../environments/environment';
 
@@ -169,9 +170,25 @@ export class EventForm implements OnInit {
 
         next: () => {
 
-          alert("Event Updated");
+          Swal.fire({
+            icon: 'success',
+            title: 'Event Updated!',
+            text: 'Event updated successfully.',
+            timer: 1800,
+            showConfirmButton: false
+          });
 
           this.router.navigate(['/admin/events']);
+
+        },
+
+        error: (err) => {
+
+          Swal.fire({
+            icon: 'error',
+            title: 'Update Failed',
+            text: err.error?.message || 'Unable to update event.'
+          });
 
         }
 
@@ -183,9 +200,25 @@ export class EventForm implements OnInit {
 
         next: () => {
 
-          alert("Event Created");
+          Swal.fire({
+            icon: 'success',
+            title: 'Event Created!',
+            text: 'Event created successfully.',
+            timer: 1800,
+            showConfirmButton: false
+          });
 
           this.router.navigate(['/admin/events']);
+
+        },
+
+        error: (err) => {
+
+          Swal.fire({
+            icon: 'error',
+            title: 'Creation Failed',
+            text: err.error?.message || 'Unable to create event.'
+          });
 
         }
 

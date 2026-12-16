@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
@@ -6,25 +6,33 @@ import {
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
-import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+import { ActivatedRoute, Router } from '@angular/router';
+import Swal from 'sweetalert2';
 import { VolunteerService } from '../../../services/volunteer.service';
 
 
 
 @Component({
   selector: 'app-volunteer-apply',
+  standalone: true,
   imports: [CommonModule,
     ReactiveFormsModule],
   templateUrl: './volunteer-apply.html',
   styleUrl: './volunteer-apply.css',
 })
-export class VolunteerApply {
+export class VolunteerApply implements OnInit {
 
   private fb = inject(FormBuilder);
   private volunteerService = inject(VolunteerService);
-  private toastr = inject(ToastrService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
+
+  ngOnInit(): void {
+    const preselectedRole = this.route.snapshot.queryParamMap.get('role');
+    if (preselectedRole && this.roles.includes(preselectedRole)) {
+      this.volunteerForm.patchValue({ role: preselectedRole });
+    }
+  }
 
   isSubmitting = false;
 
@@ -92,18 +100,28 @@ export class VolunteerApply {
 
         next: (response) => {
 
-          this.toastr.success(response.message);
+          Swal.fire({
+            icon: 'success',
+            title: 'Application Submitted!',
+            text: response?.message || 'Volunteer application submitted successfully.',
+            timer: 1800,
+            showConfirmButton: false
+          });
 
-          this.router.navigate(['/dashboard/my-volunteer']);
+          this.router.navigate(['/user/my-volunteer']);
 
         },
 
         error: (error) => {
 
-          this.toastr.error(
-            error.error?.message ||
-            'Unable to submit application.'
-          );
+          Swal.fire({
+            icon: 'error',
+            title: 'Submission Failed',
+            text:
+              error.error?.message ||
+              'Unable to submit application.',
+            confirmButtonColor: '#0B4F2F'
+          });
 
           this.isSubmitting = false;
 

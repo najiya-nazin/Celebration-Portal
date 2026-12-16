@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
@@ -7,6 +7,7 @@ import {
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import Swal from 'sweetalert2';
 import { GalleryService } from '../../../services/gallery.service';
 import { GalleryCategorys } from '../../../models/gallery-category.model';
 
@@ -29,6 +30,7 @@ export class GalleryForm implements OnInit {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private toastr = inject(ToastrService);
+  private cdr = inject(ChangeDetectorRef);
 
   categories: GalleryCategorys[] = [];
 
@@ -62,13 +64,17 @@ export class GalleryForm implements OnInit {
 
   }
 
-  loadCategories(): void {
+  loadCategories(selectId?: number): void {
 
     this.galleryService.getCategories().subscribe({
 
       next: (response) => {
 
-        this.categories = response;
+        this.categories = response ?? [];
+        if (selectId) {
+          this.galleryForm.patchValue({ category: selectId.toString() });
+        }
+        this.cdr.detectChanges();
 
       },
 
@@ -77,11 +83,57 @@ export class GalleryForm implements OnInit {
         this.toastr.error(
           'Unable to load categories.'
         );
+        this.cdr.detectChanges();
 
       }
 
     });
 
+  }
+
+  addQuickCategory(): void {
+    Swal.fire({
+      title: 'Add Gallery Category',
+      input: 'text',
+      inputLabel: 'Category Name',
+      inputPlaceholder: 'e.g. Pookkalam, Cultural Programs, Games...',
+      showCancelButton: true,
+      confirmButtonColor: '#0B4F2F',
+      confirmButtonText: 'Create Category',
+      inputValidator: (value) => {
+        if (!value || value.trim().length < 3) {
+          return 'Category name must contain at least 3 characters.';
+        }
+        return null;
+      }
+    }).then((result) => {
+      if (!result.isConfirmed || !result.value) return;
+
+      this.galleryService.createCategory({ name: result.value.trim() }).subscribe({
+        next: (res) => {
+          const newId = res?.data?.id;
+          this.loadCategories(newId);
+          Swal.fire({
+            icon: 'success',
+            title: 'Category Added!',
+            text: `"${result.value.trim()}" is ready to use.`,
+            timer: 1500,
+            showConfirmButton: false
+          });
+        },
+        error: (err) => {
+          const msg =
+            err?.error?.name?.[0] ||
+            err?.error?.message ||
+            'Unable to create category.';
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: msg
+          });
+        }
+      });
+    });
   }
 
   checkEditMode(): void {
@@ -206,9 +258,13 @@ export class GalleryForm implements OnInit {
 
         next: () => {
 
-          this.toastr.success(
-            'Image updated successfully.'
-          );
+          Swal.fire({
+            icon: 'success',
+            title: 'Image Updated!',
+            text: 'Gallery image updated successfully.',
+            timer: 1800,
+            showConfirmButton: false
+          });
 
           this.router.navigate([
             '/admin/gallery'
@@ -216,13 +272,15 @@ export class GalleryForm implements OnInit {
 
         },
 
-        error: () => {
+        error: (err) => {
 
           this.submitting = false;
 
-          this.toastr.error(
-            'Failed to update image.'
-          );
+          Swal.fire({
+            icon: 'error',
+            title: 'Update Failed',
+            text: err?.error?.message || 'Failed to update image.'
+          });
 
         }
 
@@ -236,9 +294,13 @@ export class GalleryForm implements OnInit {
 
         next: () => {
 
-          this.toastr.success(
-            'Image uploaded successfully.'
-          );
+          Swal.fire({
+            icon: 'success',
+            title: 'Image Uploaded!',
+            text: 'Gallery image uploaded successfully.',
+            timer: 1800,
+            showConfirmButton: false
+          });
 
           this.router.navigate([
             '/admin/gallery'
@@ -246,13 +308,15 @@ export class GalleryForm implements OnInit {
 
         },
 
-        error: () => {
+        error: (err) => {
 
           this.submitting = false;
 
-          this.toastr.error(
-            'Failed to upload image.'
-          );
+          Swal.fire({
+            icon: 'error',
+            title: 'Upload Failed',
+            text: err?.error?.message || 'Failed to upload image.'
+          });
 
         }
 

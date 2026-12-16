@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 
 import { ToastrService } from 'ngx-toastr';
+import Swal from 'sweetalert2';
 import { GalleryService } from '../../../services/gallery.service';
 import { GalleryCategorys } from '../../../models/gallery-category.model';
 
@@ -176,31 +177,39 @@ export class GalleryCategory implements OnInit {
 
   deleteCategory(id: number): void {
 
-    const confirmed = confirm(
-      'Delete this category?'
-    );
+    Swal.fire({
+      title: 'Delete Category?',
+      text: 'Are you sure you want to delete this category?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#dc2626',
+      confirmButtonText: 'Yes, Delete',
+      cancelButtonText: 'Cancel'
+    }).then((result) => {
 
-    if (!confirmed) return;
+      if (!result.isConfirmed) return;
 
-    this.galleryService.deleteCategory(id).subscribe({
+      this.galleryService.deleteCategory(id).subscribe({
 
-      next: () => {
+        next: () => {
 
-        this.toastr.success(
-          'Category deleted successfully.'
-        );
+          this.toastr.success(
+            'Category deleted successfully.'
+          );
 
-        this.loadCategories();
+          this.loadCategories();
 
-      },
+        },
 
-      error: () => {
+        error: () => {
 
-        this.toastr.error(
-          'Failed to delete category.'
-        );
+          this.toastr.error(
+            'Failed to delete category.'
+          );
 
-      }
+        }
+
+      });
 
     });
 

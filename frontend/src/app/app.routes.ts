@@ -26,6 +26,7 @@ import { EventDetails } from './pages/events/event-details/event-details';
 import { VolunteerList } from './pages/volunteers/volunteer-list/volunteer-list';
 import { VolunteerCard } from './pages/volunteers/volunteer-card/volunteer-card';
 import { VolunteerApply } from './pages/volunteers/volunteer-apply/volunteer-apply';
+import { MyVolunteer } from './pages/volunteers/my-volunteer/my-volunteer';
 
 import { GalleryList } from './pages/gallery/gallery-list/gallery-list';
 import { GalleryForm } from './pages/gallery/gallery-form/gallery-form';
@@ -36,6 +37,7 @@ import { SponsorForm } from './pages/sponsors/sponsor-form/sponsor-form';
 import { SponsorViewComponent } from './pages/sponsors/sponsor-view/sponsor-view';
 
 import { FeedbackList } from './pages/feedback/feedback-list/feedback-list';
+import { FeedbackForm } from './pages/feedback/feedback-form/feedback-form';
 
 import { NotificationList } from './pages/notifications/notification-list/notification-list';
 import { NotificationForm } from './pages/notifications/notification-form/notification-form';
@@ -478,6 +480,26 @@ export const routes: Routes = [
       {
         path: 'registrations',
         component: UserRegistrations,
+      },
+
+      {
+        path: 'volunteer',
+        component: VolunteerCard,
+      },
+
+      {
+        path: 'volunteer/apply',
+        component: VolunteerApply,
+      },
+
+      {
+        path: 'my-volunteer',
+        component: MyVolunteer,
+      },
+
+      {
+        path: 'feedback',
+        component: FeedbackForm,
       },
 
   {

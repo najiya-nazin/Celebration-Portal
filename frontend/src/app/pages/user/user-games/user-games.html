@@ -339,7 +339,8 @@
   [class.registered]="game.is_registered"
   [disabled]="
     game.status !== 'Upcoming' ||
-    game.is_registered
+    game.is_registered ||
+    registeringId === game.id
   "
   (click)="registerGame(game)">
 
@@ -352,11 +353,13 @@
   </span>
 
   {{
-    game.is_registered
-      ? 'Registered'
-      : game.status === 'Upcoming'
-        ? 'Register'
-        : game.status
+    registeringId === game.id
+      ? 'Registering...'
+      : game.is_registered
+        ? 'Registered'
+        : game.status === 'Upcoming'
+          ? 'Register'
+          : game.status
   }}
 
 </button>

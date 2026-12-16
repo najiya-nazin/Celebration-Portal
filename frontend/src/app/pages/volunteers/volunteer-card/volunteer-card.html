@@ -8,6 +8,10 @@
             Join our Onam Celebration team and make this event memorable.
         </p>
 
+        <a routerLink="/user/my-volunteer" class="status-link-btn">
+            View My Application Status
+        </a>
+
     </div>
 
     <div class="cards">
@@ -35,7 +39,8 @@
             </p>
 
             <a
-  routerLink="/dashboard/volunteer/apply"
+  routerLink="/user/volunteer/apply"
+  [queryParams]="{ role: role.title }"
   class="apply-btn">
   Apply Now
 </a>

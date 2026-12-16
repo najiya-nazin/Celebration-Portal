@@ -52,7 +52,7 @@ export class FeedbackService {
   ): Observable<any> {
 
     return this.http.post<any>(
-      this.apiUrl,
+      this.apiUrl + '/',
       feedback
     );
 

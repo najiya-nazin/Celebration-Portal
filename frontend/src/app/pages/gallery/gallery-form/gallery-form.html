@@ -126,16 +126,26 @@
 
   <div class="form-group">
 
-    <label>
-      Category <span>*</span>
-    </label>
+    <div class="label-with-action">
+      <label>
+        Category <span>*</span>
+      </label>
+
+      <button
+        type="button"
+        class="inline-add-cat-btn"
+        (click)="addQuickCategory()">
+        <span class="material-icons">add</span>
+        Add Category
+      </button>
+    </div>
 
     <div class="input-wrapper select-wrapper">
 
       <select formControlName="category">
 
         <option value="">
-          Select Category
+          {{ categories.length === 0 ? 'No categories yet — click + Add Category' : 'Select Category' }}
         </option>
 
         <option

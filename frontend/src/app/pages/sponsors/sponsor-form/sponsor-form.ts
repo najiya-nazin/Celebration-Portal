@@ -7,6 +7,7 @@ import {
   Validators
 } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import Swal from 'sweetalert2';
 import { SponsorService } from '../../../services/sponsor.service';
 import { environment } from '../../../../environments/environment';
 
@@ -163,9 +164,11 @@ export class SponsorForm implements OnInit {
           err
         );
 
-        alert(
-          'Unable to load sponsor details.'
-        );
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Unable to load sponsor details.'
+        });
 
         this.loading = false;
 
@@ -270,15 +273,26 @@ export class SponsorForm implements OnInit {
 
         next: () => {
 
-          alert('Sponsor updated successfully.');
+          Swal.fire({
+            icon: 'success',
+            title: 'Sponsor Updated!',
+            text: 'Sponsor updated successfully.',
+            timer: 1800,
+            showConfirmButton: false
+          });
 
           this.router.navigate(['/admin/sponsors']);
 
         },
 
-        error: () => {
+        error: (err) => {
 
           this.loading = false;
+          Swal.fire({
+            icon: 'error',
+            title: 'Update Failed',
+            text: err.error?.message || 'Unable to update sponsor.'
+          });
 
         }
 
@@ -292,15 +306,26 @@ export class SponsorForm implements OnInit {
 
         next: () => {
 
-          alert('Sponsor created successfully.');
+          Swal.fire({
+            icon: 'success',
+            title: 'Sponsor Created!',
+            text: 'Sponsor created successfully.',
+            timer: 1800,
+            showConfirmButton: false
+          });
 
           this.router.navigate(['/admin/sponsors']);
 
         },
 
-        error: () => {
+        error: (err) => {
 
           this.loading = false;
+          Swal.fire({
+            icon: 'error',
+            title: 'Creation Failed',
+            text: err.error?.message || 'Unable to create sponsor.'
+          });
 
         }
 

@@ -8,6 +8,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import Swal from 'sweetalert2';
 
 import { SponsorService } from '../../../services/sponsor.service';
 import {
@@ -161,26 +162,47 @@ clearSearch(): void {
 
   deleteSponsor(id: number): void {
 
-    if (!confirm('Are you sure you want to delete this sponsor?')) {
-      return;
-    }
+    Swal.fire({
+      title: 'Delete Sponsor?',
+      text: 'Are you sure you want to delete this sponsor?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#dc2626',
+      confirmButtonText: 'Yes, Delete',
+      cancelButtonText: 'Cancel'
+    }).then((result) => {
 
-    this.sponsorService
-      .deleteSponsor(id)
-      .subscribe({
+      if (!result.isConfirmed) {
+        return;
+      }
 
-        next: () => {
-          this.loadSponsors();
-        },
+      this.sponsorService
+        .deleteSponsor(id)
+        .subscribe({
 
-        error: (err) => {
-          console.error(
-            'Delete sponsor error:',
-            err
-          );
-        }
+          next: () => {
+            Swal.fire({
+              icon: 'success',
+              title: 'Deleted!',
+              text: 'Sponsor deleted successfully.',
+              timer: 1600,
+              showConfirmButton: false
+            });
+            this.loadSponsors();
+          },
 
-      });
+          error: (err) => {
+            console.error('Delete sponsor error:', err);
+            Swal.fire({
+              icon: 'error',
+              title: 'Delete Failed',
+              text: 'Failed to delete sponsor.'
+            });
+          }
+
+        });
+
+    });
 
   }
 

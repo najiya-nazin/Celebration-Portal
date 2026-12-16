@@ -141,4 +141,23 @@
 
     </div>
 
+    <div class="history-card" *ngIf="loadingHistory || myFeedback.length > 0">
+        <h3>My Submitted Feedback</h3>
+
+        <p class="history-loading" *ngIf="loadingHistory">
+            Loading your feedback...
+        </p>
+
+        <div class="history-list" *ngIf="!loadingHistory && myFeedback.length > 0">
+            <div class="history-item" *ngFor="let item of myFeedback">
+                <div class="history-top">
+                    <strong>{{ item.subject }}</strong>
+                    <span class="history-rating">{{ item.rating }} ⭐</span>
+                </div>
+                <p>{{ item.message }}</p>
+                <small *ngIf="item.created_at">{{ item.created_at | date:'MMM d, y · h:mm a' }}</small>
+            </div>
+        </div>
+    </div>
+
 </div>

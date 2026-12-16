@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import Swal from 'sweetalert2';
 import { GameService } from '../../../services/game.service';
 import { Game } from '../../../models/game.model';
 
@@ -27,6 +28,7 @@ export class UserGames implements OnInit {
 
   loading = true;
   error = false;
+  registeringId: number | null = null;
 
   searchTerm = '';
 
@@ -103,6 +105,7 @@ export class UserGames implements OnInit {
 
         this.loading = false;
         this.error = true;
+        this.cdr.detectChanges();
       }
 
     });
@@ -157,44 +160,49 @@ export class UserGames implements OnInit {
 
   registerGame(game: Game): void {
 
-  if (!game.id) {
+  if (!game.id || game.status !== 'Upcoming' || game.is_registered || this.registeringId === game.id) {
     return;
   }
 
-  if (game.status !== 'Upcoming') {
-    return;
-  }
+  this.registeringId = game.id;
 
   this.gameService.registerGame(game.id).subscribe({
 
     next: (response) => {
 
-      console.log(
-        'Game registration successful:',
-        response
-      );
+      this.registeringId = null;
 
-      alert(
-        `You have successfully registered for ${game.title}!`
-      );
+      Swal.fire({
+        icon: 'success',
+        title: 'Registered!',
+        text: response?.message || `You have successfully registered for ${game.title}!`,
+        timer: 1800,
+        showConfirmButton: false
+      });
 
+      game.is_registered = true;
+      this.cdr.detectChanges();
       this.loadGames();
 
     },
 
     error: (err) => {
 
-      console.error(
-        'Game registration failed:',
-        err
-      );
+      this.registeringId = null;
 
       const message =
         err?.error?.message ||
         err?.error?.detail ||
         'Unable to register for this game.';
 
-      alert(message);
+      Swal.fire({
+        icon: 'error',
+        title: 'Registration Failed',
+        text: message,
+        confirmButtonColor: '#0B4F2F'
+      });
+
+      this.cdr.detectChanges();
 
     }
 

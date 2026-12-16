@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import Swal from 'sweetalert2';
 
 import { EventService } from '../../../services/event.service';
 import { environment } from '../../../../environments/environment';
@@ -406,71 +407,60 @@ export class EventList implements OnInit {
 
     deleteEvent(id: number): void {
 
-        const confirmed = confirm(
-            'Are you sure you want to delete this event?'
-        );
+        Swal.fire({
+            title: 'Delete Event?',
+            text: 'Are you sure you want to delete this event?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc2626',
+            confirmButtonText: 'Yes, Delete',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
 
+            if (!result.isConfirmed) {
+                return;
+            }
 
-        if (!confirmed) {
+            this.eventService
+                .deleteEvent(id)
+                .subscribe({
 
-            return;
+                    next: () => {
 
-        }
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Deleted!',
+                            text: 'Event deleted successfully.',
+                            timer: 1600,
+                            showConfirmButton: false
+                        });
 
+                        if (
+                            this.events.length === 1 &&
+                            this.currentPage > 1
+                        ) {
+                            this.loadEvents(this.currentPage - 1);
+                        } else {
+                            this.loadEvents(this.currentPage);
+                        }
 
-        this.eventService
-            .deleteEvent(id)
-            .subscribe({
+                    },
 
-                next: () => {
+                    error: (error) => {
 
+                        console.error('Delete event error:', error);
 
-                    alert(
-                        'Event deleted successfully'
-                    );
-
-
-                    /*
-                     * If the deleted event was
-                     * the last item on the page,
-                     * move to previous page.
-                     */
-
-                    if (
-                        this.events.length === 1 &&
-                        this.currentPage > 1
-                    ) {
-
-                        this.loadEvents(
-                            this.currentPage - 1
-                        );
-
-                    } else {
-
-                        this.loadEvents(
-                            this.currentPage
-                        );
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Delete Failed',
+                            text: 'Failed to delete event.'
+                        });
 
                     }
 
-                },
+                });
 
-
-                error: (error) => {
-
-                    console.error(
-                        'Delete event error:',
-                        error
-                    );
-
-
-                    alert(
-                        'Failed to delete event.'
-                    );
-
-                }
-
-            });
+        });
 
     }
 

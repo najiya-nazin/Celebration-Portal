@@ -1,9 +1,12 @@
 <div class="container">
 
-    <h2>My Volunteer Application</h2>
+    <div class="header-row">
+        <h2>My Volunteer Application</h2>
+        <a routerLink="/user/volunteer" class="roles-link">Browse Volunteer Roles</a>
+    </div>
 
     <div *ngIf="loading" class="loading">
-        Loading...
+        Loading your application...
     </div>
 
     <div
@@ -55,13 +58,17 @@
 
     <div
         *ngIf="!loading && !volunteer"
-        class="empty">
+        class="empty card">
 
         <h3>No Volunteer Application Found</h3>
 
         <p>
             You haven't applied for volunteering yet.
         </p>
+
+        <a routerLink="/user/volunteer" class="apply-now-btn">
+            Explore Volunteer Roles
+        </a>
 
     </div>
 

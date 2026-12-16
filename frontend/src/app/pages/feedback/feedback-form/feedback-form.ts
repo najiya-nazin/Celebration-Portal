@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
@@ -10,6 +10,7 @@ import {
 import Swal from 'sweetalert2';
 
 import { FeedbackService } from '../../../services/feedback.service';
+import { Feedback } from '../../../models/feedback.model';
 
 @Component({
   selector: 'app-feedback-form',
@@ -21,11 +22,15 @@ import { FeedbackService } from '../../../services/feedback.service';
   templateUrl: './feedback-form.html',
   styleUrl: './feedback-form.css'
 })
-export class FeedbackForm {
+export class FeedbackForm implements OnInit {
+
+  private cdr = inject(ChangeDetectorRef);
 
   feedbackForm: FormGroup;
 
   loading = false;
+  loadingHistory = false;
+  myFeedback: Feedback[] = [];
 
   ratings = [1, 2, 3, 4, 5];
 
@@ -60,6 +65,26 @@ export class FeedbackForm {
 
     });
 
+  }
+
+  ngOnInit(): void {
+    this.loadMyFeedback();
+  }
+
+  loadMyFeedback(): void {
+    this.loadingHistory = true;
+    this.feedbackService.getFeedback(undefined, undefined, 1, 20).subscribe({
+      next: (res) => {
+        this.myFeedback = res?.data ?? [];
+        this.loadingHistory = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.myFeedback = [];
+        this.loadingHistory = false;
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   // ===========================
@@ -103,6 +128,8 @@ export class FeedbackForm {
           rating: 5
 
         });
+
+        this.loadMyFeedback();
 
       },
 

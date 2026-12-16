@@ -7,6 +7,7 @@ import {
   Validators
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import Swal from 'sweetalert2';
 import { AnnouncementServiceTs } from '../../../services/announcement.service';
 
 @Component({
@@ -112,7 +113,13 @@ export class AnnouncementForm implements OnInit {
 
         next: () => {
 
-          alert('Announcement updated successfully.');
+          Swal.fire({
+            icon: 'success',
+            title: 'Announcement Updated!',
+            text: 'Announcement updated successfully.',
+            timer: 1800,
+            showConfirmButton: false
+          });
 
           this.router.navigate(['/admin/announcements']);
 
@@ -121,6 +128,11 @@ export class AnnouncementForm implements OnInit {
         error: (error) => {
 
           console.error(error);
+          Swal.fire({
+            icon: 'error',
+            title: 'Update Failed',
+            text: error.error?.message || 'Unable to update announcement.'
+          });
 
         }
 
@@ -133,7 +145,13 @@ export class AnnouncementForm implements OnInit {
 
           next: () => {
 
-            alert('Announcement created successfully.');
+            Swal.fire({
+              icon: 'success',
+              title: 'Announcement Created!',
+              text: 'Announcement created successfully.',
+              timer: 1800,
+              showConfirmButton: false
+            });
 
             this.router.navigate(['/admin/announcements']);
 
@@ -142,6 +160,11 @@ export class AnnouncementForm implements OnInit {
           error: (error) => {
 
             console.error(error);
+            Swal.fire({
+              icon: 'error',
+              title: 'Creation Failed',
+              text: error.error?.message || 'Unable to create announcement.'
+            });
 
           }
 

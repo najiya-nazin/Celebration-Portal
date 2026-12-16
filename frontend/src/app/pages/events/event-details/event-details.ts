@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import Swal from 'sweetalert2';
 import { EventService } from '../../../services/event.service';
 import { environment } from '../../../../environments/environment';
 import { Event } from '../../../models/event';
@@ -127,7 +128,13 @@ getUserRole(): void {
 
         next: (response) => {
 
-          alert(response.message);
+          Swal.fire({
+            icon: 'success',
+            title: 'Registered!',
+            text: response.message || 'Successfully registered for event.',
+            timer: 1800,
+            showConfirmButton: false
+          });
 
           this.loadEvent();
 
@@ -135,10 +142,11 @@ getUserRole(): void {
 
         error: (error) => {
 
-          alert(
-            error?.error?.message ||
-            'Unable to register for this event.'
-          );
+          Swal.fire({
+            icon: 'error',
+            title: 'Registration Failed',
+            text: error?.error?.message || 'Unable to register for this event.'
+          });
 
         }
 

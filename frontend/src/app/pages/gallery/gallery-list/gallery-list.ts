@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { debounceTime, Subject } from 'rxjs';
+import Swal from 'sweetalert2';
 
 import { GalleryService } from '../../../services/gallery.service';
 import { GalleryImage } from '../../../models/gallery-image.model';
@@ -72,6 +73,7 @@ export class GalleryList implements OnInit {
         next: (response) => {
 
             this.categories = response;
+            this.cdr.detectChanges();
 
         },
 
@@ -188,29 +190,51 @@ export class GalleryList implements OnInit {
     this.router.navigate(['/admin/gallery/add']);
   }
 
+  manageCategories(): void {
+    this.router.navigate(['/admin/gallery/categories']);
+  }
+
   editImage(id: number): void {
     this.router.navigate(['/admin/gallery/edit', id]);
   }
 
   deleteImage(id: number): void {
 
-    const confirmed = confirm(
-      'Are you sure you want to delete this image?'
-    );
+    Swal.fire({
+      title: 'Delete Image?',
+      text: 'Are you sure you want to delete this image?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#dc2626',
+      confirmButtonText: 'Yes, Delete',
+      cancelButtonText: 'Cancel'
+    }).then((result) => {
 
-    if (!confirmed) return;
+      if (!result.isConfirmed) return;
 
-    this.galleryService.deleteImage(id).subscribe({
+      this.galleryService.deleteImage(id).subscribe({
 
-      next: () => {
-        this.toastr.success('Image deleted successfully.');
-        this.loadImages();
-        this.loadStats();
-      },
+        next: () => {
+          Swal.fire({
+            icon: 'success',
+            title: 'Deleted!',
+            text: 'Image deleted successfully.',
+            timer: 1600,
+            showConfirmButton: false
+          });
+          this.loadImages();
+          this.loadStats();
+        },
 
-      error: () => {
-        this.toastr.error('Failed to delete image.');
-      }
+        error: () => {
+          Swal.fire({
+            icon: 'error',
+            title: 'Delete Failed',
+            text: 'Failed to delete image.'
+          });
+        }
+
+      });
 
     });
 
