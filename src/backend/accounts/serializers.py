@@ -52,17 +52,19 @@ class UserUpdateSerializer(serializers.ModelSerializer):
 
     def validate_phone_number(self, value):
         user = self.instance
+        cleaned = (value or "").strip()
+        if not cleaned:
+            return None
 
         if (
-                value
-                and User.objects.exclude(pk=user.pk)
-                .filter(phone_number=value)
+                User.objects.exclude(pk=user.pk)
+                .filter(phone_number=cleaned)
                 .exists()
         ):
             raise serializers.ValidationError(
                 "This phone number is already registered."
             )
-        return value
+        return cleaned
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -82,18 +84,22 @@ class RegisterSerializer(serializers.ModelSerializer):
         ]
 
     def validate_email(self, value):
-        if User.objects.filter(email=value).exists():
+        cleaned = (value or "").strip()
+        if User.objects.filter(email__iexact=cleaned).exists():
             raise serializers.ValidationError(
                 "A user with this email already exists."
             )
-        return value
+        return cleaned
 
     def validate_phone_number(self, value):
-        if value and User.objects.filter(phone_number=value).exists():
+        cleaned = (value or "").strip()
+        if not cleaned:
+            return None
+        if User.objects.filter(phone_number=cleaned).exists():
             raise serializers.ValidationError(
                 "This phone number is already registered."
             )
-        return value
+        return cleaned
 
     def validate(self, attrs):
         if attrs["password"] != attrs["confirm_password"]:
@@ -117,13 +123,20 @@ class LoginSerializer(serializers.Serializer):
     password = serializers.CharField(write_only=True, style={"input_type": "password"},)
 
     def validate(self, attrs):
-        email = attrs.get("email")
+        email = (attrs.get("email") or "").strip()
         password = attrs.get("password")
 
         user = authenticate(
             username=email,
             password=password,
         )
+        if not user and email:
+            matched_user = User.objects.filter(email__iexact=email).first()
+            if matched_user:
+                user = authenticate(
+                    username=matched_user.email,
+                    password=password,
+                )
 
         if not user:
             raise serializers.ValidationError(

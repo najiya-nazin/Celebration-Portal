@@ -322,7 +322,8 @@ html, body{
   box-shadow:0 15px 35px rgba(212,175,55,.45);
 }
 
-.login-btn:disabled{ opacity:.7; cursor:not-allowed; }
+.login-btn:disabled,
+.register-btn:disabled{ opacity:.7; cursor:not-allowed; }
 
 .login-btn::before{
   content:"";

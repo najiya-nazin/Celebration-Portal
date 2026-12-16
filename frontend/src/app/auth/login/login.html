@@ -19,7 +19,11 @@
         <label>Email Address</label>
         <div class="input-box">
           <i class="fa-solid fa-envelope"></i>
-          <input type="email" placeholder="Enter your email" formControlName="email">
+          <input type="email"
+                 placeholder="Enter your email"
+                 autocomplete="email"
+                 autocapitalize="none"
+                 formControlName="email">
         </div>
         <small class="hint" *ngIf="f.email.touched && f.email.invalid">
           Enter a valid email address
@@ -51,6 +55,7 @@
         {{ loading ? 'Signing in...' : 'Login' }}
       </button>
 
+      <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
       <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
 
     </form>

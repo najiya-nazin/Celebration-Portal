@@ -50,9 +50,14 @@
                         <input
                             type="text"
                             placeholder="First Name"
+                            autocomplete="given-name"
                             formControlName="first_name">
 
                     </div>
+
+                    <small class="hint" *ngIf="f.first_name.touched && f.first_name.invalid">
+                        First name is required
+                    </small>
 
                 </div>
 
@@ -67,9 +72,14 @@
                         <input
                             type="text"
                             placeholder="Last Name"
+                            autocomplete="family-name"
                             formControlName="last_name">
 
                     </div>
+
+                    <small class="hint" *ngIf="f.last_name.touched && f.last_name.invalid">
+                        Last name is required
+                    </small>
 
                 </div>
 
@@ -88,9 +98,15 @@
                     <input
                         type="email"
                         placeholder="Enter Email"
+                        autocomplete="email"
+                        autocapitalize="none"
                         formControlName="email">
 
                 </div>
+
+                <small class="hint" *ngIf="f.email.touched && f.email.invalid">
+                    Enter a valid email address
+                </small>
 
             </div>
 
@@ -98,15 +114,16 @@
 
             <div class="input-group">
 
-                <label>Phone Number</label>
+                <label>Phone Number (Optional)</label>
 
                 <div class="input-box">
 
                     <i class="fa-solid fa-phone"></i>
 
                     <input
-                        type="text"
+                        type="tel"
                         placeholder="Phone Number"
+                        autocomplete="tel"
                         formControlName="phone_number">
 
                 </div>
@@ -126,11 +143,21 @@
                         <i class="fa-solid fa-lock"></i>
 
                         <input
-                            type="password"
-                            placeholder="Password"
+                            [type]="showPassword ? 'text' : 'password'"
+                            placeholder="Password (min 8 chars)"
+                            autocomplete="new-password"
                             formControlName="password">
 
+                        <i class="eye fa-solid"
+                           [class.fa-eye]="!showPassword"
+                           [class.fa-eye-slash]="showPassword"
+                           (click)="showPassword = !showPassword"></i>
+
                     </div>
+
+                    <small class="hint" *ngIf="f.password.touched && f.password.invalid">
+                        Password must be at least 8 characters
+                    </small>
 
                 </div>
 
@@ -143,11 +170,21 @@
                         <i class="fa-solid fa-lock"></i>
 
                         <input
-                            type="password"
+                            [type]="showConfirmPassword ? 'text' : 'password'"
                             placeholder="Confirm Password"
+                            autocomplete="new-password"
                             formControlName="confirm_password">
 
+                        <i class="eye fa-solid"
+                           [class.fa-eye]="!showConfirmPassword"
+                           [class.fa-eye-slash]="showConfirmPassword"
+                           (click)="showConfirmPassword = !showConfirmPassword"></i>
+
                     </div>
+
+                    <small class="hint" *ngIf="(f.confirm_password.touched && f.confirm_password.invalid) || passwordsMismatch">
+                        {{ passwordsMismatch ? 'Passwords do not match' : 'Confirm your password' }}
+                    </small>
 
                 </div>
 
@@ -157,13 +194,13 @@
 
             <div class="input-group">
 
-                <label>Profile Image</label>
+                <label>Profile Image (Optional)</label>
 
                 <div class="upload-box">
 
                     <input
                         type="file"
-                        accept="image/*"
+                        accept=".jpg,.jpeg,.png,.webp,image/*"
                         (change)="onImageSelected($event)">
 
                 </div>
@@ -172,12 +209,13 @@
 
 
             <button
-    type="submit"
-    class="register-btn">
+                type="submit"
+                class="register-btn"
+                [disabled]="loading">
 
-    Create Account
+                {{ loading ? 'Creating Account...' : 'Create Account' }}
 
-</button>
+            </button>
 
 
         </form>
