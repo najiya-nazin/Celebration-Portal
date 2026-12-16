@@ -1,52 +1,45 @@
-<section class="volunteer-section">
+<section class="volunteer-page">
 
-    <div class="section-header">
-
-        <h2>Become a Volunteer</h2>
-
-        <p>
-            Join our Onam Celebration team and make this event memorable.
-        </p>
-
-        <a routerLink="/user/my-volunteer" class="status-link-btn">
-            View My Application Status
-        </a>
-
+  <!-- Hero Banner -->
+  <div class="hero-banner">
+    <div class="hero-content">
+      <div class="hero-pill">
+        <span class="material-icons">volunteer_activism</span>
+        <span>Onam Volunteer Corps</span>
+      </div>
+      <h1>Become a Volunteer</h1>
+      <p>Join our Onam Celebration organizing team, lead festive activities, and help create unforgettable memories.</p>
     </div>
 
-    <div class="cards">
+    <div class="hero-actions">
+      <a routerLink="/user/my-volunteer" class="status-link-btn">
+        <span class="material-icons">assignment_turned_in</span>
+        <span>My Application Status</span>
+      </a>
+    </div>
+  </div>
 
-        <div
-            class="card"
-            *ngFor="let role of volunteerRoles">
-
-            <div class="icon">
-
-                {{ role.icon }}
-
-            </div>
-
-            <h3>
-
-                {{ role.title }}
-
-            </h3>
-
-            <p>
-
-                {{ role.description }}
-
-            </p>
-
-            <a
-  routerLink="/user/volunteer/apply"
-  [queryParams]="{ role: role.title }"
-  class="apply-btn">
-  Apply Now
-</a>
-
+  <!-- Roles Grid -->
+  <div class="cards">
+    <div class="card" *ngFor="let role of volunteerRoles">
+      <div class="card-top">
+        <div class="icon-badge">
+          <span class="material-icons">{{ role.icon }}</span>
         </div>
+        <span class="role-tag">{{ role.tag }}</span>
+      </div>
 
+      <h3>{{ role.title }}</h3>
+      <p>{{ role.description }}</p>
+
+      <a
+        routerLink="/user/volunteer/apply"
+        [queryParams]="{ role: role.title }"
+        class="apply-btn">
+        <span>Apply Now</span>
+        <span class="material-icons">arrow_forward</span>
+      </a>
     </div>
+  </div>
 
 </section>

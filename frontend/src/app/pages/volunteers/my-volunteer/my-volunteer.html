@@ -1,75 +1,89 @@
-<div class="container">
+<div class="my-volunteer-page">
 
-    <div class="header-row">
-        <h2>My Volunteer Application</h2>
-        <a routerLink="/user/volunteer" class="roles-link">Browse Volunteer Roles</a>
+  <div class="header-row">
+    <div>
+      <h1>My Volunteer Application</h1>
+      <p>Track the review status and details of your volunteer request.</p>
     </div>
 
-    <div *ngIf="loading" class="loading">
-        Loading your application...
+    <a routerLink="/user/volunteer" class="roles-link">
+      <span class="material-icons">volunteer_activism</span>
+      <span>Browse Volunteer Roles</span>
+    </a>
+  </div>
+
+  <div *ngIf="loading" class="status-card loading">
+    <span class="material-icons spin">sync</span>
+    <span>Loading your application...</span>
+  </div>
+
+  <div *ngIf="!loading && volunteer" class="application-card">
+
+    <div class="card-banner">
+      <div class="banner-left">
+        <span class="role-label">Applied Role</span>
+        <h2>{{ volunteer.role }}</h2>
+      </div>
+
+      <span
+        class="badge"
+        [ngClass]="{
+          'pending': volunteer.status === 'Pending',
+          'approved': volunteer.status === 'Approved',
+          'rejected': volunteer.status === 'Rejected'
+        }">
+        {{ volunteer.status }}
+      </span>
     </div>
 
-    <div
-        *ngIf="!loading && volunteer"
-        class="card">
-
-        <div class="status">
-
-            <span
-                class="badge"
-                [ngClass]="{
-                    'pending': volunteer.status === 'Pending',
-                    'approved': volunteer.status === 'Approved',
-                    'rejected': volunteer.status === 'Rejected'
-                }">
-
-                {{ volunteer.status }}
-
-            </span>
-
+    <div class="details-grid">
+      <div class="detail-tile">
+        <span class="material-icons">phone</span>
+        <div>
+          <small>Phone Number</small>
+          <strong>{{ volunteer.phone }}</strong>
         </div>
+      </div>
 
-        <div class="info">
-
-            <p><strong>Role:</strong> {{ volunteer.role }}</p>
-
-            <p><strong>Phone:</strong> {{ volunteer.phone }}</p>
-
-            <p><strong>Availability:</strong> {{ volunteer.availability }}</p>
-
-            <p><strong>Reason:</strong></p>
-
-            <p>{{ volunteer.reason }}</p>
-
-            <p><strong>Previous Experience:</strong></p>
-
-            <p>
-                {{ volunteer.previous_experience || 'No previous experience provided.' }}
-            </p>
-
-            <p>
-                <strong>Applied On:</strong>
-                {{ volunteer.created_at | date:'medium' }}
-            </p>
-
+      <div class="detail-tile">
+        <span class="material-icons">schedule</span>
+        <div>
+          <small>Availability</small>
+          <strong>{{ volunteer.availability }}</strong>
         </div>
+      </div>
 
+      <div class="detail-tile">
+        <span class="material-icons">calendar_today</span>
+        <div>
+          <small>Applied On</small>
+          <strong>{{ volunteer.created_at | date:'mediumDate' }}</strong>
+        </div>
+      </div>
     </div>
 
-    <div
-        *ngIf="!loading && !volunteer"
-        class="empty card">
-
-        <h3>No Volunteer Application Found</h3>
-
-        <p>
-            You haven't applied for volunteering yet.
-        </p>
-
-        <a routerLink="/user/volunteer" class="apply-now-btn">
-            Explore Volunteer Roles
-        </a>
-
+    <div class="text-section">
+      <h3>Reason for Volunteering</h3>
+      <p>{{ volunteer.reason }}</p>
     </div>
+
+    <div class="text-section">
+      <h3>Previous Experience</h3>
+      <p>{{ volunteer.previous_experience || 'No previous experience provided.' }}</p>
+    </div>
+
+  </div>
+
+  <div *ngIf="!loading && !volunteer" class="status-card empty">
+    <div class="empty-icon">
+      <span class="material-icons">volunteer_activism</span>
+    </div>
+    <h3>No Volunteer Application Found</h3>
+    <p>You haven't applied to join the Onam volunteer team yet.</p>
+    <a routerLink="/user/volunteer" class="apply-now-btn">
+      <span>Explore Volunteer Roles</span>
+      <span class="material-icons">arrow_forward</span>
+    </a>
+  </div>
 
 </div>

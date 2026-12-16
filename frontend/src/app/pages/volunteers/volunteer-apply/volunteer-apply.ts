@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
@@ -6,17 +6,15 @@ import {
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import Swal from 'sweetalert2';
 import { VolunteerService } from '../../../services/volunteer.service';
-
 
 
 @Component({
   selector: 'app-volunteer-apply',
   standalone: true,
-  imports: [CommonModule,
-    ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './volunteer-apply.html',
   styleUrl: './volunteer-apply.css',
 })
@@ -26,6 +24,7 @@ export class VolunteerApply implements OnInit {
   private volunteerService = inject(VolunteerService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private cdr = inject(ChangeDetectorRef);
 
   ngOnInit(): void {
     const preselectedRole = this.route.snapshot.queryParamMap.get('role');
@@ -65,6 +64,10 @@ export class VolunteerApply implements OnInit {
 
   });
 
+  get f() {
+    return this.volunteerForm.controls;
+  }
+
   roles = [
     'Registration Desk',
     'Event Coordinator',
@@ -84,21 +87,32 @@ export class VolunteerApply implements OnInit {
 
   submitApplication(): void {
 
+    const trimmedPhone = (this.volunteerForm.value.phone || '').trim();
+    const trimmedReason = (this.volunteerForm.value.reason || '').trim();
+    const trimmedExp = (this.volunteerForm.value.previous_experience || '').trim();
+
+    this.volunteerForm.patchValue({
+      phone: trimmedPhone,
+      reason: trimmedReason,
+      previous_experience: trimmedExp
+    });
+
     if (this.volunteerForm.invalid) {
-
       this.volunteerForm.markAllAsTouched();
-
+      this.cdr.detectChanges();
       return;
-
     }
 
     this.isSubmitting = true;
+    this.cdr.detectChanges();
 
     this.volunteerService
       .applyVolunteer(this.volunteerForm.value)
       .subscribe({
 
         next: (response) => {
+          this.isSubmitting = false;
+          this.cdr.detectChanges();
 
           Swal.fire({
             icon: 'success',
@@ -109,28 +123,21 @@ export class VolunteerApply implements OnInit {
           });
 
           this.router.navigate(['/user/my-volunteer']);
-
         },
 
         error: (error) => {
+          this.isSubmitting = false;
+          this.cdr.detectChanges();
 
           Swal.fire({
             icon: 'error',
             title: 'Submission Failed',
             text:
               error.error?.message ||
+              error.error?.detail ||
               'Unable to submit application.',
             confirmButtonColor: '#0B4F2F'
           });
-
-          this.isSubmitting = false;
-
-        },
-
-        complete: () => {
-
-          this.isSubmitting = false;
-
         }
 
       });

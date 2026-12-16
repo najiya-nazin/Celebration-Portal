@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 
 interface VolunteerRole {
   icon: string;
+  tag: string;
   title: string;
   description: string;
 }
@@ -20,43 +21,50 @@ export class VolunteerCard {
   volunteerRoles: VolunteerRole[] = [
 
     {
-      icon: '📝',
+      icon: 'how_to_reg',
+      tag: 'Front Desk',
       title: 'Registration Desk',
       description: 'Welcome participants, verify registrations, and guide visitors.'
     },
 
     {
-      icon: '🎤',
+      icon: 'mic',
+      tag: 'Stage & Events',
       title: 'Stage Management',
       description: 'Coordinate stage events and ensure programs run smoothly.'
     },
 
     {
-      icon: '🍛',
+      icon: 'restaurant',
+      tag: 'Onam Sadya',
       title: 'Food Distribution',
       description: 'Assist in serving traditional Onam Sadya to participants.'
     },
 
     {
-      icon: '🎨',
+      icon: 'palette',
+      tag: 'Pookalam & Decor',
       title: 'Decoration Team',
       description: 'Decorate the venue with Pookalam, flowers, and festive themes.'
     },
 
     {
-      icon: '📷',
+      icon: 'photo_camera',
+      tag: 'Media Team',
       title: 'Photography',
       description: 'Capture memorable moments during the celebration.'
     },
 
     {
-      icon: '🤝',
+      icon: 'handshake',
+      tag: 'Guest Care',
       title: 'Hospitality',
       description: 'Help guests, speakers, and participants feel welcomed.'
     },
 
     {
-      icon: '📋',
+      icon: 'event_note',
+      tag: 'Operations',
       title: 'Event Coordinator',
       description: 'Coordinate volunteers and manage event activities.'
     }

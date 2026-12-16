@@ -1,62 +1,205 @@
-.volunteer-container {
-    max-width: 700px;
-    margin: 40px auto;
-    padding: 20px;
+:host {
+  display: block;
+  width: 100%;
+  font-family: inherit;
 }
 
-.card {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 30px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+.volunteer-apply-page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 26px 24px 44px;
+  background: var(--background);
 }
 
-.card h2 {
-    margin-bottom: 10px;
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
 }
 
-.card p {
-    color: #666;
-    margin-bottom: 25px;
+.back-link,
+.status-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.back-link {
+  color: var(--text-heading);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+}
+
+.back-link:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.status-link {
+  background: var(--icon-green-bg);
+  color: var(--primary);
+}
+
+.status-link:hover {
+  background: #0B4F2F;
+  color: #ffffff;
+}
+
+.back-link .material-icons,
+.status-link .material-icons {
+  font-size: 17px;
+}
+
+.apply-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.header-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0B4F2F 0%, #146C43 100%);
+  color: #F4D35E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-icon .material-icons {
+  font-size: 26px;
+}
+
+.card-header h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--text-heading);
+}
+
+.card-header p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--text-light);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .form-group {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 8px;
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 8px;
 }
 
 input,
 select,
 textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #dcdcdc;
-    border-radius: 8px;
-    font-size: 15px;
-    box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #0B4F2F;
+  box-shadow: 0 0 0 3px rgba(11, 79, 47, 0.14);
 }
 
 textarea {
-    resize: vertical;
+  resize: vertical;
 }
 
-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 8px;
-    background: #0d6efd;
-    color: #fff;
-    font-size: 16px;
-    cursor: pointer;
+.error {
+  display: block;
+  margin-top: 6px;
+  color: #dc2626;
+  font-size: 12.5px;
 }
 
-button:disabled {
-    opacity: .7;
-    cursor: not-allowed;
+.submit-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #0B4F2F;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-btn .material-icons {
+  font-size: 19px;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #146C43;
+  box-shadow: 0 10px 24px rgba(11, 79, 47, 0.22);
+}
+
+.submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .volunteer-apply-page {
+    padding: 18px 16px 32px;
+  }
+
+  .apply-card {
+    padding: 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }

@@ -1,95 +1,108 @@
-<div class="volunteer-container">
+<div class="volunteer-apply-page">
 
-    <div class="card">
+  <div class="top-bar">
+    <a routerLink="/user/volunteer" class="back-link">
+      <span class="material-icons">arrow_back</span>
+      <span>Back to Volunteer Roles</span>
+    </a>
 
-        <h2>Volunteer Application</h2>
+    <a routerLink="/user/my-volunteer" class="status-link">
+      <span class="material-icons">assignment_turned_in</span>
+      <span>My Application</span>
+    </a>
+  </div>
 
-        <p>Become part of our Onam Celebration Team.</p>
+  <div class="apply-card">
 
-        <form
-            [formGroup]="volunteerForm"
-            (ngSubmit)="submitApplication()">
-
-            <div class="form-group">
-
-                <label>Volunteer Role</label>
-
-                <select formControlName="role">
-
-                    <option value="">Select Role</option>
-
-                    <option
-                        *ngFor="let role of roles"
-                        [value]="role">
-
-                        {{ role }}
-
-                    </option>
-
-                </select>
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Phone Number</label>
-
-                <input
-                    type="text"
-                    formControlName="phone">
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Availability</label>
-
-                <select formControlName="availability">
-
-                    <option value="">Select Availability</option>
-
-                    <option
-                        *ngFor="let item of availabilityOptions"
-                        [value]="item">
-
-                        {{ item }}
-
-                    </option>
-
-                </select>
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Reason</label>
-
-                <textarea
-                    rows="4"
-                    formControlName="reason"></textarea>
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Previous Experience</label>
-
-                <textarea
-                    rows="3"
-                    formControlName="previous_experience"></textarea>
-
-            </div>
-
-            <button
-                type="submit"
-                [disabled]="isSubmitting">
-
-                {{ isSubmitting ? 'Submitting...' : 'Submit Application' }}
-
-            </button>
-
-        </form>
-
+    <div class="card-header">
+      <div class="header-icon">
+        <span class="material-icons">volunteer_activism</span>
+      </div>
+      <div>
+        <h1>Volunteer Application</h1>
+        <p>Become part of our Onam Celebration organizing team.</p>
+      </div>
     </div>
+
+    <form [formGroup]="volunteerForm" (ngSubmit)="submitApplication()">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="volRole">Volunteer Role *</label>
+          <select id="volRole" formControlName="role">
+            <option value="">Select Role</option>
+            <option *ngFor="let role of roles" [value]="role">
+              {{ role }}
+            </option>
+          </select>
+          <small class="error" *ngIf="f['role'].touched && f['role'].invalid">
+            Please select a volunteer role.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="volAvailability">Availability *</label>
+          <select id="volAvailability" formControlName="availability">
+            <option value="">Select Availability</option>
+            <option *ngFor="let item of availabilityOptions" [value]="item">
+              {{ item }}
+            </option>
+          </select>
+          <small class="error" *ngIf="f['availability'].touched && f['availability'].invalid">
+            Please select your availability.
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="volPhone">Phone Number *</label>
+        <input
+          id="volPhone"
+          type="tel"
+          placeholder="10-digit mobile number (e.g., 9876543210)"
+          formControlName="phone">
+        <small class="error" *ngIf="f['phone'].touched && f['phone'].errors?.['required']">
+          Phone number is required.
+        </small>
+        <small class="error" *ngIf="f['phone'].touched && f['phone'].errors?.['pattern']">
+          Enter a valid 10-digit Indian mobile number starting with 6-9.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="volReason">Why do you want to volunteer? *</label>
+        <textarea
+          id="volReason"
+          rows="4"
+          placeholder="Tell us why you'd like to help (minimum 20 characters)..."
+          formControlName="reason"></textarea>
+        <small class="error" *ngIf="f['reason'].touched && f['reason'].errors?.['required']">
+          Reason is required.
+        </small>
+        <small class="error" *ngIf="f['reason'].touched && f['reason'].errors?.['minlength']">
+          Please enter at least 20 characters.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="volExperience">Previous Experience (Optional)</label>
+        <textarea
+          id="volExperience"
+          rows="3"
+          placeholder="Describe any past volunteering or event experience (min 10 characters if provided)..."
+          formControlName="previous_experience"></textarea>
+        <small class="error" *ngIf="f['previous_experience'].touched && f['previous_experience'].errors?.['minlength']">
+          If provided, please enter at least 10 characters.
+        </small>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="isSubmitting">
+        <span class="material-icons">{{ isSubmitting ? 'hourglass_top' : 'send' }}</span>
+        <span>{{ isSubmitting ? 'Submitting Application...' : 'Submit Application' }}</span>
+      </button>
+
+    </form>
+
+  </div>
 
 </div>
