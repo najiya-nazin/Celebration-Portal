@@ -88,7 +88,7 @@ export class UserNavbar implements OnInit, OnDestroy {
           this.profile = {
             name: `${u.first_name} ${u.last_name}`.trim() || u.email,
             email: u.email,
-            profileImage: u.profile_image || null,
+            profileImage: this.resolveMediaUrl(u.profile_image),
           };
           this.cdr.detectChanges();
         },
@@ -101,12 +101,20 @@ export class UserNavbar implements OnInit, OnDestroy {
                 cached.email ||
                 'User',
               email: cached.email || '',
-              profileImage: cached.profile_image || null,
+              profileImage: this.resolveMediaUrl(cached.profile_image),
             };
             this.cdr.detectChanges();
           }
         },
       });
+  }
+
+  private resolveMediaUrl(url: string | null | undefined): string | null {
+    if (!url) return null;
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      return url;
+    }
+    return `${environment.mediaUrl}${url}`;
   }
 
   toggleNotifications(): void {

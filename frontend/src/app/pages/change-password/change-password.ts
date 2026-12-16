@@ -1,8 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+
+import { environment } from '../../../environments/environment';
+import { TokenService } from '../../services/token.service';
 
 @Component({
   selector: 'app-change-password',
@@ -18,9 +21,20 @@ export class ChangePassword {
 
   private http = inject(HttpClient);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
+  private tokenService = inject(TokenService);
 
   private apiUrl =
-    'http://127.0.0.1:8000/api/accounts/change-password/';
+    `${environment.apiUrl}/accounts/change-password/`;
+
+  private get profileRoute(): string {
+    if (this.router.url.startsWith('/user')) {
+      return '/user/profile';
+    }
+    return this.tokenService.getUser()?.role === 'ADMIN'
+      ? '/admin/profile'
+      : '/user/profile';
+  }
 
   old_password = '';
   new_password = '';
@@ -100,11 +114,12 @@ export class ChangePassword {
         this.old_password = '';
         this.new_password = '';
         this.confirm_password = '';
+        this.cdr.detectChanges();
 
         setTimeout(() => {
 
           this.router.navigate([
-            '/admin/profile'
+            this.profileRoute
           ]);
 
         }, 1500);
@@ -136,6 +151,8 @@ export class ChangePassword {
           this.errorMessage =
             'Unable to change password.';
         }
+
+        this.cdr.detectChanges();
       }
 
     });
@@ -144,7 +161,7 @@ export class ChangePassword {
   cancel(): void {
 
     this.router.navigate([
-      '/admin/profile'
+      this.profileRoute
     ]);
   }
 }

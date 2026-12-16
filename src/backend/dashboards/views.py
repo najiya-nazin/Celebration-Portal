@@ -250,7 +250,7 @@ class UserDashboardAPIView(APIView):
         )
 
         upcoming_matches_qs = Match.objects.filter(
-            status=MatchStatus.SCHEDULED
+            status__in=[MatchStatus.SCHEDULED, MatchStatus.LIVE]
         ).filter(
             Q(team_a_id__in=user_team_ids) |
             Q(team_b_id__in=user_team_ids) |
@@ -258,6 +258,13 @@ class UserDashboardAPIView(APIView):
         ).select_related("game", "team_a", "team_b").order_by(
             "scheduled_date", "scheduled_time"
         ).distinct()
+
+        if not upcoming_matches_qs.exists():
+            upcoming_matches_qs = Match.objects.filter(
+                status__in=[MatchStatus.SCHEDULED, MatchStatus.LIVE]
+            ).select_related("game", "team_a", "team_b").order_by(
+                "scheduled_date", "scheduled_time"
+            )
 
         matches_data = [
             {

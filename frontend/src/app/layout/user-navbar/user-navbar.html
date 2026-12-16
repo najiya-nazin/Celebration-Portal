@@ -232,6 +232,17 @@
                 class="profile-dropdown"
                 *ngIf="profileMenuOpen">
 
+                <div class="mobile-nav-section">
+                    <a
+                        *ngFor="let link of navLinks"
+                        [routerLink]="link.path"
+                        class="dropdown-item"
+                        (click)="closeProfileMenu()">
+                        <span class="material-icons">{{ link.icon }}</span>
+                        <span>{{ link.label }}</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                </div>
 
                 <a
                     routerLink="/user/profile"

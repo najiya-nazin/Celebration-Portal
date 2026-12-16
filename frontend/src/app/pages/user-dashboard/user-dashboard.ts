@@ -189,10 +189,9 @@ export class UserDashboard implements OnInit, OnDestroy {
 
   getStatusClass(status: string): string {
     const value = status?.toLowerCase() || '';
-    if (value.includes('confirm')) return 'confirmed';
-    if (value.includes('pending')) return 'pending';
+    if (value.includes('confirm') || value.includes('live') || value.includes('complet')) return 'confirmed';
+    if (value.includes('pending') || value.includes('schedul')) return 'pending';
     if (value.includes('cancel')) return 'cancelled';
-    if (value.includes('complet')) return 'confirmed';
     return 'pending';
   }
 

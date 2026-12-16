@@ -899,12 +899,20 @@
 }
 
 
+.mobile-nav-section {
+    display: none;
+}
+
 @media (max-width: 900px) {
 
     .nav-links {
 
         display: none;
 
+    }
+
+    .mobile-nav-section {
+        display: block;
     }
 
     .brand {

@@ -1,7 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
+
+import { environment } from '../../../environments/environment';
 
 interface AdminProfile {
   id: number;
@@ -42,17 +44,14 @@ export class Profile implements OnInit {
 
   private http = inject(HttpClient);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   profile: AdminProfile | null = null;
 
   loading = true;
   errorMessage = '';
 
-  /*
-   * Change this URL if your Profile API
-   * has a different endpoint.
-   */
-  private apiUrl = 'http://127.0.0.1:8000/api/accounts/profile/';
+  private apiUrl = `${environment.apiUrl}/accounts/profile/`;
 
 
   ngOnInit(): void {
@@ -81,6 +80,7 @@ export class Profile implements OnInit {
       }
 
       this.loading = false;
+      this.cdr.detectChanges();
     },
 
     error: (error) => {
@@ -94,6 +94,7 @@ export class Profile implements OnInit {
         'Unable to load administrator profile.';
 
       this.loading = false;
+      this.cdr.detectChanges();
     }
 
   });
@@ -138,11 +139,14 @@ export class Profile implements OnInit {
 
   getProfileImage(): string {
 
-    if (this.profile?.profile_image) {
-      return this.profile.profile_image;
+    const img = this.profile?.profile_image;
+    if (!img) {
+      return 'assets/images/default-profile.png';
     }
-
-    return 'assets/images/default-profile.png';
+    if (img.startsWith('http://') || img.startsWith('https://')) {
+      return img;
+    }
+    return `${environment.mediaUrl}${img}`;
   }
 
 
@@ -182,15 +186,15 @@ export class Profile implements OnInit {
   }
 
 
-//   editProfile(): void {
-//   this.router.navigate(['/admin/profile/edit']);
-// }
+  editProfile(): void {
+    this.router.navigate(['/admin/profile/edit']);
+  }
 
 
   changePassword(): void {
 
     this.router.navigate([
-      'admin/change-password'
+      '/admin/change-password'
     ]);
   }
 

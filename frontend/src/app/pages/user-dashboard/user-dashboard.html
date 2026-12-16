@@ -134,6 +134,14 @@
           </div>
         </a>
 
+        <a routerLink="/user/profile" class="quick-action">
+          <span class="material-icons">person</span>
+          <div>
+            <strong>My Profile</strong>
+            <small>Account &amp; certificates</small>
+          </div>
+        </a>
+
       </div>
 
     </div>
@@ -329,7 +337,7 @@
             </div>
           </div>
 
-          <span class="status-badge pending">{{ match.status }}</span>
+          <span class="status-badge" [ngClass]="getStatusClass(match.status)">{{ match.status }}</span>
 
         </div>
 

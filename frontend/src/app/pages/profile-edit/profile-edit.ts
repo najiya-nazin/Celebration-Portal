@@ -1,8 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+
+import { environment } from '../../../environments/environment';
+import { TokenService } from '../../services/token.service';
 
 interface AdminProfile {
   id: number;
@@ -33,9 +36,14 @@ export class ProfileEdit implements OnInit {
 
   private http = inject(HttpClient);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
+  private tokenService = inject(TokenService);
 
   private profileUrl =
-    'http://127.0.0.1:8000/api/accounts/profile/';
+    `${environment.apiUrl}/accounts/profile/`;
+
+  private updateProfileUrl =
+    `${environment.apiUrl}/accounts/profile/update/`;
 
   profile: AdminProfile | null = null;
 
@@ -77,11 +85,16 @@ export class ProfileEdit implements OnInit {
           this.phone_number =
             response.user.phone_number || '';
 
-          this.imagePreview =
-            response.user.profile_image || null;
+          const rawImg = response.user.profile_image;
+          this.imagePreview = rawImg
+            ? (rawImg.startsWith('http://') || rawImg.startsWith('https://')
+                ? rawImg
+                : `${environment.mediaUrl}${rawImg}`)
+            : null;
         }
 
         this.loading = false;
+        this.cdr.detectChanges();
       },
 
       error: (error) => {
@@ -95,6 +108,7 @@ export class ProfileEdit implements OnInit {
           'Unable to load your profile.';
 
         this.loading = false;
+        this.cdr.detectChanges();
       }
 
     });
@@ -116,6 +130,7 @@ export class ProfileEdit implements OnInit {
     reader.onload = () => {
       this.imagePreview =
         reader.result as string;
+      this.cdr.detectChanges();
     };
 
     reader.readAsDataURL(this.selectedImage);
@@ -163,7 +178,7 @@ export class ProfileEdit implements OnInit {
     }
 
     this.http.put<any>(
-      this.profileUrl,
+      this.updateProfileUrl,
       formData
     ).subscribe({
 
@@ -176,7 +191,10 @@ export class ProfileEdit implements OnInit {
 
         if (response.user) {
           this.profile = response.user;
+          this.tokenService.setUser(response.user);
         }
+
+        this.cdr.detectChanges();
 
         setTimeout(() => {
           this.router.navigate(['/admin/profile']);
@@ -204,6 +222,8 @@ export class ProfileEdit implements OnInit {
           this.errorMessage =
             'Unable to update profile.';
         }
+
+        this.cdr.detectChanges();
       }
 
     });

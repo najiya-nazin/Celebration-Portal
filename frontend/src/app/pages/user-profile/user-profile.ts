@@ -243,6 +243,7 @@ export class UserProfile implements OnInit {
 
       this.registeredGames = [];
       this.gamesRegistered = 0;
+      this.cdr.detectChanges();
     }
   });
 }
@@ -339,6 +340,8 @@ export class UserProfile implements OnInit {
 
           this.errorMessage =
             'Unable to load your profile.';
+
+          this.cdr.detectChanges();
 
         }
 
@@ -584,6 +587,8 @@ export class UserProfile implements OnInit {
 
           this.saving = false;
 
+          this.cdr.detectChanges();
+
           Swal.fire(
             'Update Failed',
             'Unable to update your profile.',
@@ -636,6 +641,8 @@ export class UserProfile implements OnInit {
         this.certificates = [];
 
         this.certificatesEarned = 0;
+
+        this.cdr.detectChanges();
 
       }
 
